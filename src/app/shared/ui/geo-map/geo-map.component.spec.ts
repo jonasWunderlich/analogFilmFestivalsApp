@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { CinemaMapComponent } from './cinema-map.component';
+import { GeoMapComponent } from './geo-map.component';
 
-describe('CinemaMapComponent', () => {
-  let component: CinemaMapComponent;
-  let fixture: ComponentFixture<CinemaMapComponent>;
+describe('GeoMapComponent', () => {
+  let component: GeoMapComponent;
+  let fixture: ComponentFixture<GeoMapComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CinemaMapComponent],
+      imports: [GeoMapComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CinemaMapComponent);
+    fixture = TestBed.createComponent(GeoMapComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

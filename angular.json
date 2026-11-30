@@ -94,6 +94,9 @@
             "inlineStyleLanguage": "scss",
             "assets": ["src/favicon.ico", "src/assets"],
             "styles": ["src/style/styles.scss"],
+            "stylePreprocessorOptions": {
+              "includePaths": ["."]
+            },
             "scripts": []
           }
         },

@@ -4,9 +4,9 @@ import { selectMovieState } from './movie.selectors';
 describe('Movie Selectors', () => {
   it('should select the feature state', () => {
     const result = selectMovieState({
-      [fromMovie.movieFeatureKey]: {},
+      [fromMovie.movieFeatureKey]: fromMovie.initialState,
     });
 
-    expect(result).toEqual({});
+    expect(result).toEqual(fromMovie.initialState);
   });
 });
