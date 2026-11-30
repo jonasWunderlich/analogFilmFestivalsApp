@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ScreeningEventCreate } from 'src/app/core/_models/screening-event';
+import { ScreeningEventFormComponent } from '../screening-event-form/screening-event-form.component';
 import { ScreeningEventCreateService } from './screening-event-create.service';
 
 @Component({
@@ -8,7 +9,7 @@ import { ScreeningEventCreateService } from './screening-event-create.service';
   styleUrls: ['./screening-event-create.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ScreeningEventCreateService],
-  standalone: false,
+  imports: [ScreeningEventFormComponent],
 })
 export class ScreeningEventCreateComponent {
   private readonly facade = inject(ScreeningEventCreateService);

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CinemaCreate } from 'src/app/core/_models/cinema';
 import { GeometryObject } from 'src/app/shared/ui/geo-map/geo-mapping.helper';
+import { CinemaFormComponent } from '../cinema-form/cinema-form.component';
 import { CinemaCreateFacadeService } from './cinema-create.service';
 
 @Component({
@@ -9,7 +10,7 @@ import { CinemaCreateFacadeService } from './cinema-create.service';
   styleUrls: ['./cinema-create.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [CinemaCreateFacadeService],
-  standalone: false,
+  imports: [CinemaFormComponent],
 })
 export class CinemaCreateComponent {
   private readonly service = inject(CinemaCreateFacadeService);

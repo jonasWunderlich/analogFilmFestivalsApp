@@ -8,12 +8,13 @@ import { ScreeningEventService } from 'src/app/features/screening-event/screenin
 import { AdminScreeningEventRoutingModule } from './admin-event-routing.module';
 
 @NgModule({
-  declarations: [ScreeningEventCreateComponent, ScreeningEventEditComponent],
   imports: [
     CommonModule,
     AdminScreeningEventRoutingModule,
     ScreeningEventFormComponent,
     PushPipe,
+    ScreeningEventCreateComponent,
+    ScreeningEventEditComponent,
   ],
   providers: [ScreeningEventService],
 })

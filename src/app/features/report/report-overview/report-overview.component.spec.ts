@@ -8,7 +8,7 @@ describe('ReportOverviewComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ReportOverviewComponent],
+      imports: [ReportOverviewComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ReportOverviewComponent);

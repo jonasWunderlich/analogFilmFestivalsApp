@@ -7,12 +7,12 @@ import { AuditoriumService } from 'src/app/features/auditorium/auditorium.servic
 import { AdminAuditoriumRoutingModule } from './admin-auditorium-routing.module';
 
 @NgModule({
-  declarations: [AuditoriumCreateComponent],
   imports: [
     CommonModule,
     AdminAuditoriumRoutingModule,
     AuditoriumFormComponent,
     PushPipe,
+    AuditoriumCreateComponent,
   ],
   providers: [AuditoriumService],
 })

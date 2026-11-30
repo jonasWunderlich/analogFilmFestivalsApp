@@ -8,7 +8,7 @@ describe('ScreeningEventFormComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ScreeningEventFormComponent],
+      imports: [ScreeningEventFormComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ScreeningEventFormComponent);

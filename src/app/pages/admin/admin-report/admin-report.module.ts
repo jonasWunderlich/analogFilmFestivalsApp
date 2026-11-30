@@ -8,12 +8,13 @@ import { ReportService } from 'src/app/features/report/report.service';
 import { AdminReportRoutingModule } from './admin-report-routing.module';
 
 @NgModule({
-  declarations: [ReportCreateComponent, ReportEditComponent],
   imports: [
     CommonModule,
     AdminReportRoutingModule,
     ReportFormComponent,
     PushPipe,
+    ReportCreateComponent,
+    ReportEditComponent,
   ],
   providers: [ReportService],
 })

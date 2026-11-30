@@ -5,7 +5,9 @@ import {
   inject,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { PushPipe } from '@ngrx/component';
 import { Report, ReportCreate } from 'src/app/core/_models/report';
+import { ReportFormComponent } from '../report-form/report-form.component';
 import { ReportEditService } from './report-edit.service';
 
 @Component({
@@ -14,7 +16,7 @@ import { ReportEditService } from './report-edit.service';
   styleUrls: ['./report-edit.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ReportEditService],
-  standalone: false,
+  imports: [ReportFormComponent, PushPipe],
 })
 export class ReportEditComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);

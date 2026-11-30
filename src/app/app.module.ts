@@ -48,7 +48,7 @@ export const APP_CONFIG = new InjectionToken<AppConfig>('app-config', {
 });
 
 @NgModule({
-  declarations: [AppComponent, LayoutComponent],
+  declarations: [AppComponent],
   imports: [
     BrowserAnimationsModule,
     AppRoutingModule,
@@ -60,10 +60,10 @@ export const APP_CONFIG = new InjectionToken<AppConfig>('app-config', {
       timeOut: 10000,
       positionClass: 'toast-bottom-right',
     }),
-
     // TODO: Move to layout wrapper component
     GeoMapComponent,
     PushPipe,
+    LayoutComponent,
   ],
   providers: [
     { provide: APP_CONFIG, useValue: defaultConfig },

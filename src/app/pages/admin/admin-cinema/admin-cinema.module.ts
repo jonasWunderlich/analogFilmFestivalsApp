@@ -8,12 +8,13 @@ import { CinemaService } from 'src/app/features/cinema/cinema.service';
 import { AdminCinemaRoutingModule } from './admin-cinema-routing.module';
 
 @NgModule({
-  declarations: [CinemaCreateComponent, CinemaEditComponent],
   imports: [
     CommonModule,
     AdminCinemaRoutingModule,
     CinemaFormComponent,
     PushPipe,
+    CinemaCreateComponent,
+    CinemaEditComponent,
   ],
   providers: [CinemaService],
 })

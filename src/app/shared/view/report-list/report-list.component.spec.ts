@@ -8,7 +8,7 @@ describe('ReportListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ReportListComponent],
+      imports: [ReportListComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ReportListComponent);

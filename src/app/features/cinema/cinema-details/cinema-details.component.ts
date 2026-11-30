@@ -5,6 +5,11 @@ import {
   inject,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { PushPipe } from '@ngrx/component';
+import { LoadingComponent } from '../../../shared/ui/loading/loading.component';
+import { OverviewListActionsComponent } from '../../../shared/view/overview-list-actions/overview-list-actions.component';
+import { ProjectionListComponent } from '../../../shared/view/projection-list/projection-list.component';
+import { ReportListComponent } from '../../../shared/view/report-list/report-list.component';
 import { CinemaDetailsService } from './cinema-details.service';
 
 @Component({
@@ -13,7 +18,13 @@ import { CinemaDetailsService } from './cinema-details.service';
   styleUrls: ['./cinema-details.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [CinemaDetailsService],
-  standalone: false,
+  imports: [
+    LoadingComponent,
+    OverviewListActionsComponent,
+    ProjectionListComponent,
+    ReportListComponent,
+    PushPipe,
+  ],
 })
 export class CinemaDetailsComponent implements OnInit {
   private readonly facade = inject(CinemaDetailsService);

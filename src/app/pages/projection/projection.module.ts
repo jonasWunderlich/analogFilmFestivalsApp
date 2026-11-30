@@ -9,12 +9,13 @@ import { OverviewListActionsComponent } from 'src/app/shared/view/overview-list-
 import { ProjectionRoutingModule } from './projection-routing.module';
 
 @NgModule({
-  declarations: [ProjectionOverviewComponent, ProjectionDetailsComponent],
   imports: [
     CommonModule,
     ProjectionRoutingModule,
     PushPipe,
     OverviewListActionsComponent,
+    ProjectionOverviewComponent,
+    ProjectionDetailsComponent,
   ],
   providers: [ProjectionService],
 })

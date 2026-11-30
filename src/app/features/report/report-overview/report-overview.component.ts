@@ -1,5 +1,9 @@
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { PushPipe } from '@ngrx/component';
 import { Report } from 'src/app/core/_models/report';
+import { OverviewListActionsComponent } from '../../../shared/view/overview-list-actions/overview-list-actions.component';
 import { ReportOverviewService } from './report-overview.service';
 
 @Component({
@@ -8,7 +12,7 @@ import { ReportOverviewService } from './report-overview.service';
   styleUrls: ['./report-overview.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ReportOverviewService],
-  standalone: false,
+  imports: [RouterLink, OverviewListActionsComponent, DatePipe, PushPipe],
 })
 export class ReportOverviewComponent {
   private readonly facade = inject(ReportOverviewService);

@@ -8,12 +8,13 @@ import { ProjectionService } from 'src/app/features/projection/projection.servic
 import { AdminProjectionRoutingModule } from './admin-projection-routing.module';
 
 @NgModule({
-  declarations: [ProjectionCreateComponent, ProjectionEditComponent],
   imports: [
     CommonModule,
     AdminProjectionRoutingModule,
     ProjectionFormComponent,
     PushPipe,
+    ProjectionCreateComponent,
+    ProjectionEditComponent,
   ],
   providers: [ProjectionService],
 })

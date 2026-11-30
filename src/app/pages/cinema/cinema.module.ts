@@ -13,7 +13,6 @@ import { ReportListComponent } from 'src/app/shared/view/report-list/report-list
 import { CinemaRoutingModule } from './cinema-routing.module';
 
 @NgModule({
-  declarations: [CinemaOverviewComponent, CinemaDetailsComponent],
   imports: [
     CommonModule,
     CinemaRoutingModule,
@@ -23,6 +22,8 @@ import { CinemaRoutingModule } from './cinema-routing.module';
     PushPipe,
     OverviewListActionsComponent,
     LoadingComponent,
+    CinemaOverviewComponent,
+    CinemaDetailsComponent,
   ],
   providers: [CinemaService],
 })

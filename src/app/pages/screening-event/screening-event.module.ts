@@ -13,10 +13,6 @@ import { ReportListComponent } from 'src/app/shared/view/report-list/report-list
 import ScreeningEventRoutingModule from './screening-event-routing.module';
 
 @NgModule({
-  declarations: [
-    ScreeningEventOverviewComponent,
-    ScreeningEventDetailsComponent,
-  ],
   imports: [
     CommonModule,
     ScreeningEventRoutingModule,
@@ -27,6 +23,8 @@ import ScreeningEventRoutingModule from './screening-event-routing.module';
     ReportListComponent,
     PushPipe,
     OverviewListActionsComponent,
+    ScreeningEventOverviewComponent,
+    ScreeningEventDetailsComponent,
   ],
   providers: [ScreeningEventService],
 })

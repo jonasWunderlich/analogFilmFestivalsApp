@@ -4,8 +4,7 @@ import { TooltipComponent } from './tooltip.component';
 import { TooltipDirective } from './tooltip.directive';
 
 @NgModule({
-  declarations: [TooltipComponent, TooltipDirective],
-  imports: [CommonModule],
+  imports: [CommonModule, TooltipComponent, TooltipDirective],
   exports: [TooltipDirective],
 })
 export class TooltipModule {}

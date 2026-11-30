@@ -5,6 +5,5 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   templateUrl: './about.component.html',
   styleUrls: ['./about.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
 })
 export class AboutComponent {}

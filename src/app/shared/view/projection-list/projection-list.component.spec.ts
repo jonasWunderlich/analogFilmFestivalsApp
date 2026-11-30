@@ -8,7 +8,7 @@ describe('ProjectionListComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ProjectionListComponent],
+      imports: [ProjectionListComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProjectionListComponent);

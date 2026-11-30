@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ProjectionCreate } from 'src/app/core/_models/projection';
+import { ProjectionFormComponent } from '../projection-form/projection-form.component';
 import { ProjectionCreateFacadeService } from './projection-create.service';
 
 @Component({
@@ -8,7 +9,7 @@ import { ProjectionCreateFacadeService } from './projection-create.service';
   styleUrls: ['./projection-create.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ProjectionCreateFacadeService],
-  standalone: false,
+  imports: [ProjectionFormComponent],
 })
 export class ProjectionCreateComponent {
   private readonly service = inject(ProjectionCreateFacadeService);

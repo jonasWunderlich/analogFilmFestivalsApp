@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AuditoriumCreate } from 'src/app/core/_models/auditorium';
+import { AuditoriumFormComponent } from '../auditorium-form/auditorium-form.component';
 import { AuditoriumCreateFacadeService } from './auditorium-create.service';
 
 @Component({
@@ -8,7 +9,7 @@ import { AuditoriumCreateFacadeService } from './auditorium-create.service';
   styleUrls: ['./auditorium-create.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [AuditoriumCreateFacadeService],
-  standalone: false,
+  imports: [AuditoriumFormComponent],
 })
 export class AuditoriumCreateComponent {
   private readonly service = inject(AuditoriumCreateFacadeService);

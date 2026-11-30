@@ -5,6 +5,8 @@ import {
   inject,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { PushPipe } from '@ngrx/component';
+import { OverviewListActionsComponent } from '../../../shared/view/overview-list-actions/overview-list-actions.component';
 import { ProjectionDetailsService } from './projection-details.service';
 
 @Component({
@@ -13,7 +15,7 @@ import { ProjectionDetailsService } from './projection-details.service';
   styleUrls: ['./projection-details.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ProjectionDetailsService],
-  standalone: false,
+  imports: [OverviewListActionsComponent, PushPipe],
 })
 export class ProjectionDetailsComponent implements OnInit {
   private readonly facade = inject(ProjectionDetailsService);

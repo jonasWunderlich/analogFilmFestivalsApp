@@ -5,7 +5,9 @@ import {
   inject,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { PushPipe } from '@ngrx/component';
 import { Projection, ProjectionCreate } from 'src/app/core/_models/projection';
+import { ProjectionFormComponent } from '../projection-form/projection-form.component';
 import { ProjectionEditService } from './projection-edit.service';
 
 @Component({
@@ -14,7 +16,7 @@ import { ProjectionEditService } from './projection-edit.service';
   styleUrls: ['./projection-edit.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ProjectionEditService],
-  standalone: false,
+  imports: [ProjectionFormComponent, PushPipe],
 })
 export class ProjectionEditComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);

@@ -5,7 +5,9 @@ import {
   inject,
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { PushPipe } from '@ngrx/component';
 import { Cinema, CinemaCreate } from 'src/app/core/_models/cinema';
+import { CinemaFormComponent } from '../cinema-form/cinema-form.component';
 import { CinemaEditService } from './cinema-edit.service';
 
 @Component({
@@ -14,7 +16,7 @@ import { CinemaEditService } from './cinema-edit.service';
   styleUrls: ['./cinema-edit.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [CinemaEditService],
-  standalone: false,
+  imports: [CinemaFormComponent, PushPipe],
 })
 export class CinemaEditComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);

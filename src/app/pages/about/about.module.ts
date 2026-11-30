@@ -4,7 +4,6 @@ import { AboutComponent } from 'src/app/features/about/about.component';
 import { AboutRoutingModule } from './about-routing.module';
 
 @NgModule({
-  declarations: [AboutComponent],
-  imports: [CommonModule, AboutRoutingModule],
+  imports: [CommonModule, AboutRoutingModule, AboutComponent],
 })
 export class AboutModule {}

@@ -8,7 +8,7 @@ describe('CinemaOverviewComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [CinemaOverviewComponent],
+      imports: [CinemaOverviewComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CinemaOverviewComponent);

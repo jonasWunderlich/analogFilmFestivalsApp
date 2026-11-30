@@ -14,10 +14,7 @@ import {
 } from '@angular/core';
 import { TooltipComponent } from './tooltip.component';
 
-@Directive({
-  selector: '[appTooltip]',
-  standalone: false,
-})
+@Directive({ selector: '[appTooltip]' })
 export class TooltipDirective implements OnDestroy {
   private elementRef = inject(ElementRef);
   private appRef = inject(ApplicationRef);

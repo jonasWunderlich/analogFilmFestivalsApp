@@ -12,7 +12,6 @@ import { ProjectionListComponent } from 'src/app/shared/view/projection-list/pro
 import { ReportRoutingModule } from './report-routing.module';
 
 @NgModule({
-  declarations: [ReportDetailsComponent, ReportOverviewComponent],
   imports: [
     CommonModule,
     ReportRoutingModule,
@@ -21,6 +20,8 @@ import { ReportRoutingModule } from './report-routing.module';
     MovieListComponent,
     PushPipe,
     OverviewListActionsComponent,
+    ReportDetailsComponent,
+    ReportOverviewComponent,
   ],
   providers: [ReportService],
 })

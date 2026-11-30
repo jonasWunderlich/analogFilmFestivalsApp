@@ -8,7 +8,7 @@ describe('OverviewListActionsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [OverviewListActionsComponent],
+      imports: [OverviewListActionsComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(OverviewListActionsComponent);
