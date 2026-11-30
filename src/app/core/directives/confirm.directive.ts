@@ -2,8 +2,8 @@ import {
   Directive,
   EventEmitter,
   HostListener,
-  Input,
   Output,
+  input,
 } from '@angular/core';
 
 @Directive({
@@ -11,11 +11,11 @@ import {
   standalone: true,
 })
 export class ConfirmDirective {
-  @Input('appConfirm') confirmText?: string;
+  readonly confirmText = input<string>(undefined, { alias: 'appConfirm' });
   @Output() confirm = new EventEmitter<void>();
 
   @HostListener('click') onClick() {
-    if (window.confirm(this.confirmText)) {
+    if (window.confirm(this.confirmText())) {
       this.confirm.emit();
     }
   }

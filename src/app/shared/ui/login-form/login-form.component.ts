@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 
 @Component({
@@ -9,13 +9,13 @@ import { FormsModule, NgForm } from '@angular/forms';
   imports: [FormsModule],
 })
 export class LoginFormComponent {
-  @ViewChild('loginForm') loginForm?: NgForm;
+  readonly loginForm = viewChild<NgForm>('loginForm');
   formData = {
     username: '',
     password: '',
   };
 
   submitForm() {
-    this.loginForm?.reset();
+    this.loginForm()?.reset();
   }
 }

@@ -9,7 +9,7 @@ import {
   HostListener,
   inject,
   Injector,
-  Input,
+  input,
   OnDestroy,
 } from '@angular/core';
 import { TooltipComponent } from './tooltip.component';
@@ -21,7 +21,7 @@ export class TooltipDirective implements OnDestroy {
   private environmentInjector = inject(EnvironmentInjector);
   private injector = inject(Injector);
 
-  @Input('appTooltip') tooltip = '';
+  readonly tooltip = input('', { alias: 'appTooltip' });
 
   private componentRef: ComponentRef<TooltipComponent> | null = null;
 
@@ -29,7 +29,7 @@ export class TooltipDirective implements OnDestroy {
     if (this.componentRef !== null) {
       const { left, right, bottom } =
         this.elementRef.nativeElement.getBoundingClientRect();
-      this.componentRef.instance.tooltip = this.tooltip;
+      this.componentRef.instance.tooltip = this.tooltip();
       this.componentRef.instance.left = (right - left) / 2 + left;
       this.componentRef.instance.top = bottom;
     }

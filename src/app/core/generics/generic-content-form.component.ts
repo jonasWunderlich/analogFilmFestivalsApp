@@ -3,7 +3,7 @@ import {
   Component,
   EventEmitter,
   inject,
-  Input,
+  input,
   OnChanges,
   Output,
 } from '@angular/core';
@@ -24,20 +24,21 @@ export abstract class GenericContentFormComponent<
   formOptionsObject?: object;
   hasUnsavedChanges = false;
 
-  @Input() inputValue?: T;
+  readonly inputValue = input<T>();
   @Output() submitEvent = new EventEmitter<TC>();
   @Output() deleteEvent = new EventEmitter<T>();
 
   delete() {
     if (this.editMode) {
-      this.deleteEvent.emit(this.inputValue);
+      this.deleteEvent.emit(this.inputValue());
     }
   }
 
   ngOnChanges(): void {
     if (this.form) {
-      if (this.inputValue?.id) {
-        this.setFormValues(this.inputValue);
+      const inputValue = this.inputValue();
+      if (inputValue?.id) {
+        this.setFormValues(inputValue);
         this.editMode = true;
       }
     }

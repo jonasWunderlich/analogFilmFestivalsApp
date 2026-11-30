@@ -2,8 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   EventEmitter,
-  Input,
   Output,
+  input,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ConfirmDirective } from 'src/app/core/directives/confirm.directive';
@@ -17,11 +17,11 @@ import { LoggedinOnlyDirective } from 'src/app/core/guards/loggedin-only.directi
   imports: [RouterLink, ConfirmDirective, LoggedinOnlyDirective],
 })
 export class OverviewListActionsComponent {
-  @Input() id = '';
-  @Input() path = '';
+  readonly id = input('');
+  readonly path = input('');
   @Output() deleteEvent = new EventEmitter<{ id: string }>();
 
   delete(): void {
-    this.deleteEvent.emit({ id: this.id });
+    this.deleteEvent.emit({ id: this.id() });
   }
 }

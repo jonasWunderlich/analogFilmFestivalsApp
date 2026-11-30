@@ -1,6 +1,6 @@
 <h3>Kinosäle</h3>
 <ul>
-  @for (auditorium of auditoriums; track auditorium) {
+  @for (auditorium of auditoriums(); track auditorium) {
     <li>
       <strong>{{ auditorium.title }}:</strong> Plätze: {{ auditorium.seats }} |
       Leinwand: {{ auditorium.screen }} | Projektoren
