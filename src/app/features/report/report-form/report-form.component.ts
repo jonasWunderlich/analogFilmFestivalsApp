@@ -7,18 +7,17 @@ import { Report, ReportCreate } from 'src/app/core/_models/report';
 import { GenericContentFormComponent } from 'src/app/core/generics/generic-content-form.component';
 
 @Component({
-  selector: 'app-report-form',
-  templateUrl: './report-form.component.html',
-  styleUrls: ['./report-form.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgFor,
-    NgIf,
-    LocalIsoDateValueAccessorModule,
-    ReactiveFormsModule,
-    RouterLink,
-  ],
+    selector: 'app-report-form',
+    templateUrl: './report-form.component.html',
+    styleUrls: ['./report-form.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgFor,
+        NgIf,
+        LocalIsoDateValueAccessorModule,
+        ReactiveFormsModule,
+        RouterLink,
+    ]
 })
 export class ReportFormComponent
   extends GenericContentFormComponent<Report, ReportCreate>

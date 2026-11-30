@@ -8,7 +8,10 @@ import {
 } from '@angular/core';
 import { NonNullableFormBuilder } from '@angular/forms';
 
-@Component({ template: '' })
+@Component({
+    template: '',
+    standalone: false
+})
 export abstract class GenericContentFormComponent<T extends { id: string }, TC>
   implements OnChanges
 {

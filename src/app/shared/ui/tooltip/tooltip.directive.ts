@@ -13,7 +13,8 @@ import {
 import { TooltipComponent } from './tooltip.component';
 
 @Directive({
-  selector: '[appTooltip]',
+    selector: '[appTooltip]',
+    standalone: false
 })
 export class TooltipDirective implements OnDestroy {
   @Input('appTooltip') tooltip = '';

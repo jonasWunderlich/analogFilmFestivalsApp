@@ -23,12 +23,11 @@ import {
 } from 'src/app/core/_models/auditorium';
 
 @Component({
-  selector: 'app-auditorium-form',
-  templateUrl: './auditorium-form.component.html',
-  styleUrls: ['./auditorium-form.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [ReactiveFormsModule, NgFor],
+    selector: 'app-auditorium-form',
+    templateUrl: './auditorium-form.component.html',
+    styleUrls: ['./auditorium-form.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [ReactiveFormsModule, NgFor]
 })
 export class AuditoriumFormComponent {
   @Output() submitEvent = new EventEmitter<AuditoriumCreate>();

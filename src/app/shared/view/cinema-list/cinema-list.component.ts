@@ -4,12 +4,11 @@ import { RouterLink } from '@angular/router';
 import { Cinema } from 'src/app/core/_models/cinema';
 
 @Component({
-  selector: 'app-cinema-list',
-  templateUrl: './cinema-list.component.html',
-  styleUrls: ['./cinema-list.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [NgFor, RouterLink],
+    selector: 'app-cinema-list',
+    templateUrl: './cinema-list.component.html',
+    styleUrls: ['./cinema-list.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [NgFor, RouterLink]
 })
 export class CinemaListComponent {
   _cinemas: Cinema[] = [];

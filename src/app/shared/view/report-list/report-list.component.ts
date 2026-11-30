@@ -4,12 +4,11 @@ import { RouterLink } from '@angular/router';
 import { Report } from 'src/app/core/_models/report';
 
 @Component({
-  selector: 'app-report-list',
-  templateUrl: './report-list.component.html',
-  styleUrls: ['./report-list.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [RouterLink, NgFor, DatePipe],
+    selector: 'app-report-list',
+    templateUrl: './report-list.component.html',
+    styleUrls: ['./report-list.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [RouterLink, NgFor, DatePipe]
 })
 export class ReportListComponent {
   private _reports: Report[] = [];

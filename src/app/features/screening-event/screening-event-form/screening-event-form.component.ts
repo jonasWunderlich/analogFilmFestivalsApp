@@ -12,18 +12,17 @@ import { GenericContentFormComponent } from 'src/app/core/generics/generic-conte
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-screening-event-form',
-  templateUrl: './screening-event-form.component.html',
-  styleUrls: ['./screening-event-form.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgFor,
-    NgIf,
-    LocalIsoDateValueAccessorModule,
-    ReactiveFormsModule,
-    RouterLink,
-  ],
+    selector: 'app-screening-event-form',
+    templateUrl: './screening-event-form.component.html',
+    styleUrls: ['./screening-event-form.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgFor,
+        NgIf,
+        LocalIsoDateValueAccessorModule,
+        ReactiveFormsModule,
+        RouterLink,
+    ]
 })
 export class ScreeningEventFormComponent
   extends GenericContentFormComponent<ScreeningEvent, ScreeningEventCreate>

@@ -7,11 +7,12 @@ import {
 import { ScreeningEventEditService } from './screening-event-edit.service';
 
 @Component({
-  selector: 'app-screening-event-edit',
-  templateUrl: './screening-event-edit.component.html',
-  styleUrls: ['./screening-event-edit.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [ScreeningEventEditService],
+    selector: 'app-screening-event-edit',
+    templateUrl: './screening-event-edit.component.html',
+    styleUrls: ['./screening-event-edit.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [ScreeningEventEditService],
+    standalone: false
 })
 export class ScreeningEventEditComponent implements OnInit {
   screeningEvent$ = this.facade.event$;

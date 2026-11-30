@@ -3,11 +3,12 @@ import { ActivatedRoute } from '@angular/router';
 import { ReportDetailsService } from './report-details.service';
 
 @Component({
-  selector: 'app-report-details',
-  templateUrl: './report-details.component.html',
-  styleUrls: ['./report-details.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [ReportDetailsService],
+    selector: 'app-report-details',
+    templateUrl: './report-details.component.html',
+    styleUrls: ['./report-details.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [ReportDetailsService],
+    standalone: false
 })
 export class ReportDetailsComponent implements OnInit {
   activeReport$ = this.facade.activeReport$;

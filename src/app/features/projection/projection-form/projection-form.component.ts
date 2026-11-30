@@ -7,18 +7,17 @@ import { Projection, ProjectionCreate } from 'src/app/core/_models/projection';
 import { GenericContentFormComponent } from 'src/app/core/generics/generic-content-form.component';
 
 @Component({
-  selector: 'app-projection-form',
-  templateUrl: './projection-form.component.html',
-  styleUrls: ['./projection-form.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgFor,
-    NgIf,
-    LocalIsoDateValueAccessorModule,
-    ReactiveFormsModule,
-    RouterLink,
-  ],
+    selector: 'app-projection-form',
+    templateUrl: './projection-form.component.html',
+    styleUrls: ['./projection-form.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgFor,
+        NgIf,
+        LocalIsoDateValueAccessorModule,
+        ReactiveFormsModule,
+        RouterLink,
+    ]
 })
 export class ProjectionFormComponent
   extends GenericContentFormComponent<Projection, ProjectionCreate>

@@ -3,11 +3,12 @@ import { ActivatedRoute } from '@angular/router';
 import { CinemaDetailsService } from './cinema-details.service';
 
 @Component({
-  selector: 'app-cinema',
-  templateUrl: './cinema-details.component.html',
-  styleUrls: ['./cinema-details.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [CinemaDetailsService],
+    selector: 'app-cinema',
+    templateUrl: './cinema-details.component.html',
+    styleUrls: ['./cinema-details.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [CinemaDetailsService],
+    standalone: false
 })
 export class CinemaDetailsComponent implements OnInit {
   cinema$ = this.facade.cinema$;

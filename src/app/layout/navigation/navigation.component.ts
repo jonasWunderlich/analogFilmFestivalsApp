@@ -5,12 +5,11 @@ import { LoggedinOnlyDirective } from 'src/app/core/guards/loggedin-only.directi
 import { AuthService } from 'src/app/core/services/auth.service';
 
 @Component({
-  selector: 'app-navigation',
-  templateUrl: './navigation.component.html',
-  styleUrls: ['./navigation.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [RouterLink, RouterLinkActive, NgIf, LoggedinOnlyDirective],
+    selector: 'app-navigation',
+    templateUrl: './navigation.component.html',
+    styleUrls: ['./navigation.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [RouterLink, RouterLinkActive, NgIf, LoggedinOnlyDirective]
 })
 export class NavigationComponent {
   auth = inject(AuthService);

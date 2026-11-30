@@ -4,11 +4,12 @@ import { ReportService } from '../report.service';
 import { ReportCreateFacadeService } from './report-create.service';
 
 @Component({
-  selector: 'app-report-create',
-  templateUrl: './report-create.component.html',
-  styleUrls: ['./report-create.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [ReportCreateFacadeService],
+    selector: 'app-report-create',
+    templateUrl: './report-create.component.html',
+    styleUrls: ['./report-create.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [ReportCreateFacadeService],
+    standalone: false
 })
 export class ReportCreateComponent {
   constructor(private readonly service: ReportService) {}

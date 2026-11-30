@@ -25,13 +25,12 @@ import { Store } from '@ngrx/store';
 import { RouterLink } from '@angular/router';
 
 @Component({
-  selector: 'app-cinema-form',
-  templateUrl: './cinema-form.component.html',
-  styleUrls: ['./cinema-form.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [ReactiveFormsModule, NgIf, RouterLink],
-  providers: [PositionstackService],
+    selector: 'app-cinema-form',
+    templateUrl: './cinema-form.component.html',
+    styleUrls: ['./cinema-form.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [ReactiveFormsModule, NgIf, RouterLink],
+    providers: [PositionstackService]
 })
 export class CinemaFormComponent
   extends GenericContentFormComponent<Cinema, CinemaCreate>
