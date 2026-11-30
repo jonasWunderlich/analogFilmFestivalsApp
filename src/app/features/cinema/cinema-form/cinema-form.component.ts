@@ -1,4 +1,3 @@
-import { NgIf } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -7,6 +6,8 @@ import {
   OnInit,
 } from '@angular/core';
 import { ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { Store } from '@ngrx/store';
 import {
   Subscription,
   debounceTime,
@@ -14,23 +15,21 @@ import {
   filter,
   switchMap,
 } from 'rxjs';
+import { Cinema, CinemaCreate } from 'src/app/core/_models/cinema';
+import { GenericContentFormComponent } from 'src/app/core/generics/generic-content-form.component';
 import {
   PositionStackResults,
   PositionstackService,
 } from 'src/app/core/services/positionstack.service';
-import { Cinema, CinemaCreate } from 'src/app/core/_models/cinema';
 import { postCodeFormat } from 'src/app/core/validators/postcode.validator';
-import { GenericContentFormComponent } from 'src/app/core/generics/generic-content-form.component';
-import { Store } from '@ngrx/store';
-import { RouterLink } from '@angular/router';
 
 @Component({
-    selector: 'app-cinema-form',
-    templateUrl: './cinema-form.component.html',
-    styleUrls: ['./cinema-form.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [ReactiveFormsModule, NgIf, RouterLink],
-    providers: [PositionstackService]
+  selector: 'app-cinema-form',
+  templateUrl: './cinema-form.component.html',
+  styleUrls: ['./cinema-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ReactiveFormsModule, RouterLink],
+  providers: [PositionstackService],
 })
 export class CinemaFormComponent
   extends GenericContentFormComponent<Cinema, CinemaCreate>

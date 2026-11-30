@@ -1,20 +1,17 @@
 <i>Übersicht</i>
 <h2>Erfahrungsberichte</h2>
 
-<ng-container
-  *ngFor="let report of reports$ | ngrxPush; trackBy: trackByReportId"
->
-  <div class="report">
-    <p class="prefix-date">{{ report.date | date }}</p>
-    <a [routerLink]="['/', 'report', report.id]"
-      ><h3>{{ report.title }}</h3></a
-    >
-    <p>{{ report.text }}</p>
-  </div>
-
-  <app-overview-list-actions
-    path="report"
-    [id]="report.id"
-    (deleteEvent)="delete(report.id)"
-  ></app-overview-list-actions>
-</ng-container>
+@for (report of reports$ | ngrxPush; track trackByReportId($index, report)) {
+<div class="report">
+  <p class="prefix-date">{{ report.date | date }}</p>
+  <a [routerLink]="['/', 'report', report.id]"
+    ><h3>{{ report.title }}</h3></a
+  >
+  <p>{{ report.text }}</p>
+</div>
+<app-overview-list-actions
+  path="report"
+  [id]="report.id"
+  (deleteEvent)="delete(report.id)"
+></app-overview-list-actions>
+}

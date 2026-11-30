@@ -1,28 +1,21 @@
-import { NgFor, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnChanges } from '@angular/core';
 import { ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { LocalIsoDateValueAccessorModule } from 'angular-date-value-accessor';
-import { generateSelectOptionsFromEnum } from 'src/app/core/utilities/utilities';
 import { ScreeningEventType } from 'src/app/core/_models/sceening-event-type';
 import {
   ScreeningEvent,
   ScreeningEventCreate,
 } from 'src/app/core/_models/screening-event';
 import { GenericContentFormComponent } from 'src/app/core/generics/generic-content-form.component';
-import { RouterLink } from '@angular/router';
+import { generateSelectOptionsFromEnum } from 'src/app/core/utilities/utilities';
 
 @Component({
-    selector: 'app-screening-event-form',
-    templateUrl: './screening-event-form.component.html',
-    styleUrls: ['./screening-event-form.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [
-        NgFor,
-        NgIf,
-        LocalIsoDateValueAccessorModule,
-        ReactiveFormsModule,
-        RouterLink,
-    ]
+  selector: 'app-screening-event-form',
+  templateUrl: './screening-event-form.component.html',
+  styleUrls: ['./screening-event-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [LocalIsoDateValueAccessorModule, ReactiveFormsModule, RouterLink],
 })
 export class ScreeningEventFormComponent
   extends GenericContentFormComponent<ScreeningEvent, ScreeningEventCreate>

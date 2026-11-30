@@ -1,8 +1,9 @@
 <i>Formular</i>
 <h2>Erfahrungsbericht bearbeiten</h2>
+@if (report$ | ngrxPush; as report) {
 <app-report-form
-  *ngIf="report$ | ngrxPush as report"
   [inputValue]="report"
   (submitEvent)="update($event)"
   (deleteEvent)="delete($event)"
 ></app-report-form>
+}

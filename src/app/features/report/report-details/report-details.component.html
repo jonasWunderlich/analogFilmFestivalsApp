@@ -1,24 +1,24 @@
-<ng-container *ngIf="activeReport$ | ngrxPush as report">
-  <i>Erfahrungsbericht</i>
-  <app-overview-list-actions
-    path="report"
-    [id]="report.id"
-    (deleteEvent)="delete(report.id)"
-  ></app-overview-list-actions>
-  <h2>{{ report.title }}</h2>
-  <p>{{ report.date | date }}</p>
-  <p>{{ report.text }}</p>
-</ng-container>
+@if (activeReport$ | ngrxPush; as report) {
+<i>Erfahrungsbericht</i>
+<app-overview-list-actions
+  path="report"
+  [id]="report.id"
+  (deleteEvent)="delete(report.id)"
+></app-overview-list-actions>
+<h2>{{ report.title }}</h2>
+<p>{{ report.date | date }}</p>
+<p>{{ report.text }}</p>
+}
 
 <app-projection-list
   [projections]="relatedProjections$ | ngrxPush"
 ></app-projection-list>
 
-<ng-container *ngIf="relatedCinema$ | ngrxPush as cinema">
-  <a [routerLink]="['/', 'cinema', cinema.id]"
-    ><strong>{{ cinema.title }}</strong></a
-  >
-  | {{ cinema.street }}<br />
-</ng-container>
+@if (relatedCinema$ | ngrxPush; as cinema) {
+<a [routerLink]="['/', 'cinema', cinema.id]"
+  ><strong>{{ cinema.title }}</strong></a
+>
+| {{ cinema.street }}<br />
+}
 
 <app-movie-list [movies]="relatedMovies$ | ngrxPush"></app-movie-list>

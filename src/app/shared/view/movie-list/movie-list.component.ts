@@ -1,14 +1,13 @@
-import { NgFor, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { TmdbMovieDetail } from 'src/app/core/tmdb/tmdb.models';
 import { TooltipModule } from 'src/app/shared/ui/tooltip/tooltip.module';
 
 @Component({
-    selector: 'app-movie-list',
-    templateUrl: './movie-list.component.html',
-    styleUrls: ['./movie-list.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [NgFor, NgIf, TooltipModule]
+  selector: 'app-movie-list',
+  templateUrl: './movie-list.component.html',
+  styleUrls: ['./movie-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [TooltipModule],
 })
 export class MovieListComponent {
   private _movies: TmdbMovieDetail[] = [];

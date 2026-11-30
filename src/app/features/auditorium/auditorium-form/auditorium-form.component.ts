@@ -1,4 +1,3 @@
-import { NgFor } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -12,22 +11,22 @@ import {
   Validators,
 } from '@angular/forms';
 import {
-  AuditoriumCreate,
   AUDITORIUM_ATTRIBUTES,
-  PROJECTORS_OPTIONS,
+  AuditoriumCreate,
   PROJECTOR_35_DUAL,
   PROJECTOR_DCP,
+  PROJECTORS_OPTIONS,
   SOUND_MONO,
   SOUND_OPTIONS,
   SOUND_STEREO,
 } from 'src/app/core/_models/auditorium';
 
 @Component({
-    selector: 'app-auditorium-form',
-    templateUrl: './auditorium-form.component.html',
-    styleUrls: ['./auditorium-form.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [ReactiveFormsModule, NgFor]
+  selector: 'app-auditorium-form',
+  templateUrl: './auditorium-form.component.html',
+  styleUrls: ['./auditorium-form.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [ReactiveFormsModule],
 })
 export class AuditoriumFormComponent {
   @Output() submitEvent = new EventEmitter<AuditoriumCreate>();

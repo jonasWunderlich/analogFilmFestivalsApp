@@ -1,8 +1,9 @@
 <i>Formular</i>
 <h2>Event bearbeiten</h2>
+@if (screeningEvent$ | ngrxPush; as screeningEvent) {
 <app-screening-event-form
-  *ngIf="screeningEvent$ | ngrxPush as screeningEvent"
   [inputValue]="screeningEvent"
   (submitEvent)="update($event)"
   (deleteEvent)="delete($event)"
 ></app-screening-event-form>
+}

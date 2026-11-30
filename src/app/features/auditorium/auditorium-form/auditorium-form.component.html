@@ -18,9 +18,11 @@
 
     <label for="seats">Besonderheiten</label>
     <select formControlName="attributes" id="attributes" multiple>
-      <option *ngFor="let attr of attributeOptions" [value]="attr.id">
+      @for (attr of attributeOptions; track attr) {
+      <option [value]="attr.id">
         {{ attr.name }}
       </option>
+      }
     </select>
   </fieldset>
 
@@ -28,15 +30,19 @@
     <legend>Technik</legend>
     <label for="projectors">Projektoren</label>
     <select formControlName="projectors" id="projectors" multiple>
-      <option *ngFor="let proj of projectorOptions" [value]="proj.id">
+      @for (proj of projectorOptions; track proj) {
+      <option [value]="proj.id">
         {{ proj.name }}
       </option>
+      }
     </select>
     <label for="sound">Tontechnik</label>
     <select formControlName="sound" id="sound" multiple>
-      <option *ngFor="let sound of soundOptions" [value]="sound.id">
+      @for (sound of soundOptions; track sound) {
+      <option [value]="sound.id">
         {{ sound.name }}
       </option>
+      }
     </select>
   </fieldset>
 

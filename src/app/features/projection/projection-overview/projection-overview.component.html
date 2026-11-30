@@ -1,13 +1,9 @@
 <i>Übersicht</i>
 <h2>Projektionen</h2>
 
-<div
-  *ngFor="
-    let projection of projections$ | ngrxPush;
-    trackBy: trackByProjectionId
-  "
-  class="c-projection-overview__projection"
->
+@for ( projection of projections$ | ngrxPush; track trackByProjectionId($index,
+projection)) {
+<div class="c-projection-overview__projection">
   <div class="movie">
     <div>
       <p>
@@ -33,3 +29,4 @@
     </div>
   </div>
 </div>
+}

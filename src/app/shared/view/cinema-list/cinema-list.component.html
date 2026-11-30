@@ -1,9 +1,11 @@
 <h3>Kino(s):</h3>
 <ul>
-  <li *ngFor="let cinema of cinemas">
+  @for (cinema of cinemas; track cinema) {
+  <li>
     <a [routerLink]="['/', 'cinema', cinema.id]"
       ><strong>{{ cinema.title }}</strong></a
     >
     | {{ cinema.street }}<br />
   </li>
+  }
 </ul>
