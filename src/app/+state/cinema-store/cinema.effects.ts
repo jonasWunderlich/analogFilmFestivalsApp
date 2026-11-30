@@ -29,10 +29,10 @@ export class CinemaEffects {
       switchMap(() =>
         this.analogHttpService.getCinemas().pipe(
           map((cinemas) => CinemaActions.loadCinemasSucceeded({ cinemas })),
-          catchError((error) => of(CinemaActions.loadCinemasFailed({ error })))
-        )
-      )
-    )
+          catchError((error) => of(CinemaActions.loadCinemasFailed({ error }))),
+        ),
+      ),
+    ),
   );
 
   loadCinemasSucceeded$ = createEffect(
@@ -42,11 +42,11 @@ export class CinemaEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.loadAllSuccess,
-            'Kino'
-          )
-        )
+            'Kino',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   loadCinemasFailed$ = createEffect(
@@ -56,11 +56,11 @@ export class CinemaEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.loadAllFail,
-            'Kino'
-          )
-        )
+            'Kino',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* LOAD CINEMA BY ID */
@@ -73,10 +73,10 @@ export class CinemaEffects {
         this.analogHttpService.getCinemaById(params.id).pipe(
           map((cinema) => CinemaActions.loadCinemaByIdSucceeded({ cinema })),
           catchError((error) =>
-            of(CinemaActions.loadCinemaByIdFailed({ error }))
-          )
-        )
-      )
+            of(CinemaActions.loadCinemaByIdFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -87,11 +87,11 @@ export class CinemaEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.loadOneSuccess,
-            'Kino'
-          )
-        )
+            'Kino',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   loadCinemaByIdFailed$ = createEffect(
@@ -101,11 +101,11 @@ export class CinemaEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.loadOneFail,
-            'Kino'
-          )
-        )
+            'Kino',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* CREATE SCREENING EVENT BY ID */
@@ -117,9 +117,11 @@ export class CinemaEffects {
       switchMap((params) =>
         this.analogHttpService.createCinema(params?.cinema).pipe(
           map((cinema) => CinemaActions.createCinemaSucceeded({ cinema })),
-          catchError((error) => of(CinemaActions.createCinemaFailed({ error })))
-        )
-      )
+          catchError((error) =>
+            of(CinemaActions.createCinemaFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -130,11 +132,11 @@ export class CinemaEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.createdSuccess,
-            'Kino'
-          )
-        )
+            'Kino',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   createCinemaFailed$ = createEffect(
@@ -144,11 +146,11 @@ export class CinemaEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.createdFail,
-            'Kino'
-          )
-        )
+            'Kino',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* UPDATE SCREENING EVENT BY ID */
@@ -159,14 +161,16 @@ export class CinemaEffects {
       filter(
         (params) =>
           neitherNullNorUndefined(params?.id) &&
-          neitherNullNorUndefined(params?.cinema)
+          neitherNullNorUndefined(params?.cinema),
       ),
       switchMap((params) =>
         this.analogHttpService.updateCinema(params?.id, params?.cinema).pipe(
           map((cinema) => CinemaActions.updateCinemaSucceeded({ cinema })),
-          catchError((error) => of(CinemaActions.updateCinemaFailed({ error })))
-        )
-      )
+          catchError((error) =>
+            of(CinemaActions.updateCinemaFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -177,11 +181,11 @@ export class CinemaEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.updatedSuccess,
-            'Kino'
-          )
-        )
+            'Kino',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   updateCinemaFailed$ = createEffect(
@@ -191,11 +195,11 @@ export class CinemaEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.updatedFail,
-            'Kino'
-          )
-        )
+            'Kino',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* DELETE SCREENING EVENT BY ID */
@@ -207,9 +211,11 @@ export class CinemaEffects {
       switchMap((params) =>
         this.analogHttpService.deleteCinema(params?.id).pipe(
           map((id) => CinemaActions.deleteCinemaSucceeded({ id })),
-          catchError((error) => of(CinemaActions.deleteCinemaFailed({ error })))
-        )
-      )
+          catchError((error) =>
+            of(CinemaActions.deleteCinemaFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -220,11 +226,11 @@ export class CinemaEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.deletedSuccess,
-            'Kino'
-          )
-        )
+            'Kino',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   deleteCinemaFailed$ = createEffect(
@@ -234,10 +240,10 @@ export class CinemaEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.deletedFail,
-            'Kino'
-          )
-        )
+            'Kino',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 }

@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { CalendarOptions } from '@fullcalendar/core';
+import { CalendarOptions } from '@fullcalendar/angular';
 import { ScreeningEvent } from 'src/app/core/_models/screening-event';
 import { ScreeningEventOverviewService } from './screening-event-overview.service';
 
 @Component({
-    selector: 'app-screening-event-overview',
-    templateUrl: './screening-event-overview.component.html',
-    styleUrls: ['./screening-event-overview.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [ScreeningEventOverviewService],
-    standalone: false
+  selector: 'app-screening-event-overview',
+  templateUrl: './screening-event-overview.component.html',
+  styleUrls: ['./screening-event-overview.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [ScreeningEventOverviewService],
+  standalone: false,
 })
 export class ScreeningEventOverviewComponent implements OnInit {
   calendarOptions: CalendarOptions = {};

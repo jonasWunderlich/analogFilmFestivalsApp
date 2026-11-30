@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { ProjectionCreate } from 'src/app/core/_models/projection';
 import {
@@ -6,11 +7,13 @@ import {
   triggerProjectionRemoval,
   triggerProjectionUpdate,
 } from './projection.actions';
-import { Router } from '@angular/router';
 
 @Injectable()
 export class ProjectionService {
-  constructor(private readonly store: Store, private readonly router: Router) {}
+  constructor(
+    private readonly store: Store,
+    private readonly router: Router,
+  ) {}
 
   create(projection: ProjectionCreate): void {
     this.store.dispatch(triggerProjectionCreation(projection));

@@ -4,19 +4,19 @@ import { Report, ReportCreate } from 'src/app/core/_models/report';
 import { ReportEditService } from './report-edit.service';
 
 @Component({
-    selector: 'app-report-edit',
-    templateUrl: './report-edit.component.html',
-    styleUrls: ['./report-edit.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [ReportEditService],
-    standalone: false
+  selector: 'app-report-edit',
+  templateUrl: './report-edit.component.html',
+  styleUrls: ['./report-edit.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [ReportEditService],
+  standalone: false,
 })
 export class ReportEditComponent implements OnInit {
   report$ = this.service.activeReport$;
 
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly service: ReportEditService
+    private readonly service: ReportEditService,
   ) {}
 
   ngOnInit(): void {

@@ -2,10 +2,10 @@ import {
   ApplicationRef,
   ComponentRef,
   createComponent,
-  EnvironmentInjector,
   Directive,
   ElementRef,
   EmbeddedViewRef,
+  EnvironmentInjector,
   HostListener,
   Injector,
   Input,
@@ -14,8 +14,8 @@ import {
 import { TooltipComponent } from './tooltip.component';
 
 @Directive({
-    selector: '[appTooltip]',
-    standalone: false
+  selector: '[appTooltip]',
+  standalone: false,
 })
 export class TooltipDirective implements OnDestroy {
   @Input('appTooltip') tooltip = '';
@@ -26,7 +26,7 @@ export class TooltipDirective implements OnDestroy {
     private elementRef: ElementRef,
     private appRef: ApplicationRef,
     private environmentInjector: EnvironmentInjector,
-    private injector: Injector
+    private injector: Injector,
   ) {}
 
   private setTooltipComponentProperties() {

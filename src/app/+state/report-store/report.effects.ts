@@ -1,20 +1,20 @@
 import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 
-import { catchError, map, switchMap, tap } from 'rxjs/operators';
 import { filter, of } from 'rxjs';
-import * as ReportActions from './report.actions';
-import { NotificationService } from 'src/app/core/services/notification.service';
-import { AnalogKinoBackendService } from 'src/app/core/services/analog-kino-http.service';
-import { neitherNullNorUndefined } from 'src/app/core/utilities/null-or-undefined';
-import {
-  triggerReportCreation,
-  triggerReportUpdate,
-  triggerReportRemoval,
-} from 'src/app/features/report/report.actions';
+import { catchError, map, switchMap, tap } from 'rxjs/operators';
 import { NOTIFICATION_MESSAGES } from 'src/app/core/constants/notification-messages';
+import { AnalogKinoBackendService } from 'src/app/core/services/analog-kino-http.service';
+import { NotificationService } from 'src/app/core/services/notification.service';
+import { neitherNullNorUndefined } from 'src/app/core/utilities/null-or-undefined';
 import { enteredReportDetails } from 'src/app/features/report/report-details/report-details.actions';
 import { enteredReportEdit } from 'src/app/features/report/report-edit/report-edit.actions';
+import {
+  triggerReportCreation,
+  triggerReportRemoval,
+  triggerReportUpdate,
+} from 'src/app/features/report/report.actions';
+import * as ReportActions from './report.actions';
 
 @Injectable()
 export class ReportEffects {
@@ -30,10 +30,10 @@ export class ReportEffects {
       switchMap(() =>
         this.analogHttpService.getReports().pipe(
           map((reports) => ReportActions.loadReportsSucceeded({ reports })),
-          catchError((error) => of(ReportActions.loadReportsFailed({ error })))
-        )
-      )
-    )
+          catchError((error) => of(ReportActions.loadReportsFailed({ error }))),
+        ),
+      ),
+    ),
   );
 
   loadReportsSucceeded$ = createEffect(
@@ -43,11 +43,11 @@ export class ReportEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.loadAllSuccess,
-            'Erfahrungsbericht'
-          )
-        )
+            'Erfahrungsbericht',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   loadReportsFailed$ = createEffect(
@@ -57,11 +57,11 @@ export class ReportEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.loadOneFail,
-            'Erfahrungsbericht'
-          )
-        )
+            'Erfahrungsbericht',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* LOAD REPORT BY ID */
@@ -74,10 +74,10 @@ export class ReportEffects {
         this.analogHttpService.getReportById(params.id).pipe(
           map((report) => ReportActions.loadReportByIdSucceeded({ report })),
           catchError((error) =>
-            of(ReportActions.loadReportByIdFailed({ error }))
-          )
-        )
-      )
+            of(ReportActions.loadReportByIdFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -88,11 +88,11 @@ export class ReportEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.loadOneSuccess,
-            'Erfahrungsbericht'
-          )
-        )
+            'Erfahrungsbericht',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   loadReportByIdFailed$ = createEffect(
@@ -102,11 +102,11 @@ export class ReportEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.loadOneFail,
-            'Erfahrungsbericht'
-          )
-        )
+            'Erfahrungsbericht',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* CREATE REPORT BY ID */
@@ -118,9 +118,11 @@ export class ReportEffects {
       switchMap((params) =>
         this.analogHttpService.createReport(params?.report).pipe(
           map((report) => ReportActions.createReportSucceeded({ report })),
-          catchError((error) => of(ReportActions.createReportFailed({ error })))
-        )
-      )
+          catchError((error) =>
+            of(ReportActions.createReportFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -131,11 +133,11 @@ export class ReportEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.createdSuccess,
-            'Erfahrungsbericht'
-          )
-        )
+            'Erfahrungsbericht',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   createReportFailed$ = createEffect(
@@ -145,11 +147,11 @@ export class ReportEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.createdFail,
-            'Erfahrungsbericht'
-          )
-        )
+            'Erfahrungsbericht',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* UPDATE REPORT BY ID */
@@ -160,14 +162,16 @@ export class ReportEffects {
       filter(
         (params) =>
           neitherNullNorUndefined(params?.id) &&
-          neitherNullNorUndefined(params?.report)
+          neitherNullNorUndefined(params?.report),
       ),
       switchMap((params) =>
         this.analogHttpService.updateReport(params?.id, params?.report).pipe(
           map((report) => ReportActions.updateReportSucceeded({ report })),
-          catchError((error) => of(ReportActions.updateReportFailed({ error })))
-        )
-      )
+          catchError((error) =>
+            of(ReportActions.updateReportFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -178,11 +182,11 @@ export class ReportEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.updatedSuccess,
-            'Erfahrungsbericht'
-          )
-        )
+            'Erfahrungsbericht',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   updateReportFailed$ = createEffect(
@@ -192,11 +196,11 @@ export class ReportEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.updatedFail,
-            'Erfahrungsbericht'
-          )
-        )
+            'Erfahrungsbericht',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* DELETE REPORT BY ID */
@@ -208,9 +212,11 @@ export class ReportEffects {
       switchMap((params) =>
         this.analogHttpService.deleteReport(params?.id).pipe(
           map((id) => ReportActions.deleteReportSucceeded({ id })),
-          catchError((error) => of(ReportActions.deleteReportFailed({ error })))
-        )
-      )
+          catchError((error) =>
+            of(ReportActions.deleteReportFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -221,11 +227,11 @@ export class ReportEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.deletedSuccess,
-            'Erfahrungsbericht'
-          )
-        )
+            'Erfahrungsbericht',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   deleteReportFailed$ = createEffect(
@@ -235,10 +241,10 @@ export class ReportEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.deletedFail,
-            'Erfahrungsbericht'
-          )
-        )
+            'Erfahrungsbericht',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 }

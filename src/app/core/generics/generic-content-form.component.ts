@@ -14,9 +14,10 @@ import { NonNullableFormBuilder } from '@angular/forms';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
-export abstract class GenericContentFormComponent<T extends { id: string }, TC>
-  implements OnChanges
-{
+export abstract class GenericContentFormComponent<
+  T extends { id: string },
+  TC,
+> implements OnChanges {
   editMode = false;
   fb = inject(NonNullableFormBuilder);
   form?: any;

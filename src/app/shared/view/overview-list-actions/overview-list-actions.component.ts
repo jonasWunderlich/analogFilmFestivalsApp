@@ -10,11 +10,11 @@ import { ConfirmDirective } from 'src/app/core/directives/confirm.directive';
 import { LoggedinOnlyDirective } from 'src/app/core/guards/loggedin-only.directive';
 
 @Component({
-    selector: 'app-overview-list-actions',
-    templateUrl: './overview-list-actions.component.html',
-    styleUrls: ['./overview-list-actions.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, ConfirmDirective, LoggedinOnlyDirective]
+  selector: 'app-overview-list-actions',
+  templateUrl: './overview-list-actions.component.html',
+  styleUrls: ['./overview-list-actions.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [RouterLink, ConfirmDirective, LoggedinOnlyDirective],
 })
 export class OverviewListActionsComponent {
   @Input() id = '';

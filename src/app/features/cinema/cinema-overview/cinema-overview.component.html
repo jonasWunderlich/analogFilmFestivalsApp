@@ -2,18 +2,19 @@
 <h2>Kinos</h2>
 
 @if (loading$ | ngrxPush) {
-<app-loading title="Kinos werden geladen..."></app-loading>
-} @for (cinema of cinemas$ | ngrxPush; track trackByCinemaId($index, cinema)) {
-<div class="c-cinema-overview__cinema">
-  <a [routerLink]="['/', 'cinema', cinema.id]"
-    ><h3>{{ cinema.title }}</h3></a
-  >
-  <p>{{ cinema.street }}</p>
-  <p>{{ cinema.postcode }} {{ cinema.city }}</p>
-  <app-overview-list-actions
-    path="cinema"
-    [id]="cinema.id"
-    (deleteEvent)="delete(cinema.id)"
-  ></app-overview-list-actions>
-</div>
+  <app-loading title="Kinos werden geladen..."></app-loading>
+}
+@for (cinema of cinemas$ | ngrxPush; track trackByCinemaId($index, cinema)) {
+  <div class="c-cinema-overview__cinema">
+    <a [routerLink]="['/', 'cinema', cinema.id]"
+      ><h3>{{ cinema.title }}</h3></a
+    >
+    <p>{{ cinema.street }}</p>
+    <p>{{ cinema.postcode }} {{ cinema.city }}</p>
+    <app-overview-list-actions
+      path="cinema"
+      [id]="cinema.id"
+      (deleteEvent)="delete(cinema.id)"
+    ></app-overview-list-actions>
+  </div>
 }

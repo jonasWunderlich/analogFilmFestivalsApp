@@ -1,12 +1,12 @@
 import { Injectable } from '@angular/core';
+import { Store } from '@ngrx/store';
+import { selectActiveCinema } from 'src/app/+state/cinema-store/cinema.selectors';
 import { AuditoriumCreate } from 'src/app/core/_models/auditorium';
 import {
   triggerAuditoriumCreation,
   triggerAuditoriumRemoval,
   triggerAuditoriumUpdate,
 } from './auditorium.actions';
-import { Store } from '@ngrx/store';
-import { selectActiveCinema } from 'src/app/+state/cinema-store/cinema.selectors';
 
 @Injectable()
 export class AuditoriumService {
@@ -26,7 +26,7 @@ export class AuditoriumService {
   update(auditorium: AuditoriumCreate): void {
     if (this.activeAuditoriumId) {
       this.store.dispatch(
-        triggerAuditoriumUpdate(this.activeAuditoriumId, auditorium)
+        triggerAuditoriumUpdate(this.activeAuditoriumId, auditorium),
       );
     }
   }

@@ -12,7 +12,7 @@ export class ReportEditService {
 
   constructor(
     private readonly store: Store,
-    private readonly common: ReportService
+    private readonly common: ReportService,
   ) {}
 
   setActiveId(id: string | undefined): void {

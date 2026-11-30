@@ -36,9 +36,10 @@
 
     <li>
       @if (!auth.isAuthenticated) {
-      <button class="small" (click)="auth.login()">Login</button>
-      } @if (auth.isAuthenticated) {
-      <button class="small" (click)="auth.logout()">Logout</button>
+        <button class="small" (click)="auth.login()">Login</button>
+      }
+      @if (auth.isAuthenticated) {
+        <button class="small" (click)="auth.logout()">Logout</button>
       }
     </li>
   </ul>

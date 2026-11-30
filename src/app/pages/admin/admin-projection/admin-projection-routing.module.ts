@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { ProjectionCreateComponent } from 'src/app/features/projection/projection-create/projection-create.component';
 import { ProjectionEditComponent } from 'src/app/features/projection/projection-edit/projection-edit.component';
 

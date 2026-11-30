@@ -3,12 +3,12 @@ import { Cinema } from 'src/app/core/_models/cinema';
 import { CinemaOverviewService } from './cinema-overview.service';
 
 @Component({
-    selector: 'app-cinema-overview',
-    templateUrl: './cinema-overview.component.html',
-    styleUrls: ['./cinema-overview.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [CinemaOverviewService],
-    standalone: false
+  selector: 'app-cinema-overview',
+  templateUrl: './cinema-overview.component.html',
+  styleUrls: ['./cinema-overview.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [CinemaOverviewService],
+  standalone: false,
 })
 export class CinemaOverviewComponent {
   cinemas$ = this.facade.cinemas$;

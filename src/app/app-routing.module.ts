@@ -17,7 +17,7 @@ const routes: Routes = [
     path: 'event',
     loadChildren: () =>
       import('./pages/screening-event/screening-event.module').then(
-        (m) => m.ScreeningEventModule
+        (m) => m.ScreeningEventModule,
       ),
   },
   {
@@ -34,7 +34,7 @@ const routes: Routes = [
     path: 'projection',
     loadChildren: () =>
       import('./pages/projection/projection.module').then(
-        (m) => m.ProjectionModule
+        (m) => m.ProjectionModule,
       ),
   },
   {

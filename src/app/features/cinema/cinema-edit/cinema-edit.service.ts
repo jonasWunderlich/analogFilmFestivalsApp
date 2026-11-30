@@ -12,7 +12,7 @@ export class CinemaEditService {
 
   constructor(
     private readonly store: Store,
-    private readonly common: CinemaService
+    private readonly common: CinemaService,
   ) {}
 
   setActiveId(id: string | undefined): void {

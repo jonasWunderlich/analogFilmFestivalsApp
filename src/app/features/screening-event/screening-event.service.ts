@@ -10,7 +10,10 @@ import {
 
 @Injectable()
 export class ScreeningEventService {
-  constructor(private readonly store: Store, private readonly router: Router) {}
+  constructor(
+    private readonly store: Store,
+    private readonly router: Router,
+  ) {}
 
   create(screeningEvent: ScreeningEventCreate): void {
     this.store.dispatch(triggerScreeningEventCreation(screeningEvent));

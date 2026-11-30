@@ -1,11 +1,11 @@
 <h3>Kino(s):</h3>
 <ul>
   @for (cinema of cinemas; track cinema) {
-  <li>
-    <a [routerLink]="['/', 'cinema', cinema.id]"
-      ><strong>{{ cinema.title }}</strong></a
-    >
-    | {{ cinema.street }}<br />
-  </li>
+    <li>
+      <a [routerLink]="['/', 'cinema', cinema.id]"
+        ><strong>{{ cinema.title }}</strong></a
+      >
+      | {{ cinema.street }}<br />
+    </li>
   }
 </ul>

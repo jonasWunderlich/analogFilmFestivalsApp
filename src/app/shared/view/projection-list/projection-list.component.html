@@ -1,18 +1,18 @@
 @if (showTitle) {
-<h3>Aufführungen:</h3>
+  <h3>Aufführungen:</h3>
 }
 <ul>
   @for (projection of projections; track projection) {
-  <li>
-    {{ projection.date | date }}:
-    <a [routerLink]="['/', 'projection', projection.id]"
-      ><strong>{{ projection.title }} </strong></a
-    >
-    <a
-      target="_blank"
-      href="https://www.themoviedb.org/movie/{{ projection.tmdb }}"
-      >[tmdb]</a
-    >
-  </li>
+    <li>
+      {{ projection.date | date }}:
+      <a [routerLink]="['/', 'projection', projection.id]"
+        ><strong>{{ projection.title }} </strong></a
+      >
+      <a
+        target="_blank"
+        href="https://www.themoviedb.org/movie/{{ projection.tmdb }}"
+        >[tmdb]</a
+      >
+    </li>
   }
 </ul>

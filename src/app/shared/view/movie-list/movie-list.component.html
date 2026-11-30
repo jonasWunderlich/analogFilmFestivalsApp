@@ -1,12 +1,14 @@
 <h3>Poster:</h3>
 <div class="movies-list">
-  @for (movie of movies; track movie) { @if (movie.poster_path) {
-  <span [appTooltip]="movie.title + ' (' + movie.release_date + ')'">
-    <img
-      class="movie-poster"
-      src="https://www.themoviedb.org/t/p/w1280/{{ movie.poster_path }}"
-      alt="Poster von {{ movie.title }}"
-    />
-  </span>
-  } }
+  @for (movie of movies; track movie) {
+    @if (movie.poster_path) {
+      <span [appTooltip]="movie.title + ' (' + movie.release_date + ')'">
+        <img
+          class="movie-poster"
+          src="https://www.themoviedb.org/t/p/w1280/{{ movie.poster_path }}"
+          alt="Poster von {{ movie.title }}"
+        />
+      </span>
+    }
+  }
 </div>

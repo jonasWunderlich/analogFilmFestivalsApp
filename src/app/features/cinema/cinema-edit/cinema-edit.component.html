@@ -1,9 +1,9 @@
 <i>Formular</i>
 <h2>Kino bearbeiten</h2>
 @if (cinema$ | ngrxPush; as cinema) {
-<app-cinema-form
-  [inputValue]="cinema"
-  (submitEvent)="update($event)"
-  (deleteEvent)="delete($event)"
-></app-cinema-form>
+  <app-cinema-form
+    [inputValue]="cinema"
+    (submitEvent)="update($event)"
+    (deleteEvent)="delete($event)"
+  ></app-cinema-form>
 }

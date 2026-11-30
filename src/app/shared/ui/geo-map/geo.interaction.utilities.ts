@@ -12,7 +12,7 @@ export function centerView(map: Map, coords: Coordinate[]): void {
           center: coords.length !== 0 ? coords[0] : [-118.3457652, 34.0763294],
           zoom: 15,
           maxZoom: 17,
-        })
+        }),
       );
     } else {
       map.getView().fit(boundingExtent(coords), { padding: [40, 40, 40, 40] });

@@ -8,7 +8,7 @@ export class RoutingService {
   navigateToError(
     message: string,
     errorCode: number,
-    description?: string
+    description?: string,
   ): void {
     this.router.navigate(['/error'], {
       replaceUrl: false,

@@ -13,7 +13,7 @@ export interface GeometryObject {
 
 export function createFeatureList<T extends GeometryObject>(
   arr: Array<T>,
-  urlPrefix: string
+  urlPrefix: string,
 ): Feature[] {
   return arr.map(
     (arr) =>
@@ -21,18 +21,18 @@ export function createFeatureList<T extends GeometryObject>(
         geometry: new Point(arr.geoCoordinates),
         title: arr.title,
         url: `/${urlPrefix}/${arr.id}`,
-      })
+      }),
   );
 }
 
 export function extractCoordinates<T extends GeometryObject>(
-  objectWithGeo: Array<T>
+  objectWithGeo: Array<T>,
 ): Coordinate[] {
   return objectWithGeo.map((item) => item.geoCoordinates);
 }
 
 export function buildVectorLayer(
-  features: Feature[]
+  features: Feature[],
 ): VectorLayer<VectorSource> {
   return new VectorLayer({
     source: new VectorSource({ features }),

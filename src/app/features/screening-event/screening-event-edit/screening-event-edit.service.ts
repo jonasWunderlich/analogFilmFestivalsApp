@@ -3,9 +3,9 @@ import { Store } from '@ngrx/store';
 import { selectCinemas } from 'src/app/+state/cinema-store/cinema.selectors';
 import { selectQuerySearchedMovies } from 'src/app/+state/movie-store/movie.selectors';
 import { selectActiveScreeningEvent } from 'src/app/+state/screening-event-store/screening-event.selectors';
+import { ScreeningEventCreate } from 'src/app/core/_models/screening-event';
 import { ScreeningEventService } from '../screening-event.service';
 import { enteredScreeningEventEdit } from './screening-event-edit.actions';
-import { ScreeningEventCreate } from 'src/app/core/_models/screening-event';
 
 @Injectable()
 export class ScreeningEventEditService {
@@ -16,7 +16,7 @@ export class ScreeningEventEditService {
 
   constructor(
     private readonly store: Store,
-    private readonly common: ScreeningEventService
+    private readonly common: ScreeningEventService,
   ) {}
 
   setActiveId(id: string | undefined): void {

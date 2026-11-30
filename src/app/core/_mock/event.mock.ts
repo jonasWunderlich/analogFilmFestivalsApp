@@ -1,5 +1,7 @@
+import { uniqueId } from 'lodash-es';
 import { DeepPartial } from '../_models/deep-partial.type';
-import { uniqueId } from 'lodash';
+import { ScreeningEventType } from '../_models/sceening-event-type';
+import { ScreeningEvent } from '../_models/screening-event';
 import {
   addDays,
   CHAR_NUMBERS,
@@ -9,8 +11,6 @@ import {
   randomDate,
   sortByISODate,
 } from '../utilities/mock-data';
-import { ScreeningEventType } from '../_models/sceening-event-type';
-import { ScreeningEvent } from '../_models/screening-event';
 import {
   MOCKED_CITIES,
   MOCKED_EVENT_NAMES,
@@ -47,7 +47,7 @@ const SCREENING_EVENT_DEFAULT_VALUES: ScreeningEvent = {
  * @example mockScreeningEvent({name: 'Hofbauer Kongress'})
  */
 export function mockScreeningEvent(
-  eventValues: DeepPartial<ScreeningEvent>
+  eventValues: DeepPartial<ScreeningEvent>,
 ): ScreeningEvent {
   const id = uniqueId();
   const start = randomDate(new Date(), new Date(2023, 12, 0));

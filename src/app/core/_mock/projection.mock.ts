@@ -1,5 +1,6 @@
+import { uniqueId } from 'lodash-es';
 import { DeepPartial } from '../_models/deep-partial.type';
-import { uniqueId } from 'lodash';
+import { Projection } from '../_models/projection';
 import {
   addDays,
   mockNumber,
@@ -7,7 +8,6 @@ import {
   randomDate,
   sortByISODate,
 } from '../utilities/mock-data';
-import { Projection } from '../_models/projection';
 import { MOCKED_PROJECTION_NAMES, MOCKED_TMDBIDS } from './constants';
 
 const PROJECTION_DEFAULT_VALUES: Projection = {
@@ -34,7 +34,7 @@ const PROJECTION_DEFAULT_VALUES: Projection = {
  * @example mockProjection({name: 'Hofbauer Kongress'})
  */
 export function mockProjection(
-  projectionValues: DeepPartial<Projection>
+  projectionValues: DeepPartial<Projection>,
 ): Projection {
   const id = uniqueId();
   const date = randomDate(new Date(), new Date(2023, 12, 0));
@@ -71,7 +71,7 @@ export function mockProjections(
   amount: number,
   date: Date,
   length: number,
-  cinemaRef?: string
+  cinemaRef?: string,
 ): Projection[] {
   const projections: Projection[] = [];
   for (let i = 0; i < amount; i++) {
@@ -79,7 +79,7 @@ export function mockProjections(
       mockProjection({
         date: addDays(date, mockNumber(0, length)).toJSON(),
         cinemaRef: cinemaRef,
-      })
+      }),
     );
   }
   return projections.sort((a, b) => sortByISODate(a.date, b.date));

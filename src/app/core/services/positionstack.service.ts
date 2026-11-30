@@ -20,7 +20,7 @@ export class PositionstackService {
   public getCoordinates(
     postalcode = '',
     street = '',
-    city = ''
+    city = '',
   ): Observable<PositionStackResults> {
     city = city.trim();
     const query = `${street}, ${city} ${postalcode}`;
@@ -36,7 +36,7 @@ export class PositionstackService {
 
     return this.http.get(
       '/positionstack',
-      options
+      options,
     ) as Observable<PositionStackResults>;
   }
 }

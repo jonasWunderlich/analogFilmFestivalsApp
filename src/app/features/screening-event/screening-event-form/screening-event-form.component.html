@@ -16,9 +16,9 @@
       (change)="updateType()"
     >
       @for (option of typeOptions; track option) {
-      <option>
-        {{ option.name }}
-      </option>
+        <option>
+          {{ option.name }}
+        </option>
       }
     </select>
   </fieldset>
@@ -61,6 +61,6 @@
 
   <button [disabled]="form.invalid" type="submit">Speichern</button>
   @if (editMode) {
-  <button type="button" (click)="delete()">Löschen</button>
+    <button type="button" (click)="delete()">Löschen</button>
   }
 </form>

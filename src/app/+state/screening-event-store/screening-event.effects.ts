@@ -29,14 +29,14 @@ export class EventEffects {
       switchMap(() =>
         this.analogHttpService.getScreeningEvents().pipe(
           map((screeningEvents) =>
-            EventActions.loadScreeningEventsSucceeded({ screeningEvents })
+            EventActions.loadScreeningEventsSucceeded({ screeningEvents }),
           ),
           catchError((error) =>
-            of(EventActions.loadScreeningEventsFailed({ error }))
-          )
-        )
-      )
-    )
+            of(EventActions.loadScreeningEventsFailed({ error })),
+          ),
+        ),
+      ),
+    ),
   );
 
   loadScreeningEventsSucceeded$ = createEffect(
@@ -46,11 +46,11 @@ export class EventEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.loadAllSuccess,
-            'Event'
-          )
-        )
+            'Event',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   loadScreeningEventsFailed$ = createEffect(
@@ -60,11 +60,11 @@ export class EventEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.loadAllFail,
-            'Event'
-          )
-        )
+            'Event',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* LOAD SCREENING EVENT BY ID */
@@ -76,13 +76,13 @@ export class EventEffects {
       switchMap((params) =>
         this.analogHttpService.getScreeningEventById(params.id).pipe(
           map((screeningEvent) =>
-            EventActions.loadScreeningEventByIdSucceeded({ screeningEvent })
+            EventActions.loadScreeningEventByIdSucceeded({ screeningEvent }),
           ),
           catchError((error) =>
-            of(EventActions.loadScreeningEventByIdFailed({ error }))
-          )
-        )
-      )
+            of(EventActions.loadScreeningEventByIdFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -93,11 +93,11 @@ export class EventEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.loadOneSuccess,
-            'Event'
-          )
-        )
+            'Event',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   loadScreeningEventByIdFailed$ = createEffect(
@@ -107,11 +107,11 @@ export class EventEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.loadOneFail,
-            'Event'
-          )
-        )
+            'Event',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* CREATE SCREENING EVENT BY ID */
@@ -125,13 +125,13 @@ export class EventEffects {
           .createScreeningEvent(params?.screeningEvent)
           .pipe(
             map((screeningEvent) =>
-              EventActions.createScreeningEventSucceeded({ screeningEvent })
+              EventActions.createScreeningEventSucceeded({ screeningEvent }),
             ),
             catchError((error) =>
-              of(EventActions.createScreeningEventFailed({ error }))
-            )
-          )
-      )
+              of(EventActions.createScreeningEventFailed({ error })),
+            ),
+          ),
+      ),
     );
   });
 
@@ -142,11 +142,11 @@ export class EventEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.createdSuccess,
-            'Event'
-          )
-        )
+            'Event',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   createScreeningEventFailed$ = createEffect(
@@ -156,11 +156,11 @@ export class EventEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.createdFail,
-            'Event'
-          )
-        )
+            'Event',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* UPDATE SCREENING EVENT BY ID */
@@ -171,20 +171,20 @@ export class EventEffects {
       filter(
         (params) =>
           neitherNullNorUndefined(params?.id) &&
-          neitherNullNorUndefined(params?.screeningEvent)
+          neitherNullNorUndefined(params?.screeningEvent),
       ),
       switchMap((params) =>
         this.analogHttpService
           .updateScreeningEvent(params?.id, params?.screeningEvent)
           .pipe(
             map((screeningEvent) =>
-              EventActions.updateScreeningEventSucceeded({ screeningEvent })
+              EventActions.updateScreeningEventSucceeded({ screeningEvent }),
             ),
             catchError((error) =>
-              of(EventActions.updateScreeningEventFailed({ error }))
-            )
-          )
-      )
+              of(EventActions.updateScreeningEventFailed({ error })),
+            ),
+          ),
+      ),
     );
   });
 
@@ -195,11 +195,11 @@ export class EventEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.updatedSuccess,
-            'Event'
-          )
-        )
+            'Event',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   updateScreeningEventFailed$ = createEffect(
@@ -209,11 +209,11 @@ export class EventEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.updatedFail,
-            'Event'
-          )
-        )
+            'Event',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* DELETE SCREENING EVENT BY ID */
@@ -226,10 +226,10 @@ export class EventEffects {
         this.analogHttpService.deleteScreeningEvent(params?.id).pipe(
           map((id) => EventActions.deleteScreeningEventSucceeded({ id })),
           catchError((error) =>
-            of(EventActions.deleteScreeningEventFailed({ error }))
-          )
-        )
-      )
+            of(EventActions.deleteScreeningEventFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -240,11 +240,11 @@ export class EventEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.deletedSuccess,
-            'Event'
-          )
-        )
+            'Event',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   deleteScreeningEventFailed$ = createEffect(
@@ -254,10 +254,10 @@ export class EventEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.deletedFail,
-            'Event'
-          )
-        )
+            'Event',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 }

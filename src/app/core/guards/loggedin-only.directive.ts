@@ -17,7 +17,7 @@ export class LoggedinOnlyDirective implements OnDestroy {
   constructor(
     private readonly authService: AuthService,
     private readonly template: TemplateRef<unknown>,
-    private readonly container: ViewContainerRef
+    private readonly container: ViewContainerRef,
   ) {
     this.authService.isAuthenticated$
       .pipe(takeUntil(this.destroy$))

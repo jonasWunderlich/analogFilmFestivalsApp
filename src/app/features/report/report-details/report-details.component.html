@@ -1,13 +1,13 @@
 @if (activeReport$ | ngrxPush; as report) {
-<i>Erfahrungsbericht</i>
-<app-overview-list-actions
-  path="report"
-  [id]="report.id"
-  (deleteEvent)="delete(report.id)"
-></app-overview-list-actions>
-<h2>{{ report.title }}</h2>
-<p>{{ report.date | date }}</p>
-<p>{{ report.text }}</p>
+  <i>Erfahrungsbericht</i>
+  <app-overview-list-actions
+    path="report"
+    [id]="report.id"
+    (deleteEvent)="delete(report.id)"
+  ></app-overview-list-actions>
+  <h2>{{ report.title }}</h2>
+  <p>{{ report.date | date }}</p>
+  <p>{{ report.text }}</p>
 }
 
 <app-projection-list
@@ -15,10 +15,10 @@
 ></app-projection-list>
 
 @if (relatedCinema$ | ngrxPush; as cinema) {
-<a [routerLink]="['/', 'cinema', cinema.id]"
-  ><strong>{{ cinema.title }}</strong></a
->
-| {{ cinema.street }}<br />
+  <a [routerLink]="['/', 'cinema', cinema.id]"
+    ><strong>{{ cinema.title }}</strong></a
+  >
+  | {{ cinema.street }}<br />
 }
 
 <app-movie-list [movies]="relatedMovies$ | ngrxPush"></app-movie-list>

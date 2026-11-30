@@ -3,13 +3,13 @@ import { NgModule } from '@angular/core';
 import { EffectsModule } from '@ngrx/effects';
 import { StoreRouterConnectingModule } from '@ngrx/router-store';
 import { StoreModule } from '@ngrx/store';
-import { CinemaStoreModule } from './cinema-store/cinema-store.module';
-import { MovieStoreModule } from './movie-store/movie-store.module';
-import { ReportStoreModule } from './report-store/report.module';
-import { ScreeningEventStoreModule } from './screening-event-store/screening-event-store.module';
-import { ProjectionStoreModule } from './projection-store/projection-store.module';
 import { StoreDevtoolsModule } from '@ngrx/store-devtools';
 import { environment } from 'src/environments/environment';
+import { CinemaStoreModule } from './cinema-store/cinema-store.module';
+import { MovieStoreModule } from './movie-store/movie-store.module';
+import { ProjectionStoreModule } from './projection-store/projection-store.module';
+import { ReportStoreModule } from './report-store/report.module';
+import { ScreeningEventStoreModule } from './screening-event-store/screening-event-store.module';
 
 @NgModule({
   declarations: [],
@@ -25,7 +25,7 @@ import { environment } from 'src/environments/environment';
           strictStateImmutability: true,
           strictStateSerializability: true,
         },
-      }
+      },
     ),
     EffectsModule.forRoot([]),
     StoreRouterConnectingModule.forRoot(),

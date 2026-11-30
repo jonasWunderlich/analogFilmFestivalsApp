@@ -4,19 +4,19 @@ import { Projection, ProjectionCreate } from 'src/app/core/_models/projection';
 import { ProjectionEditService } from './projection-edit.service';
 
 @Component({
-    selector: 'app-projection-edit',
-    templateUrl: './projection-edit.component.html',
-    styleUrls: ['./projection-edit.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [ProjectionEditService],
-    standalone: false
+  selector: 'app-projection-edit',
+  templateUrl: './projection-edit.component.html',
+  styleUrls: ['./projection-edit.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [ProjectionEditService],
+  standalone: false,
 })
 export class ProjectionEditComponent implements OnInit {
   projection$ = this.service.activeProjection$;
 
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly service: ProjectionEditService
+    private readonly service: ProjectionEditService,
   ) {}
 
   ngOnInit(): void {

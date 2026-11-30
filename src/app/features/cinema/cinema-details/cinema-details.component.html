@@ -1,41 +1,42 @@
 <i>Kino</i>
 
 @if (loading$ | ngrxPush) {
-<app-loading title="Kinodetails werden geladen..."></app-loading>
-} @if (cinema$ | ngrxPush; as cinema) {
-<app-overview-list-actions
-  path="cinema"
-  [id]="cinema.id"
-  (deleteEvent)="delete(cinema.id)"
-></app-overview-list-actions>
-<h2>{{ cinema.title }}</h2>
-<img src="/assets/images/{{ cinema.images[0] }}" width="60%" alt="" />
-<p>{{ cinema.text }}</p>
-<h3>Adresse:</h3>
-<p>
-  {{ cinema.title }}<br />
-  {{ cinema.street }}<br />
-  {{ cinema.postcode }} {{ cinema.city }}
-</p>
-<h3>Weiterführende Links:</h3>
-<p>
-  Homepage:
-  <a href="{{ cinema.linkHomepage }}">{{ cinema.linkHomepage }}</a>
-</p>
-<p>
-  Programm:
-  <a href="{{ cinema.linkProgram }}">{{ cinema.linkProgram }}</a>
-</p>
-<p>
-  Öffnungszeiten:
-  <a href="{{ cinema.linkOpeningHours }}">{{ cinema.linkOpeningHours }}</a>
-</p>
-<p>
-  Email: <a href="mailto://{{ cinema.mail }}">{{ cinema.mail }}</a>
-</p>
-<p>
-  Telefon: <a href="tel://{{ cinema.phone }}">{{ cinema.phone }}</a>
-</p>
+  <app-loading title="Kinodetails werden geladen..."></app-loading>
+}
+@if (cinema$ | ngrxPush; as cinema) {
+  <app-overview-list-actions
+    path="cinema"
+    [id]="cinema.id"
+    (deleteEvent)="delete(cinema.id)"
+  ></app-overview-list-actions>
+  <h2>{{ cinema.title }}</h2>
+  <img src="/assets/images/{{ cinema.images[0] }}" width="60%" alt="" />
+  <p>{{ cinema.text }}</p>
+  <h3>Adresse:</h3>
+  <p>
+    {{ cinema.title }}<br />
+    {{ cinema.street }}<br />
+    {{ cinema.postcode }} {{ cinema.city }}
+  </p>
+  <h3>Weiterführende Links:</h3>
+  <p>
+    Homepage:
+    <a href="{{ cinema.linkHomepage }}">{{ cinema.linkHomepage }}</a>
+  </p>
+  <p>
+    Programm:
+    <a href="{{ cinema.linkProgram }}">{{ cinema.linkProgram }}</a>
+  </p>
+  <p>
+    Öffnungszeiten:
+    <a href="{{ cinema.linkOpeningHours }}">{{ cinema.linkOpeningHours }}</a>
+  </p>
+  <p>
+    Email: <a href="mailto://{{ cinema.mail }}">{{ cinema.mail }}</a>
+  </p>
+  <p>
+    Telefon: <a href="tel://{{ cinema.phone }}">{{ cinema.phone }}</a>
+  </p>
 }
 
 <app-projection-list

@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
+import { first } from 'rxjs';
+import { updateCinemasOnMap } from 'src/app/+state/cinema-store/cinema.actions';
 import { selectActiveProjection } from 'src/app/+state/projection-store/projection.selectors';
 import { ProjectionService } from '../projection.service';
 import { enteredProjectionDetails } from './projection-details.actions';
-import { first } from 'rxjs';
-import { updateCinemasOnMap } from 'src/app/+state/cinema-store/cinema.actions';
 
 @Injectable()
 export class ProjectionDetailsService {
@@ -12,7 +12,7 @@ export class ProjectionDetailsService {
 
   constructor(
     private readonly store: Store,
-    private readonly common: ProjectionService
+    private readonly common: ProjectionService,
   ) {}
 
   setActiveId(id: string | undefined): void {

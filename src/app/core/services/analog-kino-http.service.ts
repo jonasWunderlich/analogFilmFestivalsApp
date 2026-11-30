@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
-import { uniqueId } from 'lodash';
+import { uniqueId } from 'lodash-es';
 import { delay, EMPTY, Observable, of, throwError } from 'rxjs';
-import { buildRefrencedApiMocks } from '../utilities/build-referenced-mocks';
 import { Auditorium, AuditoriumCreate } from '../_models/auditorium';
 import { Cinema, CinemaCreate } from '../_models/cinema';
 import { Projection, ProjectionCreate } from '../_models/projection';
@@ -10,6 +9,7 @@ import {
   ScreeningEvent,
   ScreeningEventCreate,
 } from '../_models/screening-event';
+import { buildRefrencedApiMocks } from '../utilities/build-referenced-mocks';
 
 export enum CONTENT_TYPE {
   EVENT = 'EVENT',
@@ -50,7 +50,7 @@ export class AnalogKinoBackendService {
 
   public updateCinema(
     id: string,
-    updateItem: CinemaCreate
+    updateItem: CinemaCreate,
   ): Observable<Cinema> {
     const orgCinema = this.refApiMocks.cinemas.find((item) => item.id === id);
     if (orgCinema === undefined) {
@@ -73,7 +73,7 @@ export class AnalogKinoBackendService {
   /** HTTP CRUD ScreeningEvent */
 
   public createScreeningEvent(
-    newEvent: ScreeningEventCreate
+    newEvent: ScreeningEventCreate,
   ): Observable<ScreeningEvent> {
     return this.createGeneric<ScreeningEventCreate, ScreeningEvent>(newEvent);
   }
@@ -85,12 +85,12 @@ export class AnalogKinoBackendService {
   public updateScreeningEvent(
     id: string,
     updateItem: ScreeningEventCreate,
-    arr = this.refApiMocks.screeningEvents
+    arr = this.refApiMocks.screeningEvents,
   ): Observable<ScreeningEvent> {
     return this.updateGeneric<ScreeningEvent, ScreeningEventCreate>(
       id,
       updateItem,
-      arr
+      arr,
     ) as Observable<ScreeningEvent>;
   }
 
@@ -117,12 +117,12 @@ export class AnalogKinoBackendService {
   public updateReport(
     id: string,
     updateItem: ReportCreate,
-    arr = this.refApiMocks.reports
+    arr = this.refApiMocks.reports,
   ): Observable<Report> {
     return this.updateGeneric<Report, ReportCreate>(
       id,
       updateItem,
-      arr
+      arr,
     ) as Observable<Report>;
   }
 
@@ -149,12 +149,12 @@ export class AnalogKinoBackendService {
   public updateAuditorium(
     id: string,
     updateItem: AuditoriumCreate,
-    arr = this.refApiMocks.auditoriums
+    arr = this.refApiMocks.auditoriums,
   ): Observable<Auditorium> {
     return this.updateGeneric<Auditorium, AuditoriumCreate>(
       id,
       updateItem,
-      arr
+      arr,
     ) as Observable<Auditorium>;
   }
 
@@ -181,12 +181,12 @@ export class AnalogKinoBackendService {
   public updateProjection(
     id: string,
     updateItem: ProjectionCreate,
-    arr = this.refApiMocks.projections
+    arr = this.refApiMocks.projections,
   ): Observable<Projection> {
     return this.updateGeneric<Projection, ProjectionCreate>(
       id,
       updateItem,
-      arr
+      arr,
     ) as Observable<Projection>;
   }
 
@@ -194,7 +194,7 @@ export class AnalogKinoBackendService {
 
   private getById<T extends { id: string }>(
     id: string,
-    arr: T[]
+    arr: T[],
   ): Observable<T | never> {
     const found = arr.find((item) => item.id === id);
     if (found === undefined) {
@@ -215,7 +215,7 @@ export class AnalogKinoBackendService {
 
   public deleteGeneric<T extends { id: string }>(
     id: string,
-    arr: Array<T>
+    arr: Array<T>,
   ): Observable<string> {
     this.deleteFromArray(arr, id);
     return of(id);
@@ -223,7 +223,7 @@ export class AnalogKinoBackendService {
 
   private removeFromMocks<T extends { id: string }>(
     arr: Array<T>,
-    id: string
+    id: string,
   ): Observable<string> {
     arr = this.deleteFromArray(arr, id);
     return of(id);
@@ -231,7 +231,7 @@ export class AnalogKinoBackendService {
 
   private deleteFromArray<T extends { id: string }>(
     arr: Array<T>,
-    id: string
+    id: string,
   ): Array<T> {
     return arr.filter((item) => item.id !== id);
   }
@@ -239,7 +239,7 @@ export class AnalogKinoBackendService {
   public updateGeneric<T extends V & { id: string }, V>(
     id: string,
     updateItem: V,
-    arr: Array<T>
+    arr: Array<T>,
   ): Observable<V> {
     const orgItem = arr.find((item) => item.id === id);
     if (orgItem === undefined) {

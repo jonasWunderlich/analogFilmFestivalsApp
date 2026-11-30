@@ -5,7 +5,7 @@ export function neitherNullNorUndefined(input: Indefinite): input is unknown {
 }
 
 export function isNullOrUndefined(
-  input: Indefinite
+  input: Indefinite,
 ): input is null | undefined {
   return !neitherNullNorUndefined(input);
 }

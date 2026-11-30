@@ -1,20 +1,20 @@
 import { Injectable } from '@angular/core';
+import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { selectCinemas } from 'src/app/+state/cinema-store/cinema.selectors';
+import { selectIdSearchedMovies } from 'src/app/+state/movie-store/movie.selectors';
+import { selectProjections } from 'src/app/+state/projection-store/projection.selectors';
 import {
   selectActiveReport,
   selectReports,
 } from 'src/app/+state/report-store/report.selectors';
 import { selectScreeningEvents } from 'src/app/+state/screening-event-store/screening-event.selectors';
+import { ReportCreate } from 'src/app/core/_models/report';
 import {
   triggerReportCreation,
   triggerReportRemoval,
   triggerReportUpdate,
 } from './report.actions';
-import { ReportCreate } from 'src/app/core/_models/report';
-import { selectIdSearchedMovies } from 'src/app/+state/movie-store/movie.selectors';
-import { Router } from '@angular/router';
-import { selectProjections } from 'src/app/+state/projection-store/projection.selectors';
 
 @Injectable()
 export class ReportService {
@@ -32,7 +32,10 @@ export class ReportService {
   //   filter((val) => val === undefined)
   // );
 
-  constructor(private readonly store: Store, private readonly router: Router) {}
+  constructor(
+    private readonly store: Store,
+    private readonly router: Router,
+  ) {}
 
   create(report: ReportCreate): void {
     this.store.dispatch(triggerReportCreation(report));

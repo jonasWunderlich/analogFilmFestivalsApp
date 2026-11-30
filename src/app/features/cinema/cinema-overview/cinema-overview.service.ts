@@ -14,7 +14,7 @@ export class CinemaOverviewService {
 
   constructor(
     private readonly store: Store,
-    private readonly common: CinemaService
+    private readonly common: CinemaService,
   ) {}
 
   public dispatchEnter(): void {

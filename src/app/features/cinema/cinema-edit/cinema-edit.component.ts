@@ -1,22 +1,22 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { CinemaCreate, Cinema } from 'src/app/core/_models/cinema';
+import { Cinema, CinemaCreate } from 'src/app/core/_models/cinema';
 import { CinemaEditService } from './cinema-edit.service';
 
 @Component({
-    selector: 'app-cinema-edit',
-    templateUrl: './cinema-edit.component.html',
-    styleUrls: ['./cinema-edit.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [CinemaEditService],
-    standalone: false
+  selector: 'app-cinema-edit',
+  templateUrl: './cinema-edit.component.html',
+  styleUrls: ['./cinema-edit.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [CinemaEditService],
+  standalone: false,
 })
 export class CinemaEditComponent implements OnInit {
   cinema$ = this.service.activeCinema$;
 
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly service: CinemaEditService
+    private readonly service: CinemaEditService,
   ) {}
 
   ngOnInit(): void {

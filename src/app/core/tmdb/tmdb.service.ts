@@ -18,7 +18,7 @@ export class TmdbService {
   searchMovies(
     query: string,
     page = 1,
-    language = TMDB_CONFIG.defaultLanguage
+    language = TMDB_CONFIG.defaultLanguage,
   ): Observable<TmdbPagedResponse<TmdbMovieSummary>> {
     const params = new HttpParams()
       .set('query', query.trim())
@@ -28,25 +28,25 @@ export class TmdbService {
 
     return this.http.get<TmdbPagedResponse<TmdbMovieSummary>>(
       `${this.baseUrl}/search/movie`,
-      { params }
+      { params },
     );
   }
 
   getPopularMovies(
     page = 1,
-    language = TMDB_CONFIG.defaultLanguage
+    language = TMDB_CONFIG.defaultLanguage,
   ): Observable<TmdbPagedResponse<TmdbMovieSummary>> {
     const params = new HttpParams().set('page', page).set('language', language);
 
     return this.http.get<TmdbPagedResponse<TmdbMovieSummary>>(
       `${this.baseUrl}/movie/popular`,
-      { params }
+      { params },
     );
   }
 
   getMovieDetails(
     movieId: number,
-    language = TMDB_CONFIG.defaultLanguage
+    language = TMDB_CONFIG.defaultLanguage,
   ): Observable<TmdbMovieDetail> {
     const params = new HttpParams().set('language', language);
 
@@ -57,7 +57,7 @@ export class TmdbService {
 
   buildImageUrl(
     path: string | null,
-    size: TmdbImageSize = 'w500'
+    size: TmdbImageSize = 'w500',
   ): string | null {
     if (!path) {
       return null;

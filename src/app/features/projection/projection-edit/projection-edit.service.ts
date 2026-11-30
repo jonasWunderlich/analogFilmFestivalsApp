@@ -12,7 +12,7 @@ export class ProjectionEditService {
 
   constructor(
     private readonly store: Store,
-    private readonly common: ProjectionService
+    private readonly common: ProjectionService,
   ) {}
 
   setActiveId(id: string | undefined): void {

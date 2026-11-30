@@ -3,12 +3,12 @@ import { ActivatedRoute } from '@angular/router';
 import { ReportDetailsService } from './report-details.service';
 
 @Component({
-    selector: 'app-report-details',
-    templateUrl: './report-details.component.html',
-    styleUrls: ['./report-details.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [ReportDetailsService],
-    standalone: false
+  selector: 'app-report-details',
+  templateUrl: './report-details.component.html',
+  styleUrls: ['./report-details.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [ReportDetailsService],
+  standalone: false,
 })
 export class ReportDetailsComponent implements OnInit {
   activeReport$ = this.facade.activeReport$;
@@ -19,7 +19,7 @@ export class ReportDetailsComponent implements OnInit {
 
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly facade: ReportDetailsService
+    private readonly facade: ReportDetailsService,
   ) {}
 
   ngOnInit(): void {

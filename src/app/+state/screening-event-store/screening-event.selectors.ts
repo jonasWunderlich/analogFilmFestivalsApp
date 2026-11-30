@@ -5,14 +5,14 @@ import {
   MemoizedSelector,
 } from '@ngrx/store';
 import { selectRouteParams } from 'src/app/+state/routing-store/router.reducer';
-import { neitherNullNorUndefined } from 'src/app/core/utilities/null-or-undefined';
 import { ScreeningEvent } from 'src/app/core/_models/screening-event';
-import * as fromScreeningEvent from './screening-event.reducer';
+import { neitherNullNorUndefined } from 'src/app/core/utilities/null-or-undefined';
 import { filterEntitiesByIds } from 'src/app/core/utilities/store-selectors.utilities';
+import * as fromScreeningEvent from './screening-event.reducer';
 
 export const selectScreeningEventState =
   createFeatureSelector<fromScreeningEvent.State>(
-    fromScreeningEvent.screeningEventFeatureKey
+    fromScreeningEvent.screeningEventFeatureKey,
   );
 
 const {
@@ -24,18 +24,18 @@ const {
 
 export const selectEntities = createSelector(
   selectScreeningEventState,
-  selectEntitiesProjection
+  selectEntitiesProjection,
 );
 
 export const selectScreeningEvents = createSelector(
   selectScreeningEventState,
-  selectAllProjection
+  selectAllProjection,
 );
 
 /* select screeningEvent via ids */
 
 export const selectScreeningEventByIds = (
-  ids: string[]
+  ids: string[],
 ): MemoizedSelector<
   object,
   ScreeningEvent[],
@@ -44,7 +44,7 @@ export const selectScreeningEventByIds = (
   return createSelector(
     selectScreeningEvents,
     (screeningEvents: ScreeningEvent[] = []): ScreeningEvent[] =>
-      filterEntitiesByIds(ids, screeningEvents)
+      filterEntitiesByIds(ids, screeningEvents),
   );
 };
 
@@ -53,7 +53,7 @@ export const selectScreeningEventByIds = (
 export const selectActiveScreeningEventId = createSelector(
   selectScreeningEventState,
   (state: fromScreeningEvent.State): string | undefined =>
-    state.activeScreeningEventId
+    state.activeScreeningEventId,
 );
 
 export const selectActiveScreeningEvent = createSelector(
@@ -64,7 +64,7 @@ export const selectActiveScreeningEvent = createSelector(
       return undefined;
     }
     return entities[entityId];
-  }
+  },
 );
 
 /* select via route */
@@ -80,7 +80,7 @@ export const selectRouterScreeningEventId = createSelector(
     } else {
       return undefined;
     }
-  }
+  },
 );
 
 export const selectSelectedScreeningEventByRouter = createSelector(
@@ -92,22 +92,22 @@ export const selectSelectedScreeningEventByRouter = createSelector(
       return undefined;
     }
     return entities[entityId];
-  }
+  },
 );
 
 /* Loading States */
 
 export const selectScreeningEventLoadingStates = createSelector(
   selectScreeningEventState,
-  (state) => state.loadingStates
+  (state) => state.loadingStates,
 );
 
 export const selectScreeningEventLoading = createSelector(
   selectScreeningEventLoadingStates,
-  (state) => state.loadingScreeningEvent
+  (state) => state.loadingScreeningEvent,
 );
 
 export const selectScreeningEventsLoading = createSelector(
   selectScreeningEventLoadingStates,
-  (state) => state.loadingScreeningEvents
+  (state) => state.loadingScreeningEvents,
 );

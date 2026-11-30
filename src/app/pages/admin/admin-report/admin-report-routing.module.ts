@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 import { ReportCreateComponent } from 'src/app/features/report/report-create/report-create.component';
 import { ReportEditComponent } from 'src/app/features/report/report-edit/report-edit.component';
 

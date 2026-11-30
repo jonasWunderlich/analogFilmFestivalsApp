@@ -1,5 +1,3 @@
-import { Report } from './report';
-
 export const AUDITORIUM_ATTRIBUTES = [
   { id: 'climate', name: 'Klimaanlage' },
   { id: 'pair-seats', name: 'Pärchensitze' },

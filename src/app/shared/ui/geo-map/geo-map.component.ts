@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { Map } from 'ol';
+import { GeoMapService } from './geo-map.service';
 import {
   GeometryObject,
   buildVectorLayer,
@@ -7,7 +8,6 @@ import {
   extractCoordinates,
 } from './geo-mapping.helper';
 import { centerView } from './geo.interaction.utilities';
-import { GeoMapService } from './geo-map.service';
 
 @Component({
   selector: 'app-geo-map',
@@ -30,7 +30,7 @@ export class GeoMapComponent {
         this.map = this.geoMapService.buildMultiFeatureMap(
           layer,
           coordinates,
-          'ol-map'
+          'ol-map',
         );
       } else {
         this.map.getLayers().setAt(1, layer);

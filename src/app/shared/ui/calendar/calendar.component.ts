@@ -5,17 +5,21 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { FullCalendarModule } from '@fullcalendar/angular';
-import { CalendarOptions, EventInput } from '@fullcalendar/core';
-import dayGridPlugin from '@fullcalendar/daygrid';
+import {
+  CalendarOptions,
+  EventInput,
+  FullCalendarModule,
+} from '@fullcalendar/angular';
+import dayGridPlugin from '@fullcalendar/angular/daygrid';
+import themePlugin from '@fullcalendar/angular/themes/classic';
 
 @Component({
-    selector: 'app-calendar',
-    templateUrl: './calendar.component.html',
-    styleUrls: ['./calendar.component.scss'],
-    encapsulation: ViewEncapsulation.ShadowDom,
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [FullCalendarModule]
+  selector: 'app-calendar',
+  templateUrl: './calendar.component.html',
+  styleUrls: ['./calendar.component.scss'],
+  encapsulation: ViewEncapsulation.ShadowDom,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FullCalendarModule],
 })
 export class CalendarComponent {
   calendarOptions: CalendarOptions = {};
@@ -31,7 +35,7 @@ export class CalendarComponent {
 
   private getOptions(calendarEvents: EventInput[] = []): CalendarOptions {
     return {
-      plugins: [dayGridPlugin],
+      plugins: [themePlugin, dayGridPlugin],
       initialView: 'dayGridMonth',
       weekends: false,
       events: calendarEvents,

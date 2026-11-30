@@ -1,4 +1,4 @@
-import { reducer, initialState } from './report.reducer';
+import { initialState, reducer } from './report.reducer';
 
 describe('Report Reducer', () => {
   describe('an unknown action', () => {

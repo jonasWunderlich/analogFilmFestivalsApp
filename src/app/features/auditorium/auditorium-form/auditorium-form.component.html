@@ -19,9 +19,9 @@
     <label for="seats">Besonderheiten</label>
     <select formControlName="attributes" id="attributes" multiple>
       @for (attr of attributeOptions; track attr) {
-      <option [value]="attr.id">
-        {{ attr.name }}
-      </option>
+        <option [value]="attr.id">
+          {{ attr.name }}
+        </option>
       }
     </select>
   </fieldset>
@@ -31,17 +31,17 @@
     <label for="projectors">Projektoren</label>
     <select formControlName="projectors" id="projectors" multiple>
       @for (proj of projectorOptions; track proj) {
-      <option [value]="proj.id">
-        {{ proj.name }}
-      </option>
+        <option [value]="proj.id">
+          {{ proj.name }}
+        </option>
       }
     </select>
     <label for="sound">Tontechnik</label>
     <select formControlName="sound" id="sound" multiple>
       @for (sound of soundOptions; track sound) {
-      <option [value]="sound.id">
-        {{ sound.name }}
-      </option>
+        <option [value]="sound.id">
+          {{ sound.name }}
+        </option>
       }
     </select>
   </fieldset>

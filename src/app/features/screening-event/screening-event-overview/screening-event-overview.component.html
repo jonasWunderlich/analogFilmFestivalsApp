@@ -3,29 +3,34 @@
   <h2>Events</h2>
 
   @if (screeningEvents$ | ngrxPush; as screeningEvents) {
-  <app-calendar [calendarEvents]="screeningEvents"></app-calendar>
-  @for (screeningEvent of screeningEvents; track trackByEventId($index,
-  screeningEvent)) {
-  <div class="event">
-    <p class="prefix-date">
-      {{ screeningEvent.start | date }}@if (screeningEvent.end) { -
-      {{ screeningEvent.end | date }}
-      }
-    </p>
-    <a [routerLink]="['/', 'event', screeningEvent.id]">
-      <h3>{{ screeningEvent.type }} | {{ screeningEvent.title }}</h3>
-    </a>
-    <p>{{ screeningEvent.text }}</p>
-    <p>
-      <a href="{{ screeningEvent.linkHomepage }}">{{
-        screeningEvent.linkHomepage
-      }}</a>
-    </p>
-    <app-overview-list-actions
-      path="event"
-      [id]="screeningEvent.id"
-      (deleteEvent)="delete(screeningEvent.id)"
-    ></app-overview-list-actions>
-  </div>
-  } }
+    <app-calendar [calendarEvents]="screeningEvents"></app-calendar>
+    @for (
+      screeningEvent of screeningEvents;
+      track trackByEventId($index, screeningEvent)
+    ) {
+      <div class="event">
+        <p class="prefix-date">
+          {{ screeningEvent.start | date }}
+          @if (screeningEvent.end) {
+            -
+            {{ screeningEvent.end | date }}
+          }
+        </p>
+        <a [routerLink]="['/', 'event', screeningEvent.id]">
+          <h3>{{ screeningEvent.type }} | {{ screeningEvent.title }}</h3>
+        </a>
+        <p>{{ screeningEvent.text }}</p>
+        <p>
+          <a href="{{ screeningEvent.linkHomepage }}">{{
+            screeningEvent.linkHomepage
+          }}</a>
+        </p>
+        <app-overview-list-actions
+          path="event"
+          [id]="screeningEvent.id"
+          (deleteEvent)="delete(screeningEvent.id)"
+        ></app-overview-list-actions>
+      </div>
+    }
+  }
 </div>

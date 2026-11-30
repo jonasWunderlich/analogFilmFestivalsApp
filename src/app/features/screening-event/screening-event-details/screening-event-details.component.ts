@@ -3,12 +3,12 @@ import { ActivatedRoute } from '@angular/router';
 import { ScreeningEventDetailsService } from './screening-event-details.service';
 
 @Component({
-    selector: 'app-screening-event-details',
-    templateUrl: './screening-event-details.component.html',
-    styleUrls: ['./screening-event-details.component.scss'],
-    changeDetection: ChangeDetectionStrategy.OnPush,
-    providers: [ScreeningEventDetailsService],
-    standalone: false
+  selector: 'app-screening-event-details',
+  templateUrl: './screening-event-details.component.html',
+  styleUrls: ['./screening-event-details.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [ScreeningEventDetailsService],
+  standalone: false,
 })
 export class ScreeningEventDetailsComponent implements OnInit {
   event$ = this.facade.event$;
@@ -19,7 +19,7 @@ export class ScreeningEventDetailsComponent implements OnInit {
 
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly facade: ScreeningEventDetailsService
+    private readonly facade: ScreeningEventDetailsService,
   ) {}
 
   ngOnInit(): void {

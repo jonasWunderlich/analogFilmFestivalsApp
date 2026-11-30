@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
 import { Store } from '@ngrx/store';
+import { first } from 'rxjs';
+import { updateCinemasOnMap } from 'src/app/+state/cinema-store/cinema.actions';
 import { selectReports } from 'src/app/+state/report-store/report.selectors';
 import { ReportService } from '../report.service';
 import { enteredReportOverview } from './report-overview.actions';
-import { first } from 'rxjs';
-import { updateCinemasOnMap } from 'src/app/+state/cinema-store/cinema.actions';
 
 @Injectable()
 export class ReportOverviewService {
@@ -12,7 +12,7 @@ export class ReportOverviewService {
 
   constructor(
     private readonly store: Store,
-    private readonly common: ReportService
+    private readonly common: ReportService,
   ) {}
 
   delete(id: string): void {

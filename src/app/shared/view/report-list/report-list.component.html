@@ -1,9 +1,9 @@
 <h3>Erfahrungsberichte</h3>
 @for (report of reports; track report) {
-<div>
-  <a [routerLink]="['/', 'report', report.id]"
-    ><h4>[{{ report.date | date }}] {{ report.title }}</h4></a
-  >
-  <p>{{ report.text }}</p>
-</div>
+  <div>
+    <a [routerLink]="['/', 'report', report.id]"
+      ><h4>[{{ report.date | date }}] {{ report.title }}</h4></a
+    >
+    <p>{{ report.text }}</p>
+  </div>
 }

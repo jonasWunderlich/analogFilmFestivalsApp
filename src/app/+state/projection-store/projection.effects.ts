@@ -2,18 +2,18 @@ import { Injectable, inject } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import { of } from 'rxjs';
 import { catchError, filter, map, switchMap, tap } from 'rxjs/operators';
-import {
-  triggerProjectionCreation,
-  triggerProjectionUpdate,
-  triggerProjectionRemoval,
-} from 'src/app/features/projection/projection.actions';
-import { neitherNullNorUndefined } from 'src/app/core/utilities/null-or-undefined';
+import { NOTIFICATION_MESSAGES } from 'src/app/core/constants/notification-messages';
 import { AnalogKinoBackendService } from 'src/app/core/services/analog-kino-http.service';
 import { NotificationService } from 'src/app/core/services/notification.service';
-import * as ProjectionActions from './projection.actions';
-import { NOTIFICATION_MESSAGES } from 'src/app/core/constants/notification-messages';
+import { neitherNullNorUndefined } from 'src/app/core/utilities/null-or-undefined';
 import { enteredProjectionDetails } from 'src/app/features/projection/projection-details/projection-details.actions';
 import { enteredProjectionEdit } from 'src/app/features/projection/projection-edit/projection-edit.actions';
+import {
+  triggerProjectionCreation,
+  triggerProjectionRemoval,
+  triggerProjectionUpdate,
+} from 'src/app/features/projection/projection.actions';
+import * as ProjectionActions from './projection.actions';
 
 @Injectable()
 export class ProjectionEffects {
@@ -29,14 +29,14 @@ export class ProjectionEffects {
       switchMap(() =>
         this.analogHttpService.getProjections().pipe(
           map((projections) =>
-            ProjectionActions.loadProjectionsSucceeded({ projections })
+            ProjectionActions.loadProjectionsSucceeded({ projections }),
           ),
           catchError((error) =>
-            of(ProjectionActions.loadProjectionsFailed({ error }))
-          )
-        )
-      )
-    )
+            of(ProjectionActions.loadProjectionsFailed({ error })),
+          ),
+        ),
+      ),
+    ),
   );
 
   loadProjectionsSucceeded$ = createEffect(
@@ -46,11 +46,11 @@ export class ProjectionEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.loadAllSuccess,
-            'Projektion'
-          )
-        )
+            'Projektion',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   loadProjectionsFailed$ = createEffect(
@@ -60,11 +60,11 @@ export class ProjectionEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.loadAllFail,
-            'Projektion'
-          )
-        )
+            'Projektion',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* LOAD CINEMA BY ID */
@@ -76,13 +76,13 @@ export class ProjectionEffects {
       switchMap((params) =>
         this.analogHttpService.getProjectionById(params.id).pipe(
           map((projection) =>
-            ProjectionActions.loadProjectionByIdSucceeded({ projection })
+            ProjectionActions.loadProjectionByIdSucceeded({ projection }),
           ),
           catchError((error) =>
-            of(ProjectionActions.loadProjectionByIdFailed({ error }))
-          )
-        )
-      )
+            of(ProjectionActions.loadProjectionByIdFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -93,11 +93,11 @@ export class ProjectionEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.loadOneSuccess,
-            'Projektion'
-          )
-        )
+            'Projektion',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   loadProjectionByIdFailed$ = createEffect(
@@ -107,11 +107,11 @@ export class ProjectionEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.loadOneFail,
-            'Projektion'
-          )
-        )
+            'Projektion',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* CREATE SCREENING EVENT BY ID */
@@ -123,13 +123,13 @@ export class ProjectionEffects {
       switchMap((params) =>
         this.analogHttpService.createProjection(params?.projection).pipe(
           map((projection) =>
-            ProjectionActions.createProjectionSucceeded({ projection })
+            ProjectionActions.createProjectionSucceeded({ projection }),
           ),
           catchError((error) =>
-            of(ProjectionActions.createProjectionFailed({ error }))
-          )
-        )
-      )
+            of(ProjectionActions.createProjectionFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -140,11 +140,11 @@ export class ProjectionEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.createdSuccess,
-            'Projektion'
-          )
-        )
+            'Projektion',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   createProjectionFailed$ = createEffect(
@@ -154,11 +154,11 @@ export class ProjectionEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.createdFail,
-            'Projektion'
-          )
-        )
+            'Projektion',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* UPDATE SCREENING EVENT BY ID */
@@ -169,20 +169,20 @@ export class ProjectionEffects {
       filter(
         (params) =>
           neitherNullNorUndefined(params?.id) &&
-          neitherNullNorUndefined(params?.projection)
+          neitherNullNorUndefined(params?.projection),
       ),
       switchMap((params) =>
         this.analogHttpService
           .updateProjection(params?.id, params?.projection)
           .pipe(
             map((projection) =>
-              ProjectionActions.updateProjectionSucceeded({ projection })
+              ProjectionActions.updateProjectionSucceeded({ projection }),
             ),
             catchError((error) =>
-              of(ProjectionActions.updateProjectionFailed({ error }))
-            )
-          )
-      )
+              of(ProjectionActions.updateProjectionFailed({ error })),
+            ),
+          ),
+      ),
     );
   });
 
@@ -193,11 +193,11 @@ export class ProjectionEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.updatedSuccess,
-            'Projektion'
-          )
-        )
+            'Projektion',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   updateProjectionFailed$ = createEffect(
@@ -207,11 +207,11 @@ export class ProjectionEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.updatedFail,
-            'Projektion'
-          )
-        )
+            'Projektion',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* DELETE SCREENING EVENT BY ID */
@@ -224,10 +224,10 @@ export class ProjectionEffects {
         this.analogHttpService.deleteProjection(params?.id).pipe(
           map((id) => ProjectionActions.deleteProjectionSucceeded({ id })),
           catchError((error) =>
-            of(ProjectionActions.deleteProjectionFailed({ error }))
-          )
-        )
-      )
+            of(ProjectionActions.deleteProjectionFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -238,11 +238,11 @@ export class ProjectionEffects {
         tap(() =>
           this.notificationService.success(
             NOTIFICATION_MESSAGES.deletedSuccess,
-            'Projektion'
-          )
-        )
+            'Projektion',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   deleteProjectionFailed$ = createEffect(
@@ -252,10 +252,10 @@ export class ProjectionEffects {
         tap(() =>
           this.notificationService.error(
             NOTIFICATION_MESSAGES.deletedFail,
-            'Projektion'
-          )
-        )
+            'Projektion',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 }

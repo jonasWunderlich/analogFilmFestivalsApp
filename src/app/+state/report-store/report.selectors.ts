@@ -5,15 +5,15 @@ import {
   MemoizedSelector,
 } from '@ngrx/store';
 import { selectRouteParams } from 'src/app/+state/routing-store/router.reducer';
-import { neitherNullNorUndefined } from 'src/app/core/utilities/null-or-undefined';
 import { Report } from 'src/app/core/_models/report';
-import * as fromReport from './report.reducer';
+import { neitherNullNorUndefined } from 'src/app/core/utilities/null-or-undefined';
 import { selectReferencedObjects } from 'src/app/core/utilities/store-selectors.utilities';
-import { selectActiveScreeningEvent } from '../screening-event-store/screening-event.selectors';
 import { selectActiveCinema } from '../cinema-store/cinema.selectors';
+import { selectActiveScreeningEvent } from '../screening-event-store/screening-event.selectors';
+import * as fromReport from './report.reducer';
 
 export const selectReportState = createFeatureSelector<fromReport.State>(
-  fromReport.reportFeatureKey
+  fromReport.reportFeatureKey,
 );
 
 const {
@@ -25,21 +25,21 @@ const {
 
 export const selectEntities = createSelector(
   selectReportState,
-  selectEntitiesProjection
+  selectEntitiesProjection,
 );
 
 export const selectReports = createSelector(
   selectReportState,
-  selectAllProjection
+  selectAllProjection,
 );
 
 /* select reports via id */
 
 export const selectReportsByIds = (
-  ids: string[]
+  ids: string[],
 ): MemoizedSelector<object, Report[], DefaultProjectorFn<Report[]>> => {
   return createSelector(selectReports, (reports: Report[] = []): Report[] =>
-    reports.filter((report) => ids.indexOf(report.id) > -1)
+    reports.filter((report) => ids.indexOf(report.id) > -1),
   );
 };
 
@@ -47,7 +47,7 @@ export const selectReportsByIds = (
 
 export const selectActiveReportId = createSelector(
   selectReportState,
-  (state: fromReport.State): string | undefined => state.activeRouteId
+  (state: fromReport.State): string | undefined => state.activeRouteId,
 );
 
 export const selectActiveReport = createSelector(
@@ -58,7 +58,7 @@ export const selectActiveReport = createSelector(
       return undefined;
     }
     return entities[entityId];
-  }
+  },
 );
 
 /* select via route */
@@ -74,7 +74,7 @@ export const selectRouterReportId = createSelector(
     } else {
       return undefined;
     }
-  }
+  },
 );
 
 export const selectActiveReportByRouter = createSelector(
@@ -86,24 +86,24 @@ export const selectActiveReportByRouter = createSelector(
       return undefined;
     }
     return entities[entityId];
-  }
+  },
 );
 
 /* Loading States */
 
 export const selectReportLoadingStates = createSelector(
   selectReportState,
-  (state) => state.loadingStates
+  (state) => state.loadingStates,
 );
 
 export const selectReportLoading = createSelector(
   selectReportLoadingStates,
-  (state) => state.loadingReport
+  (state) => state.loadingReport,
 );
 
 export const selectReportsLoading = createSelector(
   selectReportLoadingStates,
-  (state) => state.loadingReports
+  (state) => state.loadingReports,
 );
 
 export const selectScreeningEventReports = createSelector(
@@ -113,7 +113,7 @@ export const selectScreeningEventReports = createSelector(
     return event?.reportRefs
       ? selectReferencedObjects(reports, event?.reportRefs)
       : [];
-  }
+  },
 );
 
 export const selectCinemaReports = createSelector(
@@ -123,5 +123,5 @@ export const selectCinemaReports = createSelector(
     return cinema?.reportRefs
       ? selectReferencedObjects(reports, cinema?.reportRefs)
       : [];
-  }
+  },
 );

@@ -1,16 +1,16 @@
 import { NgModule } from '@angular/core';
-import { StoreModule } from '@ngrx/store';
-import * as fromProjection from './projection.reducer';
 import { EffectsModule } from '@ngrx/effects';
-import { ProjectionEffects } from './projection.effects';
+import { StoreModule } from '@ngrx/store';
 import { AnalogKinoBackendService } from 'src/app/core/services/analog-kino-http.service';
+import { ProjectionEffects } from './projection.effects';
+import * as fromProjection from './projection.reducer';
 
 @NgModule({
   declarations: [],
   imports: [
     StoreModule.forFeature(
       fromProjection.projectionFeatureKey,
-      fromProjection.reducer
+      fromProjection.reducer,
     ),
     EffectsModule.forFeature([ProjectionEffects]),
   ],

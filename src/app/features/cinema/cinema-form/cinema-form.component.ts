@@ -38,7 +38,7 @@ export class CinemaFormComponent
   subscrition = new Subscription();
   constructor(
     private readonly ps: PositionstackService,
-    private readonly store: Store
+    private readonly store: Store,
   ) {
     super();
   }
@@ -72,15 +72,15 @@ export class CinemaFormComponent
       this.form.valueChanges
         .pipe(
           filter(
-            (values) => !!values.postcode && !!values.city && !!values.street
+            (values) => !!values.postcode && !!values.city && !!values.street,
           ),
           debounceTime(1000),
           distinctUntilChanged(
-            (a, b) => JSON.stringify(a) === JSON.stringify(b)
+            (a, b) => JSON.stringify(a) === JSON.stringify(b),
           ),
           switchMap((values) =>
-            this.ps.getCoordinates(values.postcode, values.street, values.city)
-          )
+            this.ps.getCoordinates(values.postcode, values.street, values.city),
+          ),
         )
         .subscribe((result: PositionStackResults) => {
           this.form.patchValue({
@@ -88,7 +88,7 @@ export class CinemaFormComponent
             longitude: result.data[0].longitude,
           });
           // TODO: find a way to update the map with entered coordinates
-        })
+        }),
     );
   }
 

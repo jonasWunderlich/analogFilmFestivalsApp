@@ -1,15 +1,15 @@
-import { createFeature, createReducer, on } from '@ngrx/store';
 import { createEntityAdapter, EntityAdapter, EntityState } from '@ngrx/entity';
+import { createFeature, createReducer, on } from '@ngrx/store';
 import { Report } from 'src/app/core/_models/report';
-import * as ReportActions from './report.actions';
+import { enteredReportDetails } from 'src/app/features/report/report-details/report-details.actions';
+import { enteredReportEdit } from 'src/app/features/report/report-edit/report-edit.actions';
+import { enteredReportOverview } from 'src/app/features/report/report-overview/report-overview.actions';
 import {
   triggerReportCreation,
   triggerReportRemoval,
   triggerReportUpdate,
 } from 'src/app/features/report/report.actions';
-import { enteredReportDetails } from 'src/app/features/report/report-details/report-details.actions';
-import { enteredReportEdit } from 'src/app/features/report/report-edit/report-edit.actions';
-import { enteredReportOverview } from 'src/app/features/report/report-overview/report-overview.actions';
+import * as ReportActions from './report.actions';
 
 export const reportFeatureKey = 'report';
 
@@ -31,7 +31,7 @@ export function getReportId(report: Report): string {
 export const reportAdapter: EntityAdapter<Report> = createEntityAdapter<Report>(
   {
     selectId: getReportId,
-  }
+  },
 );
 
 export const initialState: State = reportAdapter.getInitialState({
@@ -183,7 +183,7 @@ export const reducer = createReducer(
         deleteReport: false,
       },
     };
-  })
+  }),
 );
 
 export const reportFeature = createFeature({

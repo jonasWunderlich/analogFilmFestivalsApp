@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
+import { RouterModule, Routes } from '@angular/router';
 
 const routes: Routes = [
   {
@@ -11,35 +11,35 @@ const routes: Routes = [
     path: 'event',
     loadChildren: () =>
       import('./admin-event/admin-event.module').then(
-        (m) => m.AdminEventModule
+        (m) => m.AdminEventModule,
       ),
   },
   {
     path: 'cinema',
     loadChildren: () =>
       import('./admin-cinema/admin-cinema.module').then(
-        (m) => m.AdminCinemaModule
+        (m) => m.AdminCinemaModule,
       ),
   },
   {
     path: 'report',
     loadChildren: () =>
       import('./admin-report/admin-report.module').then(
-        (m) => m.AdminReportModule
+        (m) => m.AdminReportModule,
       ),
   },
   {
     path: 'auditorium',
     loadChildren: () =>
       import('./admin-auditorium/admin-auditorium.module').then(
-        (m) => m.AdminAuditoriumModule
+        (m) => m.AdminAuditoriumModule,
       ),
   },
   {
     path: 'projection',
     loadChildren: () =>
       import('./admin-projection/admin-projection.module').then(
-        (m) => m.AdminProjectionModule
+        (m) => m.AdminProjectionModule,
       ),
   },
 ];

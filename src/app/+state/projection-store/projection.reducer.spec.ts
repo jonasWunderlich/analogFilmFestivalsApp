@@ -1,4 +1,4 @@
-import { reducer, initialState } from './projection.reducer';
+import { initialState, reducer } from './projection.reducer';
 
 describe('Projection Reducer', () => {
   describe('an unknown action', () => {

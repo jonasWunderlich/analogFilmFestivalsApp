@@ -1,6 +1,6 @@
-import { TableColType, compare } from './utilities';
-import { TestBed, waitForAsync } from '@angular/core/testing';
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+import { TestBed, waitForAsync } from '@angular/core/testing';
+import { TableColType, compare } from './utilities';
 
 describe('Utilities', () => {
   beforeEach(waitForAsync(() => {
@@ -44,8 +44,8 @@ describe('Utilities', () => {
         '2021-01-25T14:15:00+01:00',
         '2021-01-24T14:15:00+01:00',
         true,
-        TableColType.DATE
-      )
+        TableColType.DATE,
+      ),
     ).toBe(1);
   });
 
@@ -55,8 +55,8 @@ describe('Utilities', () => {
         '2021-01-07T14:15:00+01:00',
         '2021-01-06T14:15:00+01:00',
         false,
-        TableColType.DATE
-      )
+        TableColType.DATE,
+      ),
     ).toBe(-1);
   });
 });

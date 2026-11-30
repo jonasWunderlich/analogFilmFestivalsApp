@@ -1,4 +1,4 @@
-import { reducer, initialState } from './movie.reducer';
+import { initialState, reducer } from './movie.reducer';
 
 describe('Movie Reducer', () => {
   describe('an unknown action', () => {

@@ -1,15 +1,15 @@
 import { createEntityAdapter, EntityAdapter, EntityState } from '@ngrx/entity';
 import { createFeature, createReducer, on } from '@ngrx/store';
+import { Projection } from 'src/app/core/_models/projection';
+import { enteredProjectionDetails } from 'src/app/features/projection/projection-details/projection-details.actions';
+import { enteredProjectionEdit } from 'src/app/features/projection/projection-edit/projection-edit.actions';
+import { enteredProjectionOverview } from 'src/app/features/projection/projection-overview/projection-overview.actions';
 import {
   triggerProjectionCreation,
-  triggerProjectionUpdate,
   triggerProjectionRemoval,
+  triggerProjectionUpdate,
 } from 'src/app/features/projection/projection.actions';
 import * as ProjectionActions from './projection.actions';
-import { Projection } from 'src/app/core/_models/projection';
-import { enteredProjectionOverview } from 'src/app/features/projection/projection-overview/projection-overview.actions';
-import { enteredProjectionEdit } from 'src/app/features/projection/projection-edit/projection-edit.actions';
-import { enteredProjectionDetails } from 'src/app/features/projection/projection-details/projection-details.actions';
 
 export const projectionFeatureKey = 'projection';
 
@@ -67,7 +67,7 @@ export const reducer = createReducer(
           loadingProjection: true,
         },
       };
-    }
+    },
   ),
   on(ProjectionActions.loadProjectionsSucceeded, (state: State, action) => {
     return projectionAdapter.setAll(action.projections, {
@@ -187,7 +187,7 @@ export const reducer = createReducer(
         deleteProjection: false,
       },
     };
-  })
+  }),
 );
 
 export const projectionFeature = createFeature({
