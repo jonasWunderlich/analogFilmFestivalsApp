@@ -1,4 +1,5 @@
 import {
+  ChangeDetectionStrategy,
   Component,
   EventEmitter,
   inject,
@@ -9,8 +10,9 @@ import {
 import { NonNullableFormBuilder } from '@angular/forms';
 
 @Component({
-    template: '',
-    standalone: false
+  template: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 export abstract class GenericContentFormComponent<T extends { id: string }, TC>
   implements OnChanges

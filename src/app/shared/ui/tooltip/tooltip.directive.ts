@@ -1,7 +1,8 @@
 import {
   ApplicationRef,
-  ComponentFactoryResolver,
   ComponentRef,
+  createComponent,
+  EnvironmentInjector,
   Directive,
   ElementRef,
   EmbeddedViewRef,
@@ -24,7 +25,7 @@ export class TooltipDirective implements OnDestroy {
   constructor(
     private elementRef: ElementRef,
     private appRef: ApplicationRef,
-    private componentFactoryResolver: ComponentFactoryResolver,
+    private environmentInjector: EnvironmentInjector,
     private injector: Injector
   ) {}
 
@@ -41,10 +42,10 @@ export class TooltipDirective implements OnDestroy {
   @HostListener('mouseenter') onMouseEnter(): void {
     if (this.componentRef === null) {
       this.elementRef.nativeElement.style.opacity = '.8';
-      // TODO: Resolve issue with deprecated resolver
-      const componentFactory =
-        this.componentFactoryResolver.resolveComponentFactory(TooltipComponent);
-      this.componentRef = componentFactory.create(this.injector);
+      this.componentRef = createComponent(TooltipComponent, {
+        environmentInjector: this.environmentInjector,
+        elementInjector: this.injector,
+      });
       this.appRef.attachView(this.componentRef.hostView);
       const domElem = (
         this.componentRef.hostView as EmbeddedViewRef<TooltipComponent>

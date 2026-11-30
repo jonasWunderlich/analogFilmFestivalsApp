@@ -3,7 +3,12 @@ import {
   LocationStrategy,
   registerLocaleData,
 } from '@angular/common';
-import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptors } from '@angular/common/http';
+import {
+  HTTP_INTERCEPTORS,
+  provideHttpClient,
+  withInterceptors,
+  withXhr,
+} from '@angular/common/http';
 import localeDe from '@angular/common/locales/de';
 import { InjectionToken, LOCALE_ID, NgModule } from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -66,7 +71,7 @@ export const APP_CONFIG = new InjectionToken<AppConfig>('app-config', {
     { provide: LocationStrategy, useClass: HashLocationStrategy },
     { provide: TitleStrategy, useClass: CustomTitleStrategy },
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
-    provideHttpClient(withInterceptors([tmdbAuthInterceptor])),
+    provideHttpClient(withXhr(), withInterceptors([tmdbAuthInterceptor])),
   ],
   bootstrap: [AppComponent],
 })
