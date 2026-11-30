@@ -11,10 +11,7 @@ describe('Cinema Selectors', () => {
   });
 
   it('should enable loading flag for loadCinemas', () => {
-    const newState = fromCinema.reducer(
-      fromCinema.initialState,
-      loadCinemas(),
-    );
+    const newState = fromCinema.reducer(fromCinema.initialState, loadCinemas());
     expect(newState.loadingStates.loadingCinemas).toBe(true);
   });
 });
