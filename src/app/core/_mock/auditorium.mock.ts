@@ -1,4 +1,4 @@
-import { DeepPartial } from '@ngneat/reactive-forms/lib/types';
+import { DeepPartial } from '../_models/deep-partial.type';
 import { uniqueId } from 'lodash';
 
 import {
