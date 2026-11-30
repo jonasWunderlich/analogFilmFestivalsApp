@@ -12,7 +12,7 @@ import localeDe from '@angular/common/locales/de';
 import { InjectionToken, LOCALE_ID, NgModule } from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TitleStrategy } from '@angular/router';
-import { PushModule } from '@ngrx/component';
+import { PushPipe } from '@ngrx/component';
 import { ToastrModule } from 'ngx-toastr';
 import { RootStoreModule } from './+state/root-store.module';
 import { AppRoutingModule } from './app-routing.module';
@@ -62,7 +62,7 @@ export const APP_CONFIG = new InjectionToken<AppConfig>('app-config', {
 
     // TODO: Move to layout wrapper component
     GeoMapComponent,
-    PushModule,
+    PushPipe,
   ],
   providers: [
     { provide: APP_CONFIG, useValue: defaultConfig },

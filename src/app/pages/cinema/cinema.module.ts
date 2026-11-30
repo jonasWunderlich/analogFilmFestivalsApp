@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 
-import { PushModule } from '@ngrx/component';
+import { PushPipe } from '@ngrx/component';
 import { CinemaDetailsComponent } from 'src/app/features/cinema/cinema-details/cinema-details.component';
 import { CinemaOverviewComponent } from 'src/app/features/cinema/cinema-overview/cinema-overview.component';
 import { CinemaService } from 'src/app/features/cinema/cinema.service';
@@ -20,7 +20,7 @@ import { CinemaRoutingModule } from './cinema-routing.module';
     ProjectionListComponent,
     AuditoriumListComponent,
     ReportListComponent,
-    PushModule,
+    PushPipe,
     OverviewListActionsComponent,
     LoadingComponent,
   ],

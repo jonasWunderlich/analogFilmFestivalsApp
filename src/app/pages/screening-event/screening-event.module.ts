@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PushModule } from '@ngrx/component';
+import { PushPipe } from '@ngrx/component';
 import { ScreeningEventDetailsComponent } from 'src/app/features/screening-event/screening-event-details/screening-event-details.component';
 import { ScreeningEventOverviewComponent } from 'src/app/features/screening-event/screening-event-overview/screening-event-overview.component';
 import { CalendarComponent } from 'src/app/shared/ui/calendar/calendar.component';
@@ -25,7 +25,7 @@ import { ScreeningEventService } from 'src/app/features/screening-event/screenin
     MovieListComponent,
     CinemaListComponent,
     ReportListComponent,
-    PushModule,
+    PushPipe,
     OverviewListActionsComponent,
   ],
   providers: [ScreeningEventService],

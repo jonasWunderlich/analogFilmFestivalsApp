@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
-import { PushModule } from '@ngrx/component';
+import { PushPipe } from '@ngrx/component';
 import { ReportCreateComponent } from 'src/app/features/report/report-create/report-create.component';
 import { ReportFormComponent } from 'src/app/features/report/report-form/report-form.component';
 import { AdminReportRoutingModule } from './admin-report-routing.module';
@@ -13,7 +13,7 @@ import { ReportService } from 'src/app/features/report/report.service';
     CommonModule,
     AdminReportRoutingModule,
     ReportFormComponent,
-    PushModule,
+    PushPipe,
   ],
   providers: [ReportService],
 })

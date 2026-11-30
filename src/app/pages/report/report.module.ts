@@ -7,7 +7,7 @@ import { MovieListComponent } from 'src/app/shared/view/movie-list/movie-list.co
 import { ProjectionListComponent } from 'src/app/shared/view/projection-list/projection-list.component';
 import { ReportDetailsComponent } from 'src/app/features/report/report-details/report-details.component';
 import { ReportOverviewComponent } from 'src/app/features/report/report-overview/report-overview.component';
-import { PushModule } from '@ngrx/component';
+import { PushPipe } from '@ngrx/component';
 import { OverviewListActionsComponent } from 'src/app/shared/view/overview-list-actions/overview-list-actions.component';
 import { ReportService } from 'src/app/features/report/report.service';
 
@@ -19,7 +19,7 @@ import { ReportService } from 'src/app/features/report/report.service';
     ProjectionListComponent,
     CinemaListComponent,
     MovieListComponent,
-    PushModule,
+    PushPipe,
     OverviewListActionsComponent,
   ],
   providers: [ReportService],

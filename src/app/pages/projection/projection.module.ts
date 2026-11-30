@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { ProjectionOverviewComponent } from 'src/app/features/projection/projection-overview/projection-overview.component';
 import { ProjectionRoutingModule } from './projection-routing.module';
 import { ProjectionDetailsComponent } from 'src/app/features/projection/projection-details/projection-details.component';
-import { PushModule } from '@ngrx/component';
+import { PushPipe } from '@ngrx/component';
 import { OverviewListActionsComponent } from 'src/app/shared/view/overview-list-actions/overview-list-actions.component';
 import { ProjectionService } from 'src/app/features/projection/projection.service';
 
@@ -13,7 +13,7 @@ import { ProjectionService } from 'src/app/features/projection/projection.servic
   imports: [
     CommonModule,
     ProjectionRoutingModule,
-    PushModule,
+    PushPipe,
     OverviewListActionsComponent,
   ],
   providers: [ProjectionService],
