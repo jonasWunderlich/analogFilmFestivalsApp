@@ -1,9 +1,8 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  EventEmitter,
   inject,
-  Output,
+  output,
 } from '@angular/core';
 import {
   NonNullableFormBuilder,
@@ -29,7 +28,7 @@ import {
   imports: [ReactiveFormsModule],
 })
 export class AuditoriumFormComponent {
-  @Output() submitEvent = new EventEmitter<AuditoriumCreate>();
+  readonly submitEvent = output<AuditoriumCreate>();
 
   fb = inject(NonNullableFormBuilder);
 

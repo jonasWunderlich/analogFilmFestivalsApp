@@ -1,19 +1,7 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  EventEmitter,
-  inject,
-  input,
-  OnChanges,
-  Output,
-} from '@angular/core';
+import { Directive, inject, input, OnChanges, output } from '@angular/core';
 import { NonNullableFormBuilder } from '@angular/forms';
 
-@Component({
-  template: '',
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
-})
+@Directive()
 export abstract class GenericContentFormComponent<
   T extends { id: string },
   TC,
@@ -25,12 +13,13 @@ export abstract class GenericContentFormComponent<
   hasUnsavedChanges = false;
 
   readonly inputValue = input<T>();
-  @Output() submitEvent = new EventEmitter<TC>();
-  @Output() deleteEvent = new EventEmitter<T>();
+  readonly submitEvent = output<TC>();
+  readonly deleteEvent = output<T>();
 
   delete() {
-    if (this.editMode) {
-      this.deleteEvent.emit(this.inputValue());
+    const inputValue = this.inputValue();
+    if (this.editMode && inputValue) {
+      this.deleteEvent.emit(inputValue);
     }
   }
 
