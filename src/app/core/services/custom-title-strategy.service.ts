@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
-import { APP_CONFIG } from 'src/app/app.module';
+import { APP_CONFIG } from 'src/app/app.config';
 
 @Injectable()
 export class CustomTitleStrategy extends TitleStrategy {
