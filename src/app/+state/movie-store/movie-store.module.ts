@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
-import { StoreModule } from '@ngrx/store';
-import * as fromMovie from './movie.reducer';
 import { EffectsModule } from '@ngrx/effects';
-import { MovieEffects } from './movie.effects';
+import { StoreModule } from '@ngrx/store';
 import { AnalogKinoBackendService } from 'src/app/core/services/analog-kino-http.service';
+import { MovieEffects } from './movie.effects';
+import * as fromMovie from './movie.reducer';
 
 @NgModule({
   declarations: [],

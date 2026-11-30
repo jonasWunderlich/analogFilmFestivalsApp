@@ -1,5 +1,8 @@
-import { TMDbMovieDetails } from '@igorissen/ngx-tmdb-api';
 import { createAction, props } from '@ngrx/store';
+import {
+  TmdbMovieDetail,
+  TmdbMovieSummary,
+} from 'src/app/core/tmdb/tmdb.models';
 
 export const searchMoviesByQuery = createAction(
   '[Movie] Search Movies',
@@ -8,19 +11,19 @@ export const searchMoviesByQuery = createAction(
 
 export const searchMoviesByIds = createAction(
   '[Movie] Load Movies by Id',
-  (movieIds: string[]) => ({ movieIds })
+  (movieIds: number[]) => ({ movieIds })
 );
 
 export const searchMovieById = createAction(
   '[Movie] Load Movie by Id',
-  (id: string) => ({ id })
+  (id: number) => ({ id })
 );
 
 /* Succes & Error */
 
 export const searchMoviesByQuerySuccess = createAction(
   '[Movie] searched Movies (by query) successfully',
-  props<{ movies: TMDbMovieDetails[] | undefined }>()
+  props<{ movies: TmdbMovieSummary[] | undefined }>()
 );
 
 export const searchMoviesByQueryFailed = createAction(
@@ -30,7 +33,7 @@ export const searchMoviesByQueryFailed = createAction(
 
 export const searchMovieByIdSuccess = createAction(
   '[Movie] searched one Movies (by id) successfully',
-  props<{ movie: TMDbMovieDetails | null }>()
+  props<{ movie: TmdbMovieDetail | null }>()
 );
 
 export const searchMovieByIdFailed = createAction(
@@ -40,7 +43,7 @@ export const searchMovieByIdFailed = createAction(
 
 export const searchMoviesByIdsSuccess = createAction(
   '[Movie] searched multiple Movies (by Array<{id: string}>) successfully',
-  props<{ movies: (TMDbMovieDetails | null)[] }>()
+  props<{ movies: (TmdbMovieDetail | null)[] }>()
 );
 
 export const searchMoviesByIdsFailed = createAction(

@@ -1,7 +1,6 @@
 import { NgFor, NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { TMDbMovieDetails } from '@igorissen/ngx-tmdb-api';
+import { TmdbMovieDetail } from 'src/app/core/tmdb/tmdb.models';
 import { TooltipModule } from 'src/app/shared/ui/tooltip/tooltip.module';
 
 @Component({
@@ -10,13 +9,13 @@ import { TooltipModule } from 'src/app/shared/ui/tooltip/tooltip.module';
   styleUrls: ['./movie-list.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [NgFor, NgIf, RouterLink, TooltipModule],
+  imports: [NgFor, NgIf, TooltipModule],
 })
 export class MovieListComponent {
-  private _movies: TMDbMovieDetails[] = [];
+  private _movies: TmdbMovieDetail[] = [];
 
   @Input()
-  set movies(value: TMDbMovieDetails[] | undefined) {
+  set movies(value: TmdbMovieDetail[] | undefined) {
     if (value) {
       this._movies = value;
     }

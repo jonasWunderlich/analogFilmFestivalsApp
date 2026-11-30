@@ -3,12 +3,15 @@ import {
   LocationStrategy,
   registerLocaleData,
 } from '@angular/common';
-import { HTTP_INTERCEPTORS } from '@angular/common/http';
+import {
+  HTTP_INTERCEPTORS,
+  provideHttpClient,
+  withInterceptors,
+} from '@angular/common/http';
 import localeDe from '@angular/common/locales/de';
 import { InjectionToken, LOCALE_ID, NgModule } from '@angular/core';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TitleStrategy } from '@angular/router';
-import { NgxTmdbApiModule } from '@igorissen/ngx-tmdb-api';
 import { PushModule } from '@ngrx/component';
 import { ToastrModule } from 'ngx-toastr';
 import { RootStoreModule } from './+state/root-store.module';
@@ -16,6 +19,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { AuthInterceptor } from './core/services/auth.interceptor';
 import { CustomTitleStrategy } from './core/services/custom-title-strategy.service';
+import { tmdbAuthInterceptor } from './core/tmdb/tmdb-auth.interceptor';
 import { LayoutComponent } from './layout/layout/layout.component';
 import { NavigationComponent } from './layout/navigation/navigation.component';
 import { GeoMapComponent } from './shared/ui/geo-map/geo-map.component';
@@ -48,7 +52,6 @@ export const APP_CONFIG = new InjectionToken<AppConfig>('app-config', {
     BrowserAnimationsModule,
     AppRoutingModule,
     RootStoreModule,
-    NgxTmdbApiModule.forRoot({ apiKey: '05180a707de5ada5dc9a38cd1f8da87b' }),
     SearchComponent,
     LoginFormComponent,
     NavigationComponent,
@@ -67,6 +70,7 @@ export const APP_CONFIG = new InjectionToken<AppConfig>('app-config', {
     { provide: LocationStrategy, useClass: HashLocationStrategy },
     { provide: TitleStrategy, useClass: CustomTitleStrategy },
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
+    provideHttpClient(withInterceptors([tmdbAuthInterceptor])),
   ],
   bootstrap: [AppComponent],
 })

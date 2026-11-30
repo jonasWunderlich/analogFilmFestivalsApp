@@ -1,13 +1,16 @@
-import { TMDbMovieDetails, TMDbSearchMovies } from '@igorissen/ngx-tmdb-api';
 import { createFeature, createReducer, on } from '@ngrx/store';
+import {
+  TmdbMovieDetail,
+  TmdbMovieSummary,
+} from 'src/app/core/tmdb/tmdb.models';
 import * as MovieActions from './movie.actions';
 
 export const movieFeatureKey = 'movie';
 
 export interface MoviesState {
-  movieById: TMDbMovieDetails | null;
-  moviesByQuery: TMDbMovieDetails[] | undefined;
-  moviesById: (TMDbSearchMovies | null)[];
+  movieById: TmdbMovieDetail | null;
+  moviesByQuery: TmdbMovieSummary[] | undefined;
+  moviesById: (TmdbMovieDetail | null)[];
   loadingStates: {
     searchMovieById: boolean;
     searchMoviesByQuery: boolean;

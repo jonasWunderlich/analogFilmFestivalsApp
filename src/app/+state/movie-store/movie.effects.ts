@@ -1,17 +1,17 @@
-import { Injectable, inject } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
-import { catchError, filter, map, switchMap, tap } from 'rxjs/operators';
-import * as MovieActions from './movie.actions';
-import { TmdbHttpService } from 'src/app/core/services/tmdb-http.service';
-import { NotificationService } from 'src/app/core/services/notification.service';
-import { neitherNullNorUndefined } from 'src/app/core/utilities/null-or-undefined';
 import { of } from 'rxjs';
+import { catchError, filter, map, switchMap, tap } from 'rxjs/operators';
+import { NotificationService } from 'src/app/core/services/notification.service';
+import { TmdbService } from 'src/app/core/tmdb/tmdb.service';
+import { neitherNullNorUndefined } from 'src/app/core/utilities/null-or-undefined';
+import * as MovieActions from './movie.actions';
 
 @Injectable()
 export class MovieEffects {
   private actions$ = inject(Actions);
   private notificationService = inject(NotificationService);
-  private tmdbhttpService = inject(TmdbHttpService);
+  private tmdbhttpService = inject(TmdbService);
 
   /* search movies Movie by query: string */
 

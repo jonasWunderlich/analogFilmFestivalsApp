@@ -2,10 +2,6 @@
 
 Angular Frontend App für ein Kalender Archiv analoger Filmevents
 
-# !! Important !!
-
-Aufgrund von einem Versionierungsproblem mit dem package `@igorissen/ngx-tmdb-api` müssen packages via `npm install --force` installiert werden. Die Lösung ist ein eigener fork. (siehe TODOs)
-
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
@@ -28,7 +24,6 @@ To get more help on the Angular CLI use `ng help` or go check out the [Angular C
 
 # TODOs
 
-- fork von `@igorissen/ngx-tmdb-api`
 - Popup in Kalender
 - Popup in Karte
 - Festival als einheitliche Punkte in Karte
