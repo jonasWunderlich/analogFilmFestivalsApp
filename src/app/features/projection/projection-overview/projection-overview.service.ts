@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { first } from 'rxjs';
 import { updateCinemasOnMap } from 'src/app/+state/cinema-store/cinema.actions';
@@ -8,12 +8,10 @@ import { enteredProjectionOverview } from './projection-overview.actions';
 
 @Injectable()
 export class ProjectionOverviewService {
-  projections$ = this.store.select(selectProjections);
+  private readonly store = inject(Store);
+  private readonly common = inject(ProjectionService);
 
-  constructor(
-    private readonly store: Store,
-    private readonly common: ProjectionService,
-  ) {}
+  projections$ = this.store.select(selectProjections);
 
   delete(id: string): void {
     this.common.delete(id);

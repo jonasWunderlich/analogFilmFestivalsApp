@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { selectCinemas } from 'src/app/+state/cinema-store/cinema.selectors';
 import { selectQuerySearchedMovies } from 'src/app/+state/movie-store/movie.selectors';
@@ -9,15 +9,13 @@ import { enteredScreeningEventEdit } from './screening-event-edit.actions';
 
 @Injectable()
 export class ScreeningEventEditService {
+  private readonly store = inject(Store);
+  private readonly common = inject(ScreeningEventService);
+
   activeEventId?: string;
   event$ = this.store.select(selectActiveScreeningEvent);
   cinemas$ = this.store.select(selectCinemas);
   movies$ = this.store.select(selectQuerySearchedMovies);
-
-  constructor(
-    private readonly store: Store,
-    private readonly common: ScreeningEventService,
-  ) {}
 
   setActiveId(id: string | undefined): void {
     if (id) {

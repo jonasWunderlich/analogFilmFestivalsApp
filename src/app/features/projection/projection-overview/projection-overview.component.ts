@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Projection } from 'src/app/core/_models/projection';
 import { ProjectionOverviewService } from './projection-overview.service';
 
@@ -11,9 +11,11 @@ import { ProjectionOverviewService } from './projection-overview.service';
   standalone: false,
 })
 export class ProjectionOverviewComponent {
+  private readonly facade = inject(ProjectionOverviewService);
+
   projections$ = this.facade.projections$;
 
-  constructor(private readonly facade: ProjectionOverviewService) {
+  constructor() {
     this.facade.dispatchEnter();
   }
 

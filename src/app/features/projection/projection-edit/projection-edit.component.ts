@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Projection, ProjectionCreate } from 'src/app/core/_models/projection';
 import { ProjectionEditService } from './projection-edit.service';
@@ -12,12 +17,10 @@ import { ProjectionEditService } from './projection-edit.service';
   standalone: false,
 })
 export class ProjectionEditComponent implements OnInit {
-  projection$ = this.service.activeProjection$;
+  private readonly route = inject(ActivatedRoute);
+  private readonly service = inject(ProjectionEditService);
 
-  constructor(
-    private readonly route: ActivatedRoute,
-    private readonly service: ProjectionEditService,
-  ) {}
+  projection$ = this.service.activeProjection$;
 
   ngOnInit(): void {
     this.route.params.subscribe((params) => {

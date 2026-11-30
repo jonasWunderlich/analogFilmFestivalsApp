@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Report } from 'src/app/core/_models/report';
 import { ReportOverviewService } from './report-overview.service';
 
@@ -11,9 +11,11 @@ import { ReportOverviewService } from './report-overview.service';
   standalone: false,
 })
 export class ReportOverviewComponent {
+  private readonly facade = inject(ReportOverviewService);
+
   reports$ = this.facade.reports$;
 
-  constructor(private readonly facade: ReportOverviewService) {
+  constructor() {
     this.facade.dispatch();
   }
 

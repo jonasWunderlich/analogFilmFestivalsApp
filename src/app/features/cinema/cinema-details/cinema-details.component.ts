@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CinemaDetailsService } from './cinema-details.service';
 
@@ -11,16 +16,14 @@ import { CinemaDetailsService } from './cinema-details.service';
   standalone: false,
 })
 export class CinemaDetailsComponent implements OnInit {
+  private readonly facade = inject(CinemaDetailsService);
+  private readonly route = inject(ActivatedRoute);
+
   cinema$ = this.facade.cinema$;
   projections$ = this.facade.projections$;
   reports$ = this.facade.reports$;
   events$ = this.facade.events$;
   loading$ = this.facade.loading$;
-
-  constructor(
-    private readonly facade: CinemaDetailsService,
-    private readonly route: ActivatedRoute,
-  ) {}
 
   ngOnInit(): void {
     this.route.params.subscribe((params) => {

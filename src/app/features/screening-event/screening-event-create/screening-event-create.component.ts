@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ScreeningEventCreate } from 'src/app/core/_models/screening-event';
 import { ScreeningEventCreateService } from './screening-event-create.service';
 
@@ -11,7 +11,7 @@ import { ScreeningEventCreateService } from './screening-event-create.service';
   standalone: false,
 })
 export class ScreeningEventCreateComponent {
-  constructor(private readonly facade: ScreeningEventCreateService) {}
+  private readonly facade = inject(ScreeningEventCreateService);
 
   create(facade: ScreeningEventCreate) {
     this.facade.create(facade);

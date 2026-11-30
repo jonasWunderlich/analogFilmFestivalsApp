@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import Map from 'ol/Map';
 import { Coordinate } from 'ol/coordinate';
@@ -14,9 +14,9 @@ import {
 
 @Injectable()
 export class GeoMapService {
-  map?: Map;
+  private readonly router = inject(Router);
 
-  constructor(private readonly router: Router) {}
+  map?: Map;
 
   // TODO: move in utilities
   buildMultiFeatureMap(

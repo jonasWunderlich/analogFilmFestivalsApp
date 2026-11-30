@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Subscription, first, of } from 'rxjs';
 import { updateCinemasOnMap } from 'src/app/+state/cinema-store/cinema.actions';
@@ -14,17 +14,15 @@ import { enteredReportDetails } from './report-details.actions';
 
 @Injectable()
 export class ReportDetailsService {
+  private readonly store = inject(Store);
+  private readonly common = inject(ReportService);
+
   activeReport$ = this.store.select(selectActiveReport);
   relatedMovies$ = this.store.select(selectQuerySearchedMovies);
   relatedCinema$ = this.store.select(selectActiveCinema);
   relatedEvent$ = this.store.select(selectActiveScreeningEvent);
   relatedProjections$ = of([]);
   subscription = new Subscription();
-
-  constructor(
-    private readonly store: Store,
-    private readonly common: ReportService,
-  ) {}
 
   setActiveId(id: string | undefined): void {
     if (id) {

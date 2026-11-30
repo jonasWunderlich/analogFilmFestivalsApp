@@ -3,6 +3,7 @@ import {
   Component,
   Input,
   ViewEncapsulation,
+  inject,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import {
@@ -22,6 +23,8 @@ import themePlugin from '@fullcalendar/angular/themes/classic';
   imports: [FullCalendarModule],
 })
 export class CalendarComponent {
+  private readonly router = inject(Router);
+
   calendarOptions: CalendarOptions = {};
 
   @Input()
@@ -30,8 +33,6 @@ export class CalendarComponent {
       this.calendarOptions = this.getOptions(value);
     }
   }
-
-  constructor(private readonly router: Router) {}
 
   private getOptions(calendarEvents: EventInput[] = []): CalendarOptions {
     return {

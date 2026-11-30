@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ReportDetailsService } from './report-details.service';
 
@@ -11,16 +16,14 @@ import { ReportDetailsService } from './report-details.service';
   standalone: false,
 })
 export class ReportDetailsComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  private readonly facade = inject(ReportDetailsService);
+
   activeReport$ = this.facade.activeReport$;
   relatedMovies$ = this.facade.relatedMovies$;
   relatedCinema$ = this.facade.relatedCinema$;
   relatedEvent$ = this.facade.relatedEvent$;
   relatedProjections$ = this.facade.relatedProjections$;
-
-  constructor(
-    private readonly route: ActivatedRoute,
-    private readonly facade: ReportDetailsService,
-  ) {}
 
   ngOnInit(): void {
     this.facade.dispatch();

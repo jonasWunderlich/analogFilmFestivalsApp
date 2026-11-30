@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ProjectionCreate } from 'src/app/core/_models/projection';
 import { ProjectionCreateFacadeService } from './projection-create.service';
 
@@ -11,7 +11,7 @@ import { ProjectionCreateFacadeService } from './projection-create.service';
   standalone: false,
 })
 export class ProjectionCreateComponent {
-  constructor(private readonly service: ProjectionCreateFacadeService) {}
+  private readonly service = inject(ProjectionCreateFacadeService);
 
   create(projection: ProjectionCreate) {
     this.service.create(projection);

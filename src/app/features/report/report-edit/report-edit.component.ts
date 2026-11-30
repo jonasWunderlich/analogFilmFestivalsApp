@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Report, ReportCreate } from 'src/app/core/_models/report';
 import { ReportEditService } from './report-edit.service';
@@ -12,12 +17,10 @@ import { ReportEditService } from './report-edit.service';
   standalone: false,
 })
 export class ReportEditComponent implements OnInit {
-  report$ = this.service.activeReport$;
+  private readonly route = inject(ActivatedRoute);
+  private readonly service = inject(ReportEditService);
 
-  constructor(
-    private readonly route: ActivatedRoute,
-    private readonly service: ReportEditService,
-  ) {}
+  report$ = this.service.activeReport$;
 
   ngOnInit(): void {
     this.route.params.subscribe((params) => {

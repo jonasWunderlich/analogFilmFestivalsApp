@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { CinemaCreate } from 'src/app/core/_models/cinema';
@@ -10,10 +10,8 @@ import {
 
 @Injectable()
 export class CinemaService {
-  constructor(
-    private readonly store: Store,
-    private readonly router: Router,
-  ) {}
+  private readonly store = inject(Store);
+  private readonly router = inject(Router);
 
   create(screeningEvent: CinemaCreate): void {
     this.store.dispatch(triggerCinemaCreation(screeningEvent));

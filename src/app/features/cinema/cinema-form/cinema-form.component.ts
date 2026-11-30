@@ -4,6 +4,7 @@ import {
   OnChanges,
   OnDestroy,
   OnInit,
+  inject,
 } from '@angular/core';
 import { ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -35,13 +36,10 @@ export class CinemaFormComponent
   extends GenericContentFormComponent<Cinema, CinemaCreate>
   implements OnInit, OnChanges, OnDestroy
 {
+  private readonly ps = inject(PositionstackService);
+  private readonly store = inject(Store);
+
   subscrition = new Subscription();
-  constructor(
-    private readonly ps: PositionstackService,
-    private readonly store: Store,
-  ) {
-    super();
-  }
 
   override form = this.fb.group({
     title: [

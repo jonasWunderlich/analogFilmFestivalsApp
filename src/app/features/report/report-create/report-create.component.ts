@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ReportCreate } from 'src/app/core/_models/report';
 import { ReportService } from '../report.service';
 import { ReportCreateFacadeService } from './report-create.service';
@@ -12,7 +12,7 @@ import { ReportCreateFacadeService } from './report-create.service';
   standalone: false,
 })
 export class ReportCreateComponent {
-  constructor(private readonly service: ReportService) {}
+  private readonly service = inject(ReportService);
 
   create(report: ReportCreate) {
     this.service.create(report);

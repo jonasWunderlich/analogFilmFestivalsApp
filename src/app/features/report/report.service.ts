@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { selectCinemas } from 'src/app/+state/cinema-store/cinema.selectors';
@@ -18,6 +18,9 @@ import {
 
 @Injectable()
 export class ReportService {
+  private readonly store = inject(Store);
+  private readonly router = inject(Router);
+
   activeReportId?: string;
   activeReport$ = this.store.select(selectActiveReport);
   allReports$ = this.store.select(selectReports);
@@ -26,16 +29,6 @@ export class ReportService {
   movies$ = this.store.select(selectIdSearchedMovies);
   projections$ = this.store.select(selectProjections);
   screeningEvents$ = this.store.select(selectScreeningEvents);
-  // reports$ = this.screeningEvents$.pipe(
-  //   take(1),
-  //   map((arr) => arr[0].reports),
-  //   filter((val) => val === undefined)
-  // );
-
-  constructor(
-    private readonly store: Store,
-    private readonly router: Router,
-  ) {}
 
   create(report: ReportCreate): void {
     this.store.dispatch(triggerReportCreation(report));

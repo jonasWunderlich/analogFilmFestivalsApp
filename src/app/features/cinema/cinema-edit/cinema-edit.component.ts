@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Cinema, CinemaCreate } from 'src/app/core/_models/cinema';
 import { CinemaEditService } from './cinema-edit.service';
@@ -12,12 +17,10 @@ import { CinemaEditService } from './cinema-edit.service';
   standalone: false,
 })
 export class CinemaEditComponent implements OnInit {
-  cinema$ = this.service.activeCinema$;
+  private readonly route = inject(ActivatedRoute);
+  private readonly service = inject(CinemaEditService);
 
-  constructor(
-    private readonly route: ActivatedRoute,
-    private readonly service: CinemaEditService,
-  ) {}
+  cinema$ = this.service.activeCinema$;
 
   ngOnInit(): void {
     this.route.params.subscribe((params) => {

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { AuditoriumCreate } from 'src/app/core/_models/auditorium';
 import { AuditoriumCreateFacadeService } from './auditorium-create.service';
 
@@ -11,7 +11,7 @@ import { AuditoriumCreateFacadeService } from './auditorium-create.service';
   standalone: false,
 })
 export class AuditoriumCreateComponent {
-  constructor(private readonly service: AuditoriumCreateFacadeService) {}
+  private readonly service = inject(AuditoriumCreateFacadeService);
 
   create(auditorium: AuditoriumCreate) {
     this.service.create(auditorium);

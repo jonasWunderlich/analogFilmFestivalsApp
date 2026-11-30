@@ -1,10 +1,10 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { selectCinemasOnMap } from 'src/app/+state/cinema-store/cinema.selectors';
 
 @Injectable()
 export class LayoutService {
-  $selectedGeoData = this.store.select(selectCinemasOnMap);
+  private readonly store = inject(Store);
 
-  constructor(private readonly store: Store) {}
+  $selectedGeoData = this.store.select(selectCinemasOnMap);
 }

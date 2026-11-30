@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { CalendarOptions } from '@fullcalendar/angular';
 import { ScreeningEvent } from 'src/app/core/_models/screening-event';
 import { ScreeningEventOverviewService } from './screening-event-overview.service';
@@ -12,10 +17,10 @@ import { ScreeningEventOverviewService } from './screening-event-overview.servic
   standalone: false,
 })
 export class ScreeningEventOverviewComponent implements OnInit {
+  private readonly facade = inject(ScreeningEventOverviewService);
+
   calendarOptions: CalendarOptions = {};
   screeningEvents$ = this.facade.events$;
-
-  constructor(private readonly facade: ScreeningEventOverviewService) {}
 
   ngOnInit() {
     this.facade.dispatch();

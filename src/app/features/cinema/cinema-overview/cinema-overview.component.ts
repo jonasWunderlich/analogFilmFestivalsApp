@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Cinema } from 'src/app/core/_models/cinema';
 import { CinemaOverviewService } from './cinema-overview.service';
 
@@ -11,10 +11,12 @@ import { CinemaOverviewService } from './cinema-overview.service';
   standalone: false,
 })
 export class CinemaOverviewComponent {
+  private readonly facade = inject(CinemaOverviewService);
+
   cinemas$ = this.facade.cinemas$;
   loading$ = this.facade.loading$;
 
-  constructor(private readonly facade: CinemaOverviewService) {
+  constructor() {
     this.facade.dispatchEnter();
   }
 

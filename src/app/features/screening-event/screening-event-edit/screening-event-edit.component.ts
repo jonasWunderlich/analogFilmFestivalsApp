@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {
   ScreeningEvent,
@@ -15,12 +20,10 @@ import { ScreeningEventEditService } from './screening-event-edit.service';
   standalone: false,
 })
 export class ScreeningEventEditComponent implements OnInit {
-  screeningEvent$ = this.facade.event$;
+  private readonly route = inject(ActivatedRoute);
+  private readonly facade = inject(ScreeningEventEditService);
 
-  constructor(
-    private readonly route: ActivatedRoute,
-    private readonly facade: ScreeningEventEditService,
-  ) {}
+  screeningEvent$ = this.facade.event$;
 
   ngOnInit(): void {
     this.route.params.subscribe((params) => {

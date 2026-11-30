@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ProjectionDetailsService } from './projection-details.service';
 
@@ -11,12 +16,10 @@ import { ProjectionDetailsService } from './projection-details.service';
   standalone: false,
 })
 export class ProjectionDetailsComponent implements OnInit {
-  activeProjection$ = this.facade.activeProjection$;
+  private readonly facade = inject(ProjectionDetailsService);
+  private readonly route = inject(ActivatedRoute);
 
-  constructor(
-    private readonly facade: ProjectionDetailsService,
-    private readonly route: ActivatedRoute,
-  ) {}
+  activeProjection$ = this.facade.activeProjection$;
 
   ngOnInit(): void {
     this.facade.dispatch();

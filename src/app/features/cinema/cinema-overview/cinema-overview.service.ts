@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import {
   selectCinemas,
@@ -9,13 +9,11 @@ import { enteredCinemaOverview } from './cinema-overview.actions';
 
 @Injectable()
 export class CinemaOverviewService {
+  private readonly store = inject(Store);
+  private readonly common = inject(CinemaService);
+
   cinemas$ = this.store.select(selectCinemas);
   loading$ = this.store.select(selectCinemasLoading);
-
-  constructor(
-    private readonly store: Store,
-    private readonly common: CinemaService,
-  ) {}
 
   public dispatchEnter(): void {
     this.store.dispatch(enteredCinemaOverview());

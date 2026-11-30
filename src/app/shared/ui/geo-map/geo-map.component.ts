@@ -1,4 +1,9 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  inject,
+} from '@angular/core';
 import { Map } from 'ol';
 import { GeoMapService } from './geo-map.service';
 import {
@@ -18,6 +23,8 @@ import { centerView } from './geo.interaction.utilities';
   standalone: true,
 })
 export class GeoMapComponent {
+  private readonly geoMapService = inject(GeoMapService);
+
   map?: Map;
 
   @Input()
@@ -38,6 +45,4 @@ export class GeoMapComponent {
       }
     }
   }
-
-  constructor(private readonly geoMapService: GeoMapService) {}
 }
