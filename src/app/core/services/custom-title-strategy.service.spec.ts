@@ -23,13 +23,13 @@ describe('CustomTitleStrategy', () => {
   });
 
   it('should append the app title to the route title', () => {
-    spyOn(strategy, 'buildTitle').and.returnValue('Kinos');
+    vi.spyOn(strategy, 'buildTitle').mockReturnValue('Kinos');
     strategy.updateTitle({} as never);
     expect(title.getTitle()).toBe('Kinos | analogkino.net');
   });
 
   it('should fall back to the app title', () => {
-    spyOn(strategy, 'buildTitle').and.returnValue(undefined);
+    vi.spyOn(strategy, 'buildTitle').mockReturnValue(undefined);
     strategy.updateTitle({} as never);
     expect(title.getTitle()).toBe('analogkino.net');
   });

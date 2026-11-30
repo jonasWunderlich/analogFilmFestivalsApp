@@ -26,7 +26,11 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": ["src/favicon.ico", "src/assets"],
-            "styles": ["node_modules/ol/ol.css", "src/style/styles.scss"],
+            "styles": [
+              "node_modules/ol/ol.css",
+              "node_modules/@angular/cdk/overlay-prebuilt.css",
+              "src/style/styles.scss"
+            ],
             "scripts": [],
             "browser": "src/main.ts",
             "stylePreprocessorOptions": {
@@ -86,18 +90,11 @@
           }
         },
         "test": {
-          "builder": "@angular/build:karma",
+          "builder": "@angular/build:unit-test",
           "options": {
-            "polyfills": ["zone.js", "zone.js/testing"],
             "tsConfig": "tsconfig.spec.json",
-            "karmaConfig": "karma.conf.js",
-            "inlineStyleLanguage": "scss",
-            "assets": ["src/favicon.ico", "src/assets"],
-            "styles": ["src/style/styles.scss"],
-            "stylePreprocessorOptions": {
-              "includePaths": ["."]
-            },
-            "scripts": []
+            "runner": "vitest",
+            "buildTarget": "::development"
           }
         },
         "lint": {

@@ -12,6 +12,7 @@
   },
   "private": true,
   "dependencies": {
+    "@angular/aria": "^22.3.0",
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
     "@angular/core": "^22.3.0",
@@ -44,23 +45,18 @@
     "@angular/cli": "~22.3.0",
     "@angular/compiler-cli": "^22.3.0",
     "@eslint/js": "^10.0.1",
-    "@types/jasmine": "^7.0.0",
     "@types/lodash-es": "^4.17.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "angular-eslint": "^22.8.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-prettier": "^5.5.7",
-    "istanbul-lib-instrument": "^6.0.3",
-    "jasmine-core": "^7.0.2",
-    "karma": "^6.4.4",
-    "karma-chrome-launcher": "^3.2.0",
-    "karma-coverage": "^2.2.1",
-    "karma-jasmine": "^5.1.0",
-    "karma-jasmine-html-reporter": "^2.3.0",
+    "jsdom": "^31.0.1",
     "prettier": "^3.10.1",
     "prettier-plugin-organize-imports": "^4.3.0",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "ngx-toastr": {
