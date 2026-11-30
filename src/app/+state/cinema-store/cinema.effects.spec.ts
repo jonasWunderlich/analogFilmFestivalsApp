@@ -3,15 +3,20 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { Action } from '@ngrx/store';
 import { EMPTY, Observable } from 'rxjs';
 
+import { provideTestEnvironment } from 'src/testing/test-providers';
 import { CinemaEffects } from './cinema.effects';
 
 describe('CinemaEffects', () => {
-  let actions$: Observable<Action> = EMPTY;
+  const actions$: Observable<Action> = EMPTY;
   let effects: CinemaEffects;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [CinemaEffects, provideMockActions(() => actions$)],
+      providers: [
+        ...provideTestEnvironment(),
+        CinemaEffects,
+        provideMockActions(() => actions$),
+      ],
     });
 
     effects = TestBed.inject(CinemaEffects);

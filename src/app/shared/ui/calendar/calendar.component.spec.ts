@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { provideTestEnvironment } from 'src/testing/test-providers';
 import { CalendarComponent } from './calendar.component';
 
 describe('CalendarComponent', () => {
@@ -9,6 +10,7 @@ describe('CalendarComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [CalendarComponent],
+      providers: [...provideTestEnvironment()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CalendarComponent);

@@ -3,16 +3,21 @@ import { provideMockActions } from '@ngrx/effects/testing';
 import { Action } from '@ngrx/store';
 import { EMPTY, Observable } from 'rxjs';
 
+import { provideTestEnvironment } from 'src/testing/test-providers';
 import { ReportEffects } from './report.effects';
 
 describe('ReportEffects', () => {
   // tslint:disable-next-line
-  let actions$: Observable<Action> = EMPTY;
+  const actions$: Observable<Action> = EMPTY;
   let effects: ReportEffects;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [ReportEffects, provideMockActions(() => actions$)],
+      providers: [
+        ...provideTestEnvironment(),
+        ReportEffects,
+        provideMockActions(() => actions$),
+      ],
     });
 
     effects = TestBed.inject(ReportEffects);

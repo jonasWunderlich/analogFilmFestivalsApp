@@ -12,7 +12,11 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 
 ## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Run `ng test` to execute the unit tests via [Vitest](https://vitest.dev) (jsdom) in watch mode.
+Use `npm run test:ci` for a single run and `ng test --coverage` for a coverage report.
+
+Shared test providers (store, router, http testing, toastr) live in `src/testing/test-providers.ts`;
+global test setup (e.g. browser API stubs for jsdom) lives in `src/test-setup.ts`.
 
 ## Running end-to-end tests
 

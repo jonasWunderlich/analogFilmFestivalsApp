@@ -15,7 +15,7 @@ describe('authInterceptor', () => {
     });
     next = vi.fn().mockName('next').mockReturnValue(of());
     TestBed.runInInjectionContext(() => authInterceptor(request, next));
-    return vi.mocked(next).mock.lastCall[0] as HttpRequest<unknown>;
+    return next.mock.lastCall![0] as HttpRequest<unknown>;
   }
 
   it('should add the bearer header when authenticated', () => {

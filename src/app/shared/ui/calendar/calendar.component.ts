@@ -25,7 +25,7 @@ import themePlugin from '@fullcalendar/angular/themes/classic';
 export class CalendarComponent {
   private readonly router = inject(Router);
 
-  calendarOptions: CalendarOptions = {};
+  calendarOptions: CalendarOptions = this.getOptions();
 
   @Input()
   set calendarEvents(value: EventInput[] | null) {
