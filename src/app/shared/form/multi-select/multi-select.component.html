@@ -1,0 +1,81 @@
+<span class="field-label" [id]="labelId">
+  {{ label() }}
+  @if (required()) {
+    <span class="field__required" aria-hidden="true">*</span>
+  }
+</span>
+
+<div
+  #combobox="ngCombobox"
+  ngCombobox
+  [id]="id"
+  [(expanded)]="popupExpanded"
+  [preserveContent]="true"
+  [readonly]="readonly()"
+  [disabled]="disabled()"
+  class="multi-select"
+  [class.multi-select--invalid]="showErrors()"
+  [attr.aria-labelledby]="labelId"
+  [attr.aria-required]="required() || null"
+  [attr.aria-invalid]="showErrors()"
+  [attr.aria-describedby]="describedBy()"
+  (focusout)="onFocusOut($event)"
+>
+  <span class="multi-select__label">
+    <span class="multi-select__value">
+      {{ displayValue() }}
+    </span>
+  </span>
+
+  <span class="multi-select__arrow" aria-hidden="true">▾</span>
+</div>
+
+<ng-template
+  [cdkConnectedOverlay]="{
+    origin: combobox.element,
+    usePopover: 'inline',
+    matchWidth: true,
+  }"
+  [cdkConnectedOverlayOpen]="popupExpanded()"
+  (detach)="popupExpanded.set(false)"
+>
+  <ng-template ngComboboxPopup [combobox]="combobox">
+    <div class="multi-select__popup">
+      <div
+        #listbox="ngListbox"
+        ngListbox
+        [multi]="true"
+        ngComboboxWidget
+        focusMode="activedescendant"
+        [tabindex]="-1"
+        selectionMode="explicit"
+        [attr.aria-labelledby]="labelId"
+        [(value)]="value"
+        [activeDescendant]="listbox.activeDescendant()"
+        class="multi-select__listbox"
+      >
+        @for (option of options(); track option.id) {
+          <div
+            ngOption
+            [value]="option.id"
+            [label]="option.label"
+            [disabled]="isOptionDisabled(option)"
+            class="multi-select__option"
+          >
+            <span class="multi-select__option-label">{{ option.label }}</span>
+            <span class="multi-select__check" aria-hidden="true">✓</span>
+          </div>
+        }
+      </div>
+    </div>
+  </ng-template>
+</ng-template>
+
+@if (hint()) {
+  <small class="field__hint" [id]="hintId">{{ hint() }}</small>
+}
+<app-field-errors
+  [errorId]="errorId"
+  [errors]="errors()"
+  [show]="showErrors()"
+/>

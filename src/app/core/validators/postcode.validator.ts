@@ -1,18 +1,27 @@
-import { ValidatorFn } from '@angular/forms';
+import { SchemaPath, validate } from '@angular/forms/signals';
 
-export const postCodeFormat: ValidatorFn = function (control) {
-  if (!control.value) {
-    return null;
+const POSTCODE_PATTERN = /(^\d{4}$)|(^\d{5}$)/;
+
+/** German/Austrian/Swiss postcodes: 4 or 5 digits (dashes are ignored). Empty is valid. */
+export function isValidPostcode(value: string | null | undefined): boolean {
+  if (!value) {
+    return true;
   }
+  return POSTCODE_PATTERN.test(value.replace(/-/g, ''));
+}
 
-  const numbers = control.value.replace(/-/g, '');
-  const postCodePattern = /(^\d{4}$)|(^\d{5}$)/;
-
-  if (postCodePattern.test(numbers)) {
-    return null;
-  } else {
-    return {
-      isbnFormat: { valid: false },
-    };
-  }
-};
+/** Signal Forms rule: validates a postcode field. */
+export function postcode(
+  path: SchemaPath<string>,
+  options: { message?: string } = {},
+): void {
+  validate(path, ({ value }) =>
+    isValidPostcode(value())
+      ? null
+      : {
+          kind: 'postcode',
+          message:
+            options.message ?? 'Bitte eine gültige Postleitzahl eingeben.',
+        },
+  );
+}

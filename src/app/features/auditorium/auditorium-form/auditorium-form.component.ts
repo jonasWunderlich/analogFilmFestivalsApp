@@ -1,43 +1,41 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
-  ChangeDetectionStrategy,
-  Component,
-  output,
-  signal,
-} from '@angular/core';
-import {
-  FieldTree,
   form,
   FormField,
   FormRoot,
+  min,
   required,
 } from '@angular/forms/signals';
 import {
-  AuditoriumCreate,
+  Auditorium,
   AUDITORIUM_ATTRIBUTES,
-  PROJECTORS_OPTIONS,
+  AuditoriumCreate,
   PROJECTOR_35_DUAL,
   PROJECTOR_DCP,
+  PROJECTORS_OPTIONS,
   SOUND_MONO,
   SOUND_OPTIONS,
   SOUND_STEREO,
 } from 'src/app/core/_models/auditorium';
-import { MultiSelectComponent } from 'src/app/multi-select/multi-select.component';
+import { GenericContentFormComponent } from 'src/app/core/generics/generic-content-form.component';
+import { FORM_CONTROLS } from 'src/app/shared/form';
 
 @Component({
   selector: 'app-auditorium-form',
   templateUrl: './auditorium-form.component.html',
   styleUrls: ['./auditorium-form.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormField, FormRoot, MultiSelectComponent],
+  imports: [FormField, FormRoot, ...FORM_CONTROLS],
 })
-export class AuditoriumFormComponent {
-  readonly submitEvent = output<AuditoriumCreate>();
+export class AuditoriumFormComponent extends GenericContentFormComponent<
+  Auditorium,
+  AuditoriumCreate
+> {
+  readonly attributeOptions = AUDITORIUM_ATTRIBUTES;
+  readonly projectorOptions = PROJECTORS_OPTIONS;
+  readonly soundOptions = SOUND_OPTIONS;
 
-  attributeOptions = AUDITORIUM_ATTRIBUTES;
-  projectorOptions = PROJECTORS_OPTIONS;
-  soundOptions = SOUND_OPTIONS;
-
-  readonly #auditoriumForm = signal({
+  protected readonly model = this.createModel<AuditoriumCreate>({
     title: '',
     attributes: [],
     text: '',
@@ -48,23 +46,19 @@ export class AuditoriumFormComponent {
   });
 
   protected readonly auditoriumForm = form(
-    this.#auditoriumForm,
+    this.model,
     (path) => {
       required(path.title, { message: 'Title is required.' });
+      min(path.seats, 0, {
+        message: 'Die Anzahl der Sitze darf nicht negativ sein.',
+      });
     },
     {
       submission: {
-        action: async (auditoriumForm) => {
-          this.submitEvent.emit(auditoriumForm().value());
+        action: async (field) => {
+          this.submitEvent.emit(field().value());
         },
       },
-    }
+    },
   );
-
-  isInvalid(field: FieldTree<unknown>): boolean | null {
-    if (!field().touched()) {
-      return null;
-    }
-    return field().invalid();
-  }
 }

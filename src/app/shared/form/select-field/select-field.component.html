@@ -1,18 +1,29 @@
+<span class="field-label" [id]="labelId">
+  {{ label() }}
+  @if (required()) {
+    <span class="field__required" aria-hidden="true">*</span>
+  }
+</span>
+
 <div
   #combobox="ngCombobox"
   ngCombobox
+  [id]="id"
   [(expanded)]="popupExpanded"
-  [preserveContent]="true"
+  [readonly]="readonly()"
   [disabled]="disabled()"
+  [preserveContent]="true"
   class="multi-select"
-  [class.multi-select--invalid]="invalid() && touched()"
+  [class.multi-select--invalid]="showErrors()"
+  [attr.aria-labelledby]="labelId"
+  [attr.aria-required]="required() || null"
+  [attr.aria-invalid]="showErrors()"
+  [attr.aria-describedby]="describedBy()"
+  (focusout)="onFocusOut($event)"
 >
   <span class="multi-select__label">
-    <span class="multi-select__value">
-      {{ displayValue() }}
-    </span>
+    <span class="multi-select__value">{{ displayValue() }}</span>
   </span>
-
   <span class="multi-select__arrow" aria-hidden="true">▾</span>
 </div>
 
@@ -30,12 +41,13 @@
       <div
         #listbox="ngListbox"
         ngListbox
-        [multi]="true"
         ngComboboxWidget
         focusMode="activedescendant"
         [tabindex]="-1"
         selectionMode="explicit"
-        [(value)]="value"
+        [attr.aria-labelledby]="labelId"
+        [value]="listboxValue()"
+        (valueChange)="onListboxValueChange($event)"
         [activeDescendant]="listbox.activeDescendant()"
         class="multi-select__listbox"
       >
@@ -44,7 +56,7 @@
             ngOption
             [value]="option.id"
             [label]="option.label"
-            [disabled]="isOptionDisabled(option)"
+            [disabled]="option.disabled ?? false"
             class="multi-select__option"
           >
             <span class="multi-select__option-label">{{ option.label }}</span>
@@ -55,3 +67,12 @@
     </div>
   </ng-template>
 </ng-template>
+
+@if (hint()) {
+  <small class="field__hint" [id]="hintId">{{ hint() }}</small>
+}
+<app-field-errors
+  [errorId]="errorId"
+  [errors]="errors()"
+  [show]="showErrors()"
+/>
