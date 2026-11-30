@@ -3,7 +3,7 @@
   <h2>Events</h2>
 
   @if (screeningEvents$ | ngrxPush; as screeningEvents) {
-    <app-calendar [calendarEvents]="screeningEvents"></app-calendar>
+    <app-calendar [calendarEvents]="screeningEvents" />
     @for (
       screeningEvent of screeningEvents;
       track trackByEventId($index, screeningEvent)
@@ -29,7 +29,7 @@
           path="event"
           [id]="screeningEvent.id"
           (deleteEvent)="delete(screeningEvent.id)"
-        ></app-overview-list-actions>
+        />
       </div>
     }
   }

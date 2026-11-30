@@ -2,7 +2,7 @@
 <h2>Kinos</h2>
 
 @if (loading$ | ngrxPush) {
-  <app-loading title="Kinos werden geladen..."></app-loading>
+  <app-loading title="Kinos werden geladen..." />
 }
 @for (cinema of cinemas$ | ngrxPush; track trackByCinemaId($index, cinema)) {
   <div class="c-cinema-overview__cinema">
@@ -15,6 +15,6 @@
       path="cinema"
       [id]="cinema.id"
       (deleteEvent)="delete(cinema.id)"
-    ></app-overview-list-actions>
+    />
   </div>
 }

@@ -4,15 +4,13 @@
     path="report"
     [id]="report.id"
     (deleteEvent)="delete(report.id)"
-  ></app-overview-list-actions>
+  />
   <h2>{{ report.title }}</h2>
   <p>{{ report.date | date }}</p>
   <p>{{ report.text }}</p>
 }
 
-<app-projection-list
-  [projections]="relatedProjections$ | ngrxPush"
-></app-projection-list>
+<app-projection-list [projections]="relatedProjections$ | ngrxPush" />
 
 @if (relatedCinema$ | ngrxPush; as cinema) {
   <a [routerLink]="['/', 'cinema', cinema.id]"
@@ -21,4 +19,4 @@
   | {{ cinema.street }}<br />
 }
 
-<app-movie-list [movies]="relatedMovies$ | ngrxPush"></app-movie-list>
+<app-movie-list [movies]="relatedMovies$ | ngrxPush" />

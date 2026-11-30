@@ -1,14 +1,14 @@
 <i>Kino</i>
 
 @if (loading$ | ngrxPush) {
-  <app-loading title="Kinodetails werden geladen..."></app-loading>
+  <app-loading title="Kinodetails werden geladen..." />
 }
 @if (cinema$ | ngrxPush; as cinema) {
   <app-overview-list-actions
     path="cinema"
     [id]="cinema.id"
     (deleteEvent)="delete(cinema.id)"
-  ></app-overview-list-actions>
+  />
   <h2>{{ cinema.title }}</h2>
   <img src="/assets/images/{{ cinema.images[0] }}" width="60%" alt="" />
   <p>{{ cinema.text }}</p>
@@ -39,11 +39,9 @@
   </p>
 }
 
-<app-projection-list
-  [projections]="projections$ | ngrxPush"
-></app-projection-list>
+<app-projection-list [projections]="projections$ | ngrxPush" />
 
-<app-report-list [reports]="reports$ | ngrxPush"></app-report-list>
+<app-report-list [reports]="reports$ | ngrxPush" />
 
 <!-- <ul *ngIf="events$ | ngrxPush as events">
 <li *ngFor="let event of events | ngrxPush">{{ event.title }}</li>

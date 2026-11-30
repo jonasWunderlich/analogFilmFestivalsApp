@@ -6,7 +6,7 @@
       path="event"
       [id]="screeningEvent.id"
       (deleteEvent)="delete(screeningEvent.id)"
-    ></app-overview-list-actions>
+    />
     <h2>{{ screeningEvent.title }} | {{ screeningEvent.type }}</h2>
     <p>{{ screeningEvent.start | date }} - {{ screeningEvent.end | date }}</p>
     <p>{{ screeningEvent.text }}</p>
@@ -37,14 +37,12 @@
       <strong>Telefon: </strong
       ><a href="tel://{{ screeningEvent.phone }}">{{ screeningEvent.phone }}</a>
     </p>
-    <app-projection-list
-      [projections]="projections$ | ngrxPush"
-    ></app-projection-list>
+    <app-projection-list [projections]="projections$ | ngrxPush" />
   </div>
 }
 
-<app-cinema-list [cinemas]="cinemas$ | ngrxPush"></app-cinema-list>
+<app-cinema-list [cinemas]="cinemas$ | ngrxPush" />
 
-<app-movie-list [movies]="movies$ | ngrxPush"></app-movie-list>
+<app-movie-list [movies]="movies$ | ngrxPush" />
 
-<app-report-list [reports]="reports$ | ngrxPush"></app-report-list>
+<app-report-list [reports]="reports$ | ngrxPush" />
