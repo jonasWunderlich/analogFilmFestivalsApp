@@ -1,9 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { AuditoriumCreate } from 'src/app/core/_models/auditorium';
+import { getByLabel, submit, typeInto } from 'src/testing/form-test-helpers';
 import { AuditoriumFormComponent } from './auditorium-form.component';
 
 describe('AuditoriumFormComponent', () => {
   let component: AuditoriumFormComponent;
   let fixture: ComponentFixture<AuditoriumFormComponent>;
+  let emitted: AuditoriumCreate[];
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -12,6 +15,8 @@ describe('AuditoriumFormComponent', () => {
 
     fixture = TestBed.createComponent(AuditoriumFormComponent);
     component = fixture.componentInstance;
+    emitted = [];
+    component.submitEvent.subscribe((v) => emitted.push(v));
     fixture.detectChanges();
   });
 
@@ -20,48 +25,47 @@ describe('AuditoriumFormComponent', () => {
   });
 
   it('should not emit submitEvent when form is invalid (title empty)', async () => {
-    const emitted: unknown[] = [];
-    component.submitEvent.subscribe((v) => emitted.push(v));
-
-    const form = fixture.nativeElement.querySelector('form');
-    form.dispatchEvent(new Event('submit'));
-    await fixture.whenStable();
-    fixture.detectChanges();
-
+    await submit(fixture);
     expect(emitted.length).toBe(0);
   });
 
+  it('should show all errors after an invalid submit', async () => {
+    await submit(fixture);
+    const title = getByLabel(fixture, 'Title');
+    expect(title.getAttribute('aria-invalid')).toBe('true');
+    expect(fixture.nativeElement.textContent).toContain('Title is required');
+  });
+
   it('should emit submitEvent when form is valid', async () => {
-    const emitted: unknown[] = [];
-    component.submitEvent.subscribe((v) => emitted.push(v));
-
-    // Fill required title field
-    const titleInput: HTMLInputElement =
-      fixture.nativeElement.querySelector('#title');
-    titleInput.value = 'Saal 1';
-    titleInput.dispatchEvent(new Event('input'));
+    typeInto(getByLabel(fixture, 'Title'), 'Saal 1');
     fixture.detectChanges();
 
-    const form = fixture.nativeElement.querySelector('form');
-    form.dispatchEvent(new Event('submit'));
-    await fixture.whenStable();
-    fixture.detectChanges();
+    await submit(fixture);
 
     expect(emitted.length).toBe(1);
-    expect((emitted[0] as { title: string }).title).toBe('Saal 1');
+    expect(emitted[0].title).toBe('Saal 1');
+    expect(emitted[0].seats).toBe(100);
+    expect(emitted[0].sound).toEqual(['mono', 'stereo']);
   });
 
   it('should show title error message after touching invalid title', async () => {
-    const titleInput: HTMLInputElement =
-      fixture.nativeElement.querySelector('#title');
-    titleInput.dispatchEvent(new Event('focus'));
-    titleInput.dispatchEvent(new Event('blur'));
+    const title = getByLabel(fixture, 'Title');
+    title.dispatchEvent(new Event('blur'));
     fixture.detectChanges();
     await fixture.whenStable();
-    fixture.detectChanges();
 
-    const errorEl = fixture.nativeElement.querySelector('[role="alert"]');
-    expect(errorEl).toBeTruthy();
+    const errorId = title.getAttribute('aria-describedby');
+    expect(errorId).toBeTruthy();
+    const errorEl = fixture.nativeElement.querySelector(`#${errorId}`);
     expect(errorEl.textContent).toContain('Title is required');
+  });
+
+  it('should label the multi selects', () => {
+    expect(getByLabel(fixture, 'Tontechnik').getAttribute('role')).toBe(
+      'combobox',
+    );
+    expect(getByLabel(fixture, 'Projektoren').getAttribute('role')).toBe(
+      'combobox',
+    );
   });
 });

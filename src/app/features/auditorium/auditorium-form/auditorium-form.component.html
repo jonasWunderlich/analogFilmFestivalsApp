@@ -1,60 +1,39 @@
-<form [formRoot]="auditoriumForm">
+<form [formRoot]="auditoriumForm" aria-label="Saal">
   <fieldset>
     <legend>Main</legend>
-
-    @let titleInvalid = isInvalid(auditoriumForm.title);
-    <label for="title">Title</label>
-    <input type="text" id="title"
-      [formField]="auditoriumForm.title"
-      [aria-errormessage]="titleInvalid ? 'title-error' : null"
-      [aria-invalid]="titleInvalid" />
-    @if (titleInvalid) {
-      <small role="alert" id="title-error">
-        @for (e of auditoriumForm.title().errors(); track e.kind) {
-          <span>{{ e.message }}</span>
-        }
-      </small>
-    }
-
-    @let textInvalid = isInvalid(auditoriumForm.text);
-    <label for="txt">Beschreibung</label>
-    <textarea [formField]="auditoriumForm.text" [aria-errormessage]="textInvalid ? 'title-error' : null"
-      [aria-invalid]="textInvalid" rows="5" type="text" id="txt"></textarea>
-    @if (textInvalid) {
-      <small role="alert" id="title-error">
-        @for (e of auditoriumForm.text().errors(); track e.kind) {
-          <span>{{ e.message }}</span>
-        }
-      </small>
-    }
+    <app-text-field label="Title" [formField]="auditoriumForm.title" />
+    <app-textarea-field
+      label="Beschreibung"
+      [formField]="auditoriumForm.text"
+    />
   </fieldset>
 
   <fieldset>
     <legend>Saal</legend>
-    <label for="screen">Screen</label>
-    <input [formField]="auditoriumForm.screen" type="text" id="screen" />
-
-    @let seatsInvalid = isInvalid(auditoriumForm.seats);
-    <label for="seats">seats</label>
-    <input type="number" id="seats"
-      [formField]="auditoriumForm.seats"
-      [aria-errormessage]="seatsInvalid ? 'seats-error' : null"
-      [aria-invalid]="seatsInvalid" />
-    @if (seatsInvalid) {
-      <small role="alert" id="seats-error">
-        @for (e of auditoriumForm.seats().errors(); track e.kind) {
-          <span>{{ e.message }}</span>
-        }
-      </small>
-    }
-    <app-multi-select [formField]="auditoriumForm.attributes" label="Besonderheiten" [options]="attributeOptions" />
+    <app-text-field label="Screen" [formField]="auditoriumForm.screen" />
+    <app-number-field label="Sitze" [formField]="auditoriumForm.seats" />
+    <app-multi-select
+      label="Besonderheiten"
+      [options]="attributeOptions"
+      [formField]="auditoriumForm.attributes"
+    />
   </fieldset>
 
   <fieldset>
     <legend>Technik</legend>
-    <app-multi-select [formField]="auditoriumForm.projectors" label="Projektoren" [options]="projectorOptions" />
-    <app-multi-select [formField]="auditoriumForm.sound" label="Tontechnik" [options]="soundOptions" />
+    <app-multi-select
+      label="Projektoren"
+      [options]="projectorOptions"
+      [formField]="auditoriumForm.projectors"
+    />
+    <app-multi-select
+      label="Tontechnik"
+      [options]="soundOptions"
+      [formField]="auditoriumForm.sound"
+    />
   </fieldset>
 
-  <button type="submit" [aria-busy]="auditoriumForm().submitting()">Speichern</button>
+  <button type="submit" [attr.aria-busy]="auditoriumForm().submitting()">
+    Speichern
+  </button>
 </form>

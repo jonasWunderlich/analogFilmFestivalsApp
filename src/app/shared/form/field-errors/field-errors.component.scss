@@ -1,0 +1,8 @@
+:host {
+  display: block;
+  color: var(--color-error, #b00020);
+  font-size: 0.875em;
+}
+.field-errors__message {
+  display: block;
+}

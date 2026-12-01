@@ -1,33 +1,32 @@
-<button class="small" [routerLink]="['/projection']">Abbrechen</button>
+<button class="small" type="button" [routerLink]="['/projection']">
+  Abbrechen
+</button>
 
-<form [formGroup]="form" (ngSubmit)="submitForm()">
+<form [formRoot]="projectionForm" aria-label="Vorführung">
   <fieldset>
     <legend>Vorführung</legend>
-    <label for="date">Datum</label>
-    <input formControlName="date" type="date" useValueAsLocalIso id="date" />
+    <app-date-field label="Datum" [formField]="projectionForm.date" />
   </fieldset>
 
   <fieldset>
     <legend>Film</legend>
-
-    <label for="title">Titel*</label>
-    <input formControlName="title" type="text" id="eventtitle" />
-
-    <label for="tmdb">TMDB Id</label>
-    <input formControlName="tmdb" type="string" id="tmdb" />
-
-    <label for="txt">Beschreibung</label>
-    <textarea formControlName="text" rows="5" type="text" id="txt"></textarea>
-
-    <label for="black">Titel schwärzen</label>
-    <input formControlName="black" type="checkbox" id="black" />
-
-    <label for="agent">Platzhalter</label>
-    <input formControlName="agent" type="string" id="agent" />
+    <app-text-field label="Titel" [formField]="projectionForm.title" />
+    <app-text-field label="TMDB Id" [formField]="projectionForm.tmdb" />
+    <app-textarea-field
+      label="Beschreibung"
+      [formField]="projectionForm.text"
+    />
+    <app-checkbox-field
+      label="Titel schwärzen"
+      [formField]="projectionForm.black"
+    />
+    <app-text-field label="Platzhalter" [formField]="projectionForm.agent" />
   </fieldset>
 
-  <button [disabled]="form.invalid" type="submit">Speichern</button>
-  @if (editMode) {
+  <button type="submit" [attr.aria-busy]="projectionForm().submitting()">
+    Speichern
+  </button>
+  @if (editMode()) {
     <button type="button" (click)="delete()">Löschen</button>
   }
 </form>

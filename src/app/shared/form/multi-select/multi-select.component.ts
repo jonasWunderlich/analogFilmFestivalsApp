@@ -1,4 +1,11 @@
 import {
+  Combobox,
+  ComboboxPopup,
+  ComboboxWidget,
+} from '@angular/aria/combobox';
+import { Listbox, Option } from '@angular/aria/listbox';
+import { OverlayModule } from '@angular/cdk/overlay';
+import {
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -7,28 +14,20 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-
 import { FormValueControl } from '@angular/forms/signals';
+import { FieldControl } from '../field-control';
+import { FieldErrorsComponent } from '../field-errors/field-errors.component';
+import { FieldOption } from '../field-option';
 
-import {
-  Combobox,
-  ComboboxPopup,
-  ComboboxWidget,
-} from '@angular/aria/combobox';
+/** @deprecated use {@link FieldOption} */
+export type MultiSelectOption = FieldOption;
 
-import { Listbox, Option } from '@angular/aria/listbox';
-
-import { OverlayModule } from '@angular/cdk/overlay';
-
-export interface MultiSelectOption {
-  id: string;
-  label: string;
-  disabled?: boolean;
-}
-
+/**
+ * Multi select built on `@angular/aria` (combobox + multi listbox).
+ * Options are toggled with click, Enter or Space; the popup stays open.
+ */
 @Component({
   selector: 'app-multi-select',
-  standalone: true,
   imports: [
     Combobox,
     ComboboxPopup,
@@ -36,28 +35,22 @@ export interface MultiSelectOption {
     Listbox,
     Option,
     OverlayModule,
+    FieldErrorsComponent,
   ],
   templateUrl: './multi-select.component.html',
   styleUrl: './multi-select.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class MultiSelectComponent implements FormValueControl<string[]> {
-  // Signal Forms integration
+export class MultiSelectComponent
+  extends FieldControl
+  implements FormValueControl<string[]>
+{
   readonly value = model<string[]>([]);
 
-  // Inputs
-  readonly options = input<MultiSelectOption[]>([]);
-  readonly label = input('Select options');
-  readonly placeholder = input('Please select');
-
-  readonly disabled = input(false);
-  readonly required = input(false);
-  readonly invalid = input(false);
-  readonly touched = input(false);
-
+  readonly options = input<readonly FieldOption[]>([]);
+  readonly placeholder = input('Bitte wählen');
   readonly maxSelected = input<number | undefined>(undefined);
 
-  // Combobox state
   readonly popupExpanded = signal(false);
 
   readonly combobox = viewChild(Combobox);
@@ -65,31 +58,26 @@ export class MultiSelectComponent implements FormValueControl<string[]> {
 
   readonly selectedOptions = computed(() => {
     const selected = this.value();
-
     return this.options().filter((option) => selected.includes(option.id));
   });
 
   readonly displayValue = computed(() => {
     const selected = this.selectedOptions();
-
     if (selected.length === 0) {
       return this.placeholder();
     }
-
     if (selected.length === 1) {
       return selected[0].label;
     }
-
-    return `${selected[0].label} + ${selected.length - 1} more`;
+    return `${selected[0].label} + ${selected.length - 1} weitere`;
   });
 
   readonly isMaxSelected = computed(() => {
     const max = this.maxSelected();
-
     return max !== undefined && this.value().length >= max;
   });
 
-  isOptionDisabled(option: MultiSelectOption): boolean {
+  isOptionDisabled(option: FieldOption): boolean {
     return (
       option.disabled === true ||
       (this.isMaxSelected() && !this.value().includes(option.id))
@@ -98,5 +86,16 @@ export class MultiSelectComponent implements FormValueControl<string[]> {
 
   scrollActiveItemIntoView(): void {
     this.listbox()?.scrollActiveItemIntoView();
+  }
+
+  protected onFocusOut(event: FocusEvent): void {
+    const host = event.currentTarget as HTMLElement;
+    if (!host.contains(event.relatedTarget as Node | null)) {
+      this.markAsTouched();
+    }
+  }
+
+  focus(options?: FocusOptions): void {
+    this.combobox()?.element.focus(options);
   }
 }

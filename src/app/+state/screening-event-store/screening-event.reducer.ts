@@ -46,15 +46,19 @@ export const initialState: State = screeningEventAdapter.getInitialState({
 
 export const reducer = createReducer(
   initialState,
-  on(enteredScreeningEventOverview, (state: State) => {
-    return {
-      ...state,
-      loadingStates: {
-        ...state.loadingStates,
-        loadingScreeningEvents: true,
-      },
-    };
-  }),
+  on(
+    ScreeningEventActions.loadScreeningEvents,
+    enteredScreeningEventOverview,
+    (state: State) => {
+      return {
+        ...state,
+        loadingStates: {
+          ...state.loadingStates,
+          loadingScreeningEvents: true,
+        },
+      };
+    },
+  ),
   on(
     enteredScreeningEventDetails,
     enteredScreeningEventEdit,

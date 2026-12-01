@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { provideTestEnvironment } from 'src/testing/test-providers';
 import { NavigationComponent } from './navigation.component';
 
 describe('NavigationComponent', () => {
@@ -9,6 +10,7 @@ describe('NavigationComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [NavigationComponent],
+      providers: [...provideTestEnvironment()],
     }).compileComponents();
 
     fixture = TestBed.createComponent(NavigationComponent);

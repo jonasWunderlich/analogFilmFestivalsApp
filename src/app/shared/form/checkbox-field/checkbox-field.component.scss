@@ -1,0 +1,15 @@
+@use "../field";
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin-top: 1em;
+}
+.checkbox-field input {
+  min-width: 0;
+  margin: 0;
+}
+.checkbox-field label {
+  margin: 0;
+}

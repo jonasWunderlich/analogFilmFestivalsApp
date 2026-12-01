@@ -18,10 +18,10 @@ const initState = {
 describe('Event Selectors', () => {
   it('should select the feature state', () => {
     const result = selectScreeningEventState({
-      [fromEvent.screeningEventFeatureKey]: {},
+      [fromEvent.screeningEventFeatureKey]: fromEvent.initialState,
     });
 
-    expect(result).toEqual(initState);
+    expect(result).toEqual(fromEvent.initialState);
   });
 
   it('should enable loading flag for loadScreeningEvents', () => {

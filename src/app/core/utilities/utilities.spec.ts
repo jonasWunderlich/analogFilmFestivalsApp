@@ -1,15 +1,6 @@
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
-import { TestBed, waitForAsync } from '@angular/core/testing';
 import { TableColType, compare } from './utilities';
 
 describe('Utilities', () => {
-  beforeEach(waitForAsync(() => {
-    TestBed.configureTestingModule({
-      providers: [],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA],
-    }).compileComponents();
-  }));
-
   it('should create', () => {
     expect(compare).toBeDefined();
   });
