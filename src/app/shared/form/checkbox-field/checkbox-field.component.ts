@@ -14,53 +14,8 @@ import { FieldErrorsComponent } from '../field-errors/field-errors.component';
   selector: 'app-checkbox-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FieldErrorsComponent],
-  styleUrl: '../field.scss',
-  styles: `
-    .checkbox-field {
-      display: flex;
-      align-items: center;
-      gap: 0.5em;
-      margin-top: 1em;
-    }
-    .checkbox-field input {
-      min-width: 0;
-      margin: 0;
-    }
-    .checkbox-field label {
-      margin: 0;
-    }
-  `,
-  template: `
-    <div class="checkbox-field">
-      <input
-        #input
-        type="checkbox"
-        [id]="id"
-        [attr.name]="name() || null"
-        [checked]="checked()"
-        [disabled]="disabled() || readonly()"
-        [required]="required()"
-        [attr.aria-invalid]="showErrors()"
-        [attr.aria-describedby]="describedBy()"
-        (change)="checked.set(input.checked)"
-        (blur)="markAsTouched()"
-      />
-      <label [id]="labelId" [for]="id">
-        {{ label() }}
-        @if (required()) {
-          <span class="field__required" aria-hidden="true">*</span>
-        }
-      </label>
-    </div>
-    @if (hint()) {
-      <small class="field__hint" [id]="hintId">{{ hint() }}</small>
-    }
-    <app-field-errors
-      [errorId]="errorId"
-      [errors]="errors()"
-      [show]="showErrors()"
-    />
-  `,
+  templateUrl: './checkbox-field.component.html',
+  styleUrl: './checkbox-field.component.scss',
 })
 export class CheckboxFieldComponent
   extends FieldControl

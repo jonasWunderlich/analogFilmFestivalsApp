@@ -35,37 +35,8 @@ export function dateInputToIso(value: string): string {
   selector: 'app-date-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FieldErrorsComponent],
-  styleUrl: '../field.scss',
-  template: `
-    <label [id]="labelId" [for]="id">
-      {{ label() }}
-      @if (required()) {
-        <span class="field__required" aria-hidden="true">*</span>
-      }
-    </label>
-    <input
-      #input
-      type="date"
-      [id]="id"
-      [attr.name]="name() || null"
-      [value]="inputValue()"
-      [disabled]="disabled()"
-      [readOnly]="readonly()"
-      [required]="required()"
-      [attr.aria-invalid]="showErrors()"
-      [attr.aria-describedby]="describedBy()"
-      (input)="value.set(toIso(input.value))"
-      (blur)="markAsTouched()"
-    />
-    @if (hint()) {
-      <small class="field__hint" [id]="hintId">{{ hint() }}</small>
-    }
-    <app-field-errors
-      [errorId]="errorId"
-      [errors]="errors()"
-      [show]="showErrors()"
-    />
-  `,
+  templateUrl: './date-field.component.html',
+  styleUrl: './date-field.component.scss',
 })
 export class DateFieldComponent
   extends FieldControl

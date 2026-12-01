@@ -15,37 +15,8 @@ import { FieldErrorsComponent } from '../field-errors/field-errors.component';
   selector: 'app-textarea-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FieldErrorsComponent],
-  styleUrl: '../field.scss',
-  template: `
-    <label [id]="labelId" [for]="id">
-      {{ label() }}
-      @if (required()) {
-        <span class="field__required" aria-hidden="true">*</span>
-      }
-    </label>
-    <textarea
-      #textarea
-      [id]="id"
-      [rows]="rows()"
-      [attr.name]="name() || null"
-      [value]="value()"
-      [disabled]="disabled()"
-      [readOnly]="readonly()"
-      [required]="required()"
-      [attr.aria-invalid]="showErrors()"
-      [attr.aria-describedby]="describedBy()"
-      (input)="value.set(textarea.value)"
-      (blur)="markAsTouched()"
-    ></textarea>
-    @if (hint()) {
-      <small class="field__hint" [id]="hintId">{{ hint() }}</small>
-    }
-    <app-field-errors
-      [errorId]="errorId"
-      [errors]="errors()"
-      [show]="showErrors()"
-    />
-  `,
+  templateUrl: './textarea-field.component.html',
+  styleUrl: './textarea-field.component.scss',
 })
 export class TextareaFieldComponent
   extends FieldControl

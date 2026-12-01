@@ -18,39 +18,8 @@ export type TextFieldType =
   selector: 'app-text-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FieldErrorsComponent],
-  styleUrl: '../field.scss',
-  template: `
-    <label [id]="labelId" [for]="id">
-      {{ label() }}
-      @if (required()) {
-        <span class="field__required" aria-hidden="true">*</span>
-      }
-    </label>
-    <input
-      #input
-      [id]="id"
-      [type]="type()"
-      [attr.name]="name() || null"
-      [attr.autocomplete]="autocomplete() ?? null"
-      [attr.placeholder]="placeholder() ?? null"
-      [value]="value()"
-      [disabled]="disabled()"
-      [readOnly]="readonly()"
-      [required]="required()"
-      [attr.aria-invalid]="showErrors()"
-      [attr.aria-describedby]="describedBy()"
-      (input)="value.set(input.value)"
-      (blur)="markAsTouched()"
-    />
-    @if (hint()) {
-      <small class="field__hint" [id]="hintId">{{ hint() }}</small>
-    }
-    <app-field-errors
-      [errorId]="errorId"
-      [errors]="errors()"
-      [show]="showErrors()"
-    />
-  `,
+  templateUrl: './text-field.component.html',
+  styleUrl: './text-field.component.scss',
 })
 export class TextFieldComponent
   extends FieldControl

@@ -45,23 +45,8 @@ export function errorMessage(
     '[attr.id]': 'errorId()',
     class: 'field-errors',
   },
-  template: `
-    @if (show()) {
-      @for (error of errors(); track $index) {
-        <span class="field-errors__message">{{ message(error) }}</span>
-      }
-    }
-  `,
-  styles: `
-    :host {
-      display: block;
-      color: var(--color-error, #b00020);
-      font-size: 0.875em;
-    }
-    .field-errors__message {
-      display: block;
-    }
-  `,
+  templateUrl: './field-errors.component.html',
+  styleUrl: './field-errors.component.scss',
 })
 export class FieldErrorsComponent {
   readonly errorId = input.required<string>();

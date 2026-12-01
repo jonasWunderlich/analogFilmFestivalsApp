@@ -18,40 +18,8 @@ import { FieldErrorsComponent } from '../field-errors/field-errors.component';
   selector: 'app-number-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FieldErrorsComponent],
-  styleUrl: '../field.scss',
-  template: `
-    <label [id]="labelId" [for]="id">
-      {{ label() }}
-      @if (required()) {
-        <span class="field__required" aria-hidden="true">*</span>
-      }
-    </label>
-    <input
-      #input
-      type="number"
-      [id]="id"
-      [attr.name]="name() || null"
-      [attr.step]="step() ?? null"
-      [attr.min]="min() ?? null"
-      [attr.max]="max() ?? null"
-      [value]="displayValue()"
-      [disabled]="disabled()"
-      [readOnly]="readonly()"
-      [required]="required()"
-      [attr.aria-invalid]="showErrors()"
-      [attr.aria-describedby]="describedBy()"
-      (input)="value.set(input.valueAsNumber)"
-      (blur)="markAsTouched()"
-    />
-    @if (hint()) {
-      <small class="field__hint" [id]="hintId">{{ hint() }}</small>
-    }
-    <app-field-errors
-      [errorId]="errorId"
-      [errors]="errors()"
-      [show]="showErrors()"
-    />
-  `,
+  templateUrl: './number-field.component.html',
+  styleUrl: './number-field.component.scss',
 })
 export class NumberFieldComponent
   extends FieldControl

@@ -38,7 +38,7 @@ export type MultiSelectOption = FieldOption;
     FieldErrorsComponent,
   ],
   templateUrl: './multi-select.component.html',
-  styleUrls: ['../field.scss', './multi-select.component.scss'],
+  styleUrl: './multi-select.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MultiSelectComponent

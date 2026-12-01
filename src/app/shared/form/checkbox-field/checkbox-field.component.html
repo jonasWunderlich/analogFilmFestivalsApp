@@ -1,0 +1,29 @@
+<div class="checkbox-field">
+  <input
+    #input
+    type="checkbox"
+    [id]="id"
+    [attr.name]="name() || null"
+    [checked]="checked()"
+    [disabled]="disabled() || readonly()"
+    [required]="required()"
+    [attr.aria-invalid]="showErrors()"
+    [attr.aria-describedby]="describedBy()"
+    (change)="checked.set(input.checked)"
+    (blur)="markAsTouched()"
+  />
+  <label [id]="labelId" [for]="id">
+    {{ label() }}
+    @if (required()) {
+      <span class="field__required" aria-hidden="true">*</span>
+    }
+  </label>
+</div>
+@if (hint()) {
+  <small class="field__hint" [id]="hintId">{{ hint() }}</small>
+}
+<app-field-errors
+  [errorId]="errorId"
+  [errors]="errors()"
+  [show]="showErrors()"
+/>

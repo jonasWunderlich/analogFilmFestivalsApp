@@ -37,7 +37,7 @@ import { FieldOption } from '../field-option';
     FieldErrorsComponent,
   ],
   templateUrl: './select-field.component.html',
-  styleUrls: ['../field.scss', '../multi-select/multi-select.component.scss'],
+  styleUrl: './select-field.component.scss',
 })
 export class SelectFieldComponent<T extends string = string>
   extends FieldControl
