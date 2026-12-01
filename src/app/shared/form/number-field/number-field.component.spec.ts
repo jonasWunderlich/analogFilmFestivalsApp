@@ -1,21 +1,10 @@
-import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { form, FormField, min } from '@angular/forms/signals';
 import { getByLabel, typeInto } from 'src/testing/form-test-helpers';
-import { NumberFieldComponent } from './number-field.component';
-
-@Component({
-  imports: [FormField, NumberFieldComponent],
-  template: `<app-number-field label="Sitze" [formField]="f.seats" />`,
-})
-class HostComponent {
-  readonly model = signal({ seats: 100 });
-  readonly f = form(this.model, (p) => min(p.seats, 1));
-}
+import { NumberFieldTestHostComponent } from './testing/number-field-test-host.component';
 
 describe('NumberFieldComponent', () => {
   it('should bind a number and its min constraint', () => {
-    const fixture = TestBed.createComponent(HostComponent);
+    const fixture = TestBed.createComponent(NumberFieldTestHostComponent);
     fixture.detectChanges();
 
     const input = getByLabel(fixture, 'Sitze');
@@ -28,7 +17,7 @@ describe('NumberFieldComponent', () => {
   });
 
   it('should show an error below min', () => {
-    const fixture = TestBed.createComponent(HostComponent);
+    const fixture = TestBed.createComponent(NumberFieldTestHostComponent);
     fixture.detectChanges();
 
     typeInto(getByLabel(fixture, 'Sitze'), '0');
@@ -40,7 +29,7 @@ describe('NumberFieldComponent', () => {
   });
 
   it('should render NaN as an empty field', () => {
-    const fixture = TestBed.createComponent(HostComponent);
+    const fixture = TestBed.createComponent(NumberFieldTestHostComponent);
     fixture.componentInstance.model.set({ seats: Number.NaN });
     fixture.detectChanges();
     expect(getByLabel(fixture, 'Sitze').value).toBe('');

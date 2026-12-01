@@ -1,21 +1,10 @@
-import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { form, FormField } from '@angular/forms/signals';
 import { getByLabel } from 'src/testing/form-test-helpers';
-import { CheckboxFieldComponent } from './checkbox-field.component';
-
-@Component({
-  imports: [FormField, CheckboxFieldComponent],
-  template: `<app-checkbox-field label="Schwärzen" [formField]="f.black" />`,
-})
-class HostComponent {
-  readonly model = signal({ black: false });
-  readonly f = form(this.model);
-}
+import { CheckboxFieldTestHostComponent } from './testing/checkbox-field-test-host.component';
 
 describe('CheckboxFieldComponent', () => {
   it('should toggle the boolean model', () => {
-    const fixture = TestBed.createComponent(HostComponent);
+    const fixture = TestBed.createComponent(CheckboxFieldTestHostComponent);
     fixture.detectChanges();
 
     const checkbox = getByLabel(fixture, 'Schwärzen');
@@ -32,7 +21,7 @@ describe('CheckboxFieldComponent', () => {
   });
 
   it('should be toggled by clicking its label', () => {
-    const fixture = TestBed.createComponent(HostComponent);
+    const fixture = TestBed.createComponent(CheckboxFieldTestHostComponent);
     fixture.detectChanges();
 
     (fixture.nativeElement.querySelector('label') as HTMLLabelElement).click();

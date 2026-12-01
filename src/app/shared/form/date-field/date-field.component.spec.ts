@@ -1,21 +1,7 @@
-import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { form, FormField } from '@angular/forms/signals';
 import { getByLabel, typeInto } from 'src/testing/form-test-helpers';
-import {
-  DateFieldComponent,
-  dateInputToIso,
-  isoToDateInput,
-} from './date-field.component';
-
-@Component({
-  imports: [FormField, DateFieldComponent],
-  template: `<app-date-field label="Datum" [formField]="f.date" />`,
-})
-class HostComponent {
-  readonly model = signal({ date: new Date(2026, 4, 17).toISOString() });
-  readonly f = form(this.model);
-}
+import { dateInputToIso, isoToDateInput } from './date-field.component';
+import { DateFieldTestHostComponent } from './testing/date-field-test-host.component';
 
 describe('DateFieldComponent', () => {
   it('should convert between ISO strings and date input values', () => {
@@ -31,7 +17,7 @@ describe('DateFieldComponent', () => {
   });
 
   it('should show and write the local date', () => {
-    const fixture = TestBed.createComponent(HostComponent);
+    const fixture = TestBed.createComponent(DateFieldTestHostComponent);
     fixture.detectChanges();
 
     const input = getByLabel(fixture, 'Datum');

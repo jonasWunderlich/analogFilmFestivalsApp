@@ -1,40 +1,10 @@
-import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import {
-  disabled,
-  form,
-  FormField,
-  readonly,
-  required,
-} from '@angular/forms/signals';
 import { getByLabel, typeInto } from 'src/testing/form-test-helpers';
-import { TextFieldComponent } from './text-field.component';
-
-@Component({
-  imports: [FormField, TextFieldComponent],
-  template: `
-    <app-text-field
-      label="Name"
-      hint="Vor- und Nachname"
-      [formField]="f.name"
-    />
-    <app-text-field label="Mail" type="email" [formField]="f.mail" />
-    <app-text-field label="Code" [formField]="f.code" />
-  `,
-})
-class HostComponent {
-  readonly model = signal({ name: '', mail: 'a@b.de', code: 'X' });
-  readonly locked = signal(false);
-  readonly f = form(this.model, (p) => {
-    required(p.name, { message: 'Name fehlt' });
-    disabled(p.mail, () => this.locked());
-    readonly(p.code);
-  });
-}
+import { TextFieldTestHostComponent } from './testing/text-field-test-host.component';
 
 describe('TextFieldComponent', () => {
   function setup() {
-    const fixture = TestBed.createComponent(HostComponent);
+    const fixture = TestBed.createComponent(TextFieldTestHostComponent);
     fixture.detectChanges();
     return fixture;
   }

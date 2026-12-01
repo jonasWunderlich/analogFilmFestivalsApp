@@ -1,31 +1,9 @@
-import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { form, FormField, required } from '@angular/forms/signals';
 import { getByLabel } from 'src/testing/form-test-helpers';
-import { SelectFieldComponent } from './select-field.component';
-
-@Component({
-  imports: [FormField, SelectFieldComponent],
-  template: `<app-select-field
-    label="Format"
-    [options]="options"
-    [formField]="f.format"
-  />`,
-})
-class HostComponent {
-  readonly options = [
-    { id: '35mm', label: '35 mm' },
-    { id: '16mm', label: '16 mm' },
-    { id: 'dcp', label: 'DCP', disabled: true },
-  ];
-  readonly model = signal({ format: '35mm' });
-  readonly f = form(this.model, (p) =>
-    required(p.format, { message: 'Format fehlt' }),
-  );
-}
+import { SelectFieldTestHostComponent } from './testing/select-field-test-host.component';
 
 describe('SelectFieldComponent', () => {
-  let fixture: ComponentFixture<HostComponent>;
+  let fixture: ComponentFixture<SelectFieldTestHostComponent>;
   let combobox: HTMLElement;
 
   async function settle() {
@@ -38,7 +16,7 @@ describe('SelectFieldComponent', () => {
     Array.from(document.querySelectorAll<HTMLElement>('[role="option"]'));
 
   beforeEach(async () => {
-    fixture = TestBed.createComponent(HostComponent);
+    fixture = TestBed.createComponent(SelectFieldTestHostComponent);
     await settle();
     combobox = getByLabel<HTMLElement>(fixture, 'Format');
   });

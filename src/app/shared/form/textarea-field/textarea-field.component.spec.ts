@@ -1,25 +1,10 @@
-import { Component, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { form, FormField, maxLength } from '@angular/forms/signals';
 import { getByLabel, typeInto } from 'src/testing/form-test-helpers';
-import { TextareaFieldComponent } from './textarea-field.component';
-
-@Component({
-  imports: [FormField, TextareaFieldComponent],
-  template: `<app-textarea-field
-    label="Text"
-    [rows]="3"
-    [formField]="f.text"
-  />`,
-})
-class HostComponent {
-  readonly model = signal({ text: 'Hallo' });
-  readonly f = form(this.model, (p) => maxLength(p.text, 10));
-}
+import { TextareaFieldTestHostComponent } from './testing/textarea-field-test-host.component';
 
 describe('TextareaFieldComponent', () => {
   it('should bind value, rows and validation', () => {
-    const fixture = TestBed.createComponent(HostComponent);
+    const fixture = TestBed.createComponent(TextareaFieldTestHostComponent);
     fixture.detectChanges();
 
     const textarea = getByLabel<HTMLTextAreaElement>(fixture, 'Text');
