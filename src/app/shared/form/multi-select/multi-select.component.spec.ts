@@ -1,28 +1,6 @@
-import { Component, signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { form, FormField } from '@angular/forms/signals';
 import { MultiSelectComponent } from './multi-select.component';
-
-@Component({
-  standalone: true,
-  imports: [FormField, MultiSelectComponent],
-  template: `
-    <app-multi-select
-      [formField]="testForm.sound"
-      label="Tontechnik"
-      [options]="options"
-    />
-  `,
-})
-class TestFormHostComponent {
-  options = [
-    { id: 'mono', label: 'Mono' },
-    { id: 'stereo', label: 'Stereo' },
-    { id: '5.1', label: '5.1' },
-  ];
-  readonly model = signal({ sound: ['mono', 'stereo'] });
-  readonly testForm = form(this.model);
-}
+import { MultiSelectTestHostComponent } from './testing/multi-select-test-host.component';
 
 describe('MultiSelectComponent', () => {
   let component: MultiSelectComponent;
@@ -114,7 +92,7 @@ describe('MultiSelectComponent', () => {
   });
 
   it('should update Signal Form field with multiple selected values', async () => {
-    const hostFixture = TestBed.createComponent(TestFormHostComponent);
+    const hostFixture = TestBed.createComponent(MultiSelectTestHostComponent);
     hostFixture.detectChanges();
     await hostFixture.whenStable();
 
