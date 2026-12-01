@@ -12,6 +12,7 @@ describe('MultiSelectComponent', () => {
     }).compileComponents();
 
     fixture = TestBed.createComponent(MultiSelectComponent);
+    fixture.componentRef.setInput('label', 'Tontechnik');
     component = fixture.componentInstance;
     fixture.detectChanges();
   });
@@ -55,7 +56,7 @@ describe('MultiSelectComponent', () => {
     await fixture.whenStable();
 
     expect(component.value()).toEqual(['mono', 'stereo']);
-    expect(component.displayValue()).toBe('Mono + 1 more');
+    expect(component.displayValue()).toBe('Mono + 1 weitere');
   });
 
   it('should support initial multiple values and toggle them on click', async () => {
@@ -67,7 +68,7 @@ describe('MultiSelectComponent', () => {
     fixture.componentRef.setInput('value', ['mono', 'stereo']);
     await fixture.whenStable();
 
-    expect(component.displayValue()).toBe('Mono + 1 more');
+    expect(component.displayValue()).toBe('Mono + 1 weitere');
 
     const trigger = fixture.nativeElement.querySelector(
       '.multi-select',

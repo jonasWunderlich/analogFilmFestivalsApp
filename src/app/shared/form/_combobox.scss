@@ -3,6 +3,16 @@
   width: 100%;
 }
 
+.field-label {
+  display: block;
+  margin-top: 1em;
+  cursor: default;
+}
+
+.multi-select {
+  margin: 4px 0;
+}
+
 .multi-select {
   display: flex;
   align-items: center;
