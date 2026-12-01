@@ -1,5 +1,9 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { PushPipe } from '@ngrx/component';
 import { Projection } from 'src/app/core/_models/projection';
+import { OverviewListActionsComponent } from '../../../shared/view/overview-list-actions/overview-list-actions.component';
 import { ProjectionOverviewService } from './projection-overview.service';
 
 @Component({
@@ -8,11 +12,14 @@ import { ProjectionOverviewService } from './projection-overview.service';
   styleUrls: ['./projection-overview.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ProjectionOverviewService],
+  imports: [RouterLink, OverviewListActionsComponent, DatePipe, PushPipe],
 })
 export class ProjectionOverviewComponent {
+  private readonly facade = inject(ProjectionOverviewService);
+
   projections$ = this.facade.projections$;
 
-  constructor(private readonly facade: ProjectionOverviewService) {
+  constructor() {
     this.facade.dispatchEnter();
   }
 

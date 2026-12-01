@@ -1,16 +1,19 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { CinemaCreateComponent } from '../../cinema/cinema-create/cinema-create.component';
+import { AuditoriumService } from 'src/app/features/auditorium/auditorium.service';
+import { provideTestEnvironment } from 'src/testing/test-providers';
+import { AuditoriumCreateComponent } from './auditorium-create.component';
 
-describe('CinemaCreateComponent', () => {
-  let component: CinemaCreateComponent;
-  let fixture: ComponentFixture<CinemaCreateComponent>;
+describe('AuditoriumCreateComponent', () => {
+  let component: AuditoriumCreateComponent;
+  let fixture: ComponentFixture<AuditoriumCreateComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [CinemaCreateComponent],
+      imports: [AuditoriumCreateComponent],
+      providers: [...provideTestEnvironment(), AuditoriumService],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(CinemaCreateComponent);
+    fixture = TestBed.createComponent(AuditoriumCreateComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -1,12 +1,15 @@
 import { TestBed } from '@angular/core/testing';
-import { AuditoriumCreateService } from './auditorium-create.service';
+import { provideTestEnvironment } from 'src/testing/test-providers';
+import { AuditoriumService } from './auditorium.service';
 
-describe('AuditoriumCreateService', () => {
-  let service: AuditoriumCreateService;
+describe('AuditoriumService', () => {
+  let service: AuditoriumService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
-    service = TestBed.inject(AuditoriumCreateService);
+    TestBed.configureTestingModule({
+      providers: [...provideTestEnvironment(), AuditoriumService],
+    });
+    service = TestBed.inject(AuditoriumService);
   });
 
   it('should be created', () => {

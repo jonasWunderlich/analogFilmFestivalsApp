@@ -1,37 +1,35 @@
 import {
   ApplicationRef,
-  ComponentFactoryResolver,
   ComponentRef,
+  createComponent,
   Directive,
   ElementRef,
   EmbeddedViewRef,
+  EnvironmentInjector,
   HostListener,
+  inject,
   Injector,
-  Input,
+  input,
   OnDestroy,
 } from '@angular/core';
 import { TooltipComponent } from './tooltip.component';
 
-@Directive({
-  selector: '[appTooltip]',
-})
+@Directive({ selector: '[appTooltip]' })
 export class TooltipDirective implements OnDestroy {
-  @Input('appTooltip') tooltip = '';
+  private elementRef = inject(ElementRef);
+  private appRef = inject(ApplicationRef);
+  private environmentInjector = inject(EnvironmentInjector);
+  private injector = inject(Injector);
+
+  readonly tooltip = input('', { alias: 'appTooltip' });
 
   private componentRef: ComponentRef<TooltipComponent> | null = null;
-
-  constructor(
-    private elementRef: ElementRef,
-    private appRef: ApplicationRef,
-    private componentFactoryResolver: ComponentFactoryResolver,
-    private injector: Injector
-  ) {}
 
   private setTooltipComponentProperties() {
     if (this.componentRef !== null) {
       const { left, right, bottom } =
         this.elementRef.nativeElement.getBoundingClientRect();
-      this.componentRef.instance.tooltip = this.tooltip;
+      this.componentRef.instance.tooltip = this.tooltip();
       this.componentRef.instance.left = (right - left) / 2 + left;
       this.componentRef.instance.top = bottom;
     }
@@ -40,10 +38,10 @@ export class TooltipDirective implements OnDestroy {
   @HostListener('mouseenter') onMouseEnter(): void {
     if (this.componentRef === null) {
       this.elementRef.nativeElement.style.opacity = '.8';
-      // TODO: Resolve issue with deprecated resolver
-      const componentFactory =
-        this.componentFactoryResolver.resolveComponentFactory(TooltipComponent);
-      this.componentRef = componentFactory.create(this.injector);
+      this.componentRef = createComponent(TooltipComponent, {
+        environmentInjector: this.environmentInjector,
+        elementInjector: this.injector,
+      });
       this.appRef.attachView(this.componentRef.hostView);
       const domElem = (
         this.componentRef.hostView as EmbeddedViewRef<TooltipComponent>

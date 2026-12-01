@@ -47,13 +47,13 @@ export function buildRefrencedApiMocks(): ReferencedMockData {
   // FOR EACH PROJECTION CREATE NESTED OBJECTS
   allScreeningEvents.forEach((event) => {
     const filteredCinemas = allCinemas.filter(
-      (cinema) => cinema.city == event.city
+      (cinema) => cinema.city == event.city,
     );
     const maxEventCinemas =
       event.type === ScreeningEventType.SINGLE ? 1 : filteredCinemas.length;
     const eventCinemas = getRandomSubarray(
       filteredCinemas,
-      mockNumber(1, maxEventCinemas)
+      mockNumber(1, maxEventCinemas),
     );
 
     // CREATE PROJECTIONS
@@ -70,7 +70,7 @@ export function buildRefrencedApiMocks(): ReferencedMockData {
           : mockNumber(2, 5),
         new Date(event.start),
         400, // TOOD: use event end
-        cinema.id
+        cinema.id,
       );
 
       eventCinemaProjections.forEach((proj) => {

@@ -1,5 +1,12 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { PushPipe } from '@ngrx/component';
+import { OverviewListActionsComponent } from '../../../shared/view/overview-list-actions/overview-list-actions.component';
 import { ProjectionDetailsService } from './projection-details.service';
 
 @Component({
@@ -8,14 +15,13 @@ import { ProjectionDetailsService } from './projection-details.service';
   styleUrls: ['./projection-details.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ProjectionDetailsService],
+  imports: [OverviewListActionsComponent, PushPipe],
 })
 export class ProjectionDetailsComponent implements OnInit {
-  activeProjection$ = this.facade.activeProjection$;
+  private readonly facade = inject(ProjectionDetailsService);
+  private readonly route = inject(ActivatedRoute);
 
-  constructor(
-    private readonly facade: ProjectionDetailsService,
-    private readonly route: ActivatedRoute
-  ) {}
+  activeProjection$ = this.facade.activeProjection$;
 
   ngOnInit(): void {
     this.facade.dispatch();

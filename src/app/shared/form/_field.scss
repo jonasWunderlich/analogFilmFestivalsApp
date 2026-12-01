@@ -1,0 +1,14 @@
+// Shared styles of the reusable form controls (see shared/form).
+:host {
+  display: block;
+}
+
+.field__required {
+  margin-left: 0.15em;
+}
+
+.field__hint {
+  display: block;
+  font-size: 0.875em;
+  opacity: 0.8;
+}

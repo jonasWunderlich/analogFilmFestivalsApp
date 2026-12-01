@@ -1,5 +1,5 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 
 const API_KEY = '44d8a0e056c7159dab7727f3939df054';
@@ -15,12 +15,12 @@ export interface PositionStackResults {
 
 @Injectable()
 export class PositionstackService {
-  constructor(private readonly http: HttpClient) {}
+  private readonly http = inject(HttpClient);
 
   public getCoordinates(
     postalcode = '',
     street = '',
-    city = ''
+    city = '',
   ): Observable<PositionStackResults> {
     city = city.trim();
     const query = `${street}, ${city} ${postalcode}`;
@@ -36,7 +36,7 @@ export class PositionstackService {
 
     return this.http.get(
       '/positionstack',
-      options
+      options,
     ) as Observable<PositionStackResults>;
   }
 }

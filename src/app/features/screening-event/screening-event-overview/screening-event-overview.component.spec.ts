@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { ScreeningEventService } from 'src/app/features/screening-event/screening-event.service';
+import { provideTestEnvironment } from 'src/testing/test-providers';
 import { ScreeningEventOverviewComponent } from './screening-event-overview.component';
 
 describe('EventOverviewComponent', () => {
@@ -8,7 +10,8 @@ describe('EventOverviewComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ScreeningEventOverviewComponent],
+      imports: [ScreeningEventOverviewComponent],
+      providers: [...provideTestEnvironment(), ScreeningEventService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ScreeningEventOverviewComponent);

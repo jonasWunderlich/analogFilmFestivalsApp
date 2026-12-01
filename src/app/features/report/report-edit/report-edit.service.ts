@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { selectActiveReport } from 'src/app/+state/report-store/report.selectors';
 import { ReportCreate } from 'src/app/core/_models/report';
@@ -7,13 +7,11 @@ import { enteredReportEdit } from './report-edit.actions';
 
 @Injectable()
 export class ReportEditService {
+  private readonly store = inject(Store);
+  private readonly common = inject(ReportService);
+
   activeReportId?: string;
   activeReport$ = this.store.select(selectActiveReport);
-
-  constructor(
-    private readonly store: Store,
-    private readonly common: ReportService
-  ) {}
 
   setActiveId(id: string | undefined): void {
     if (id) {

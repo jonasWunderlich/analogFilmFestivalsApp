@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ProjectionService } from 'src/app/features/projection/projection.service';
+import { provideTestEnvironment } from 'src/testing/test-providers';
 import { ProjectionCreateComponent } from './projection-create.component';
 
 describe('ProjectionCreateComponent', () => {
@@ -7,7 +9,8 @@ describe('ProjectionCreateComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ProjectionCreateComponent],
+      imports: [ProjectionCreateComponent],
+      providers: [...provideTestEnvironment(), ProjectionService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ProjectionCreateComponent);

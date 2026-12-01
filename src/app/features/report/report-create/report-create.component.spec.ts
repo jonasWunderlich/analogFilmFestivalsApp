@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { ReportService } from 'src/app/features/report/report.service';
+import { provideTestEnvironment } from 'src/testing/test-providers';
 import { ReportCreateComponent } from './report-create.component';
 
 describe('ReportCreateComponent', () => {
@@ -8,7 +10,8 @@ describe('ReportCreateComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ReportCreateComponent],
+      imports: [ReportCreateComponent],
+      providers: [...provideTestEnvironment(), ReportService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(ReportCreateComponent);

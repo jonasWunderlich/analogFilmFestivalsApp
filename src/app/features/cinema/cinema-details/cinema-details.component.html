@@ -1,28 +1,23 @@
 <i>Kino</i>
 
-<app-loading
-  title="Kinodetails werden geladen..."
-  *ngIf="loading$ | ngrxPush"
-></app-loading>
-
-<ng-container *ngIf="cinema$ | ngrxPush as cinema">
+@if (loading$ | ngrxPush) {
+  <app-loading title="Kinodetails werden geladen..." />
+}
+@if (cinema$ | ngrxPush; as cinema) {
   <app-overview-list-actions
     path="cinema"
     [id]="cinema.id"
     (deleteEvent)="delete(cinema.id)"
-  ></app-overview-list-actions>
-
+  />
   <h2>{{ cinema.title }}</h2>
   <img src="/assets/images/{{ cinema.images[0] }}" width="60%" alt="" />
   <p>{{ cinema.text }}</p>
-
   <h3>Adresse:</h3>
   <p>
     {{ cinema.title }}<br />
     {{ cinema.street }}<br />
     {{ cinema.postcode }} {{ cinema.city }}
   </p>
-
   <h3>Weiterführende Links:</h3>
   <p>
     Homepage:
@@ -42,13 +37,11 @@
   <p>
     Telefon: <a href="tel://{{ cinema.phone }}">{{ cinema.phone }}</a>
   </p>
-</ng-container>
+}
 
-<app-projection-list
-  [projections]="projections$ | ngrxPush"
-></app-projection-list>
+<app-projection-list [projections]="projections$ | ngrxPush" />
 
-<app-report-list [reports]="reports$ | ngrxPush"></app-report-list>
+<app-report-list [reports]="reports$ | ngrxPush" />
 
 <!-- <ul *ngIf="events$ | ngrxPush as events">
 <li *ngFor="let event of events | ngrxPush">{{ event.title }}</li>

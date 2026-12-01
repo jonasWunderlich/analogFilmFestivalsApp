@@ -1,17 +1,23 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
-import { Observable } from 'rxjs';
+import { Action } from '@ngrx/store';
+import { EMPTY, Observable } from 'rxjs';
 
+import { provideTestEnvironment } from 'src/testing/test-providers';
 import { ReportEffects } from './report.effects';
 
 describe('ReportEffects', () => {
   // tslint:disable-next-line
-  let actions$: Observable<any>;
+  const actions$: Observable<Action> = EMPTY;
   let effects: ReportEffects;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [ReportEffects, provideMockActions(() => actions$)],
+      providers: [
+        ...provideTestEnvironment(),
+        ReportEffects,
+        provideMockActions(() => actions$),
+      ],
     });
 
     effects = TestBed.inject(ReportEffects);

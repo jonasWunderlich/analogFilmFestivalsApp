@@ -1,7 +1,7 @@
 import TileLayer from 'ol/layer/Tile';
 import BingMaps from 'ol/source/BingMaps';
 import OSM from 'ol/source/OSM';
-import Stamen from 'ol/source/Stamen';
+import StadiaMaps from 'ol/source/StadiaMaps';
 import { FlatStyleLike } from 'ol/style/flat';
 
 const BING_API_KEY =
@@ -16,8 +16,8 @@ export const POINT_STYLE: FlatStyleLike = {
 };
 
 export function getTileLayerStyle(
-  style?: string
-): TileLayer<Stamen | BingMaps | OSM> {
+  style?: string,
+): TileLayer<StadiaMaps | BingMaps | OSM> {
   enum BingMapStyles {
     ROAD_ON_DEMAND = 'RoadOnDemand',
     CANVAS_LIGHT = 'CanvasLight',
@@ -31,8 +31,8 @@ export function getTileLayerStyle(
   switch (style) {
     case 'toner': {
       return new TileLayer({
-        source: new Stamen({
-          layer: 'toner',
+        source: new StadiaMaps({
+          layer: 'stamen_toner',
         }),
       });
     }

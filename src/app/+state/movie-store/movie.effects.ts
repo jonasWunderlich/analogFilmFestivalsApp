@@ -22,13 +22,15 @@ export class MovieEffects {
       switchMap((params) =>
         this.tmdbhttpService.searchMovies(params.query).pipe(
           map((movies) =>
-            MovieActions.searchMoviesByQuerySuccess({ movies: movies?.results })
+            MovieActions.searchMoviesByQuerySuccess({
+              movies: movies?.results,
+            }),
           ),
           catchError((error) =>
-            of(MovieActions.searchMoviesByQueryFailed({ error }))
-          )
-        )
-      )
+            of(MovieActions.searchMoviesByQueryFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -37,10 +39,10 @@ export class MovieEffects {
       this.actions$.pipe(
         ofType(MovieActions.searchMoviesByQuerySuccess),
         tap(() =>
-          this.notificationService.success('Queryabfrage erfolgreich', 'TMDB')
-        )
+          this.notificationService.success('Queryabfrage erfolgreich', 'TMDB'),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   searchMoviesByQueryFailed$ = createEffect(
@@ -48,10 +50,10 @@ export class MovieEffects {
       this.actions$.pipe(
         ofType(MovieActions.searchMoviesByQueryFailed),
         tap(() =>
-          this.notificationService.error('Queryabfrage fehlgeschlagen', 'TMDB')
-        )
+          this.notificationService.error('Queryabfrage fehlgeschlagen', 'TMDB'),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* search one Movie by id: string */
@@ -64,10 +66,10 @@ export class MovieEffects {
         this.tmdbhttpService.getMovieDetails(params.id).pipe(
           map((movie) => MovieActions.searchMovieByIdSuccess({ movie })),
           catchError((error) =>
-            of(MovieActions.searchMovieByIdFailed({ error }))
-          )
-        )
-      )
+            of(MovieActions.searchMovieByIdFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -76,10 +78,10 @@ export class MovieEffects {
       this.actions$.pipe(
         ofType(MovieActions.searchMovieByIdSuccess),
         tap(() =>
-          this.notificationService.success('Filme nach Id ermittelt', 'TMDB')
-        )
+          this.notificationService.success('Filme nach Id ermittelt', 'TMDB'),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   searchMovieByIdFailed$ = createEffect(
@@ -89,11 +91,11 @@ export class MovieEffects {
         tap(() =>
           this.notificationService.error(
             'Filmsuche über Id fehlgeschlagen',
-            'TMDB'
-          )
-        )
+            'TMDB',
+          ),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   /* searched multiple Movies by Array<{id: string}> */
@@ -106,10 +108,10 @@ export class MovieEffects {
         this.tmdbhttpService.getListOfMovies(params.movieIds).pipe(
           map((movies) => MovieActions.searchMoviesByIdsSuccess({ movies })),
           catchError((error) =>
-            of(MovieActions.searchMoviesByIdsFailed({ error }))
-          )
-        )
-      )
+            of(MovieActions.searchMoviesByIdsFailed({ error })),
+          ),
+        ),
+      ),
     );
   });
 
@@ -118,10 +120,10 @@ export class MovieEffects {
       this.actions$.pipe(
         ofType(MovieActions.searchMoviesByIdsSuccess),
         tap(() =>
-          this.notificationService.success('Arrayabfrage erfolgreich', 'TMDB')
-        )
+          this.notificationService.success('Arrayabfrage erfolgreich', 'TMDB'),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 
   searchMoviesByIdsFailed$ = createEffect(
@@ -129,9 +131,9 @@ export class MovieEffects {
       this.actions$.pipe(
         ofType(MovieActions.searchMoviesByIdsFailed),
         tap(() =>
-          this.notificationService.error('Arrayabfrage fehlgeschlagen', 'TMDB')
-        )
+          this.notificationService.error('Arrayabfrage fehlgeschlagen', 'TMDB'),
+        ),
       ),
-    { dispatch: false }
+    { dispatch: false },
   );
 }

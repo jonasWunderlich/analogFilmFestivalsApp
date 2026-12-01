@@ -1,22 +1,18 @@
-<strong>Login:</strong>
-<form (ngSubmit)="submitForm()" #loginForm="ngForm">
-  <label for="user">Username</label>
-  <input
-    [(ngModel)]="formData.username"
-    required
-    type="text"
-    name="username"
-    id="user"
+<strong id="login-heading">Login:</strong>
+<form [formRoot]="loginForm" aria-labelledby="login-heading">
+  <app-text-field
+    label="Username"
+    autocomplete="username"
+    [formField]="loginForm.username"
   />
-  <label for="pass">Passwort</label>
-  <input
-    [(ngModel)]="formData.password"
-    required
-    minlength="8"
-    pattern=".*\d.*"
-    type="text"
-    name="passwordname"
-    id="pass"
+  <app-text-field
+    label="Passwort"
+    type="password"
+    autocomplete="current-password"
+    hint="Mindestens 8 Zeichen, davon eine Ziffer."
+    [formField]="loginForm.password"
   />
-  <button [disabled]="loginForm.invalid" type="submit">Login</button>
+  <button type="submit" [attr.aria-busy]="loginForm().submitting()">
+    Login
+  </button>
 </form>

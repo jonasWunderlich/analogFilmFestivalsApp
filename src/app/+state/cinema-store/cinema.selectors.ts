@@ -5,14 +5,14 @@ import {
   MemoizedSelector,
 } from '@ngrx/store';
 import { selectRouteParams } from 'src/app/+state/routing-store/router.reducer';
+import { Cinema } from 'src/app/core/_models/cinema';
 import { neitherNullNorUndefined } from 'src/app/core/utilities/null-or-undefined';
 import { selectReferencedObjects } from 'src/app/core/utilities/store-selectors.utilities';
-import { Cinema } from 'src/app/core/_models/cinema';
 import { selectActiveScreeningEvent } from '../screening-event-store/screening-event.selectors';
 import * as fromCinema from './cinema.reducer';
 
 export const selectCinemaState = createFeatureSelector<fromCinema.State>(
-  fromCinema.cinemaFeatureKey
+  fromCinema.cinemaFeatureKey,
 );
 
 const {
@@ -24,21 +24,21 @@ const {
 
 export const selectEntities = createSelector(
   selectCinemaState,
-  selectEntitiesProjection
+  selectEntitiesProjection,
 );
 
 export const selectCinemas = createSelector(
   selectCinemaState,
-  selectAllProjection
+  selectAllProjection,
 );
 
 /* select cinemas via id */
 
 export const selectCinemasByIds = (
-  ids: string[]
+  ids: string[],
 ): MemoizedSelector<object, Cinema[], DefaultProjectorFn<Cinema[]>> => {
   return createSelector(selectCinemas, (cinemas: Cinema[] = []): Cinema[] =>
-    cinemas.filter((cinema) => ids.indexOf(cinema.id) > -1)
+    cinemas.filter((cinema) => ids.indexOf(cinema.id) > -1),
   );
 };
 
@@ -48,7 +48,7 @@ export const selectActiveCinemaId = createSelector(
   selectCinemaState,
   (state: fromCinema.State): string | undefined => {
     return state.activeCinemaId;
-  }
+  },
 );
 
 export const selectActiveCinema = createSelector(
@@ -59,7 +59,7 @@ export const selectActiveCinema = createSelector(
       return undefined;
     }
     return entities[entityId];
-  }
+  },
 );
 
 /* select via route */
@@ -75,7 +75,7 @@ export const selectRouterCinemaId = createSelector(
     } else {
       return undefined;
     }
-  }
+  },
 );
 
 export const selectSelectedCinemaByRouter = createSelector(
@@ -87,24 +87,24 @@ export const selectSelectedCinemaByRouter = createSelector(
       return undefined;
     }
     return entities[entityId];
-  }
+  },
 );
 
 /* Loading States */
 
 export const selectCinemaLoadingStates = createSelector(
   selectCinemaState,
-  (state) => state.loadingStates
+  (state) => state.loadingStates,
 );
 
 export const selectCinemaLoading = createSelector(
   selectCinemaLoadingStates,
-  (state) => state.loadingCinema
+  (state) => state.loadingCinema,
 );
 
 export const selectCinemasLoading = createSelector(
   selectCinemaLoadingStates,
-  (state) => state.loadingCinemas
+  (state) => state.loadingCinemas,
 );
 
 /* Select Cinemas for Geo Map */
@@ -114,7 +114,7 @@ export const selectCinemasOnMap = createSelector(
   selectCinemas,
   (state, cinemas): Cinema[] => {
     return selectReferencedObjects(cinemas, state.cinemasOnMap);
-  }
+  },
 );
 
 /* Select Filtered Cinemas by References */
@@ -126,5 +126,5 @@ export const selectScreeningEventCinemas = createSelector(
     return event?.cinemaRefs
       ? selectReferencedObjects(cinemas, event?.cinemaRefs)
       : [];
-  }
+  },
 );

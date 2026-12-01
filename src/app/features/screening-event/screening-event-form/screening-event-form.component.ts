@@ -1,71 +1,78 @@
-import { NgFor, NgIf } from '@angular/common';
-import { ChangeDetectionStrategy, Component, OnChanges } from '@angular/core';
-import { ReactiveFormsModule, Validators } from '@angular/forms';
-import { LocalIsoDateValueAccessorModule } from 'angular-date-value-accessor';
-import { generateSelectOptionsFromEnum } from 'src/app/core/utilities/utilities';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import {
+  disabled,
+  form,
+  FormField,
+  FormRoot,
+  required,
+} from '@angular/forms/signals';
+import { RouterLink } from '@angular/router';
 import { ScreeningEventType } from 'src/app/core/_models/sceening-event-type';
 import {
   ScreeningEvent,
   ScreeningEventCreate,
 } from 'src/app/core/_models/screening-event';
 import { GenericContentFormComponent } from 'src/app/core/generics/generic-content-form.component';
-import { RouterLink } from '@angular/router';
+import { postcode } from 'src/app/core/validators/postcode.validator';
+import { FieldOption, FORM_CONTROLS } from 'src/app/shared/form';
+
+const SCREENING_EVENT_DEFAULTS: Required<ScreeningEventCreate> = {
+  title: '',
+  text: '',
+  start: new Date().toJSON(),
+  end: new Date().toJSON(),
+  type: ScreeningEventType.FESTIVAL,
+  street: '',
+  postcode: '',
+  city: '',
+  mail: '',
+  phone: '',
+  linkHomepage: '',
+  linkProgram: '',
+};
 
 @Component({
   selector: 'app-screening-event-form',
   templateUrl: './screening-event-form.component.html',
   styleUrls: ['./screening-event-form.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgFor,
-    NgIf,
-    LocalIsoDateValueAccessorModule,
-    ReactiveFormsModule,
-    RouterLink,
-  ],
+  imports: [FormField, FormRoot, RouterLink, ...FORM_CONTROLS],
 })
-export class ScreeningEventFormComponent
-  extends GenericContentFormComponent<ScreeningEvent, ScreeningEventCreate>
-  implements OnChanges
-{
-  type = ScreeningEventType;
-  typeOptions = generateSelectOptionsFromEnum('', ScreeningEventType);
+export class ScreeningEventFormComponent extends GenericContentFormComponent<
+  ScreeningEvent,
+  ScreeningEventCreate
+> {
+  readonly typeOptions: FieldOption<ScreeningEventType>[] = Object.values(
+    ScreeningEventType,
+  ).map((type) => ({ id: type, label: type }));
 
-  override form = this.fb.group({
-    text: ['', []],
-    title: ['', [Validators.required]],
-    start: [new Date().toJSON(), [Validators.required]],
-    end: [new Date().toJSON()],
-    type: [ScreeningEventType.FESTIVAL, [Validators.required]],
-    street: ['', []],
-    postcode: ['', []],
-    city: ['', []],
-    mail: ['', []],
-    phone: ['', []],
-    linkHomepage: ['', []],
-    linkProgram: ['', []],
+  protected readonly model = this.createModel({
+    ...SCREENING_EVENT_DEFAULTS,
+    start: new Date().toJSON(),
+    end: new Date().toJSON(),
   });
 
-  constructor() {
-    super();
-  }
-
-  updateType() {
-    if (this.form) {
-      if (this.form.value['type'] === ScreeningEventType.SINGLE) {
-        this.form.controls.end.disable();
-      } else {
-        this.form.controls.end.enable();
-      }
-    }
-  }
-
-  override setFormValues(screeningEvent: ScreeningEvent) {
-    if (this.form) {
-      this.form.patchValue(screeningEvent);
-      // TODO: fix default type disable/enable
-      this.updateType();
-    }
-  }
+  protected readonly eventForm = form(
+    this.model,
+    (path) => {
+      required(path.title, { message: 'Bitte einen Titel eingeben.' });
+      required(path.start, { message: 'Bitte ein Startdatum wählen.' });
+      required(path.type);
+      // A single screening has no end date.
+      disabled(
+        path.end,
+        ({ valueOf }) =>
+          valueOf(path.type) === ScreeningEventType.SINGLE &&
+          'Ein Special hat kein Enddatum.',
+      );
+      postcode(path.postcode);
+    },
+    {
+      submission: {
+        action: async (field) => {
+          this.submitEvent.emit(field().value());
+        },
+      },
+    },
+  );
 }

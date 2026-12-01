@@ -1,5 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
+import { CinemaService } from 'src/app/features/cinema/cinema.service';
+import { provideTestEnvironment } from 'src/testing/test-providers';
 import { CinemaDetailsComponent } from './cinema-details.component';
 
 describe('CinemaDetailsComponent', () => {
@@ -8,7 +10,8 @@ describe('CinemaDetailsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [CinemaDetailsComponent],
+      imports: [CinemaDetailsComponent],
+      providers: [...provideTestEnvironment(), CinemaService],
     }).compileComponents();
 
     fixture = TestBed.createComponent(CinemaDetailsComponent);

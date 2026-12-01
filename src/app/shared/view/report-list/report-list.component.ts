@@ -1,4 +1,4 @@
-import { DatePipe, NgFor } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Report } from 'src/app/core/_models/report';
@@ -8,8 +8,7 @@ import { Report } from 'src/app/core/_models/report';
   templateUrl: './report-list.component.html',
   styleUrls: ['./report-list.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [RouterLink, NgFor, DatePipe],
+  imports: [RouterLink, DatePipe],
 })
 export class ReportListComponent {
   private _reports: Report[] = [];

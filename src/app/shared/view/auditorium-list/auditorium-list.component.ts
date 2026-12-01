@@ -1,5 +1,4 @@
-import { NgFor } from '@angular/common';
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { Auditorium } from 'src/app/core/_models/auditorium';
 
 @Component({
@@ -7,9 +6,8 @@ import { Auditorium } from 'src/app/core/_models/auditorium';
   templateUrl: './auditorium-list.component.html',
   styleUrls: ['./auditorium-list.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [NgFor],
+  imports: [],
 })
 export class AuditoriumListComponent {
-  @Input() auditoriums: Auditorium[] = [];
+  readonly auditoriums = input<Auditorium[]>([]);
 }

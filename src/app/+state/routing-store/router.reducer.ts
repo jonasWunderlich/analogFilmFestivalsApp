@@ -15,4 +15,4 @@ export const {
   selectRouteParam, // factory function to select a route param
   selectRouteData, // select the current route data
   selectUrl, // select the current url
-} = fromRouter.getSelectors(selectRouterState);
+} = fromRouter.getRouterSelectors(selectRouterState);

@@ -35,20 +35,12 @@
     </ng-container>
 
     <li>
-      <button
-        *ngIf="!auth.isAuthenticated"
-        class="small"
-        (click)="auth.login()"
-      >
-        Login
-      </button>
-      <button
-        *ngIf="auth.isAuthenticated"
-        class="small"
-        (click)="auth.logout()"
-      >
-        Logout
-      </button>
+      @if (!auth.isAuthenticated) {
+        <button class="small" (click)="auth.login()">Login</button>
+      }
+      @if (auth.isAuthenticated) {
+        <button class="small" (click)="auth.logout()">Logout</button>
+      }
     </li>
   </ul>
 </nav>

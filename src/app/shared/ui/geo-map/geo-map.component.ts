@@ -1,5 +1,11 @@
-import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  inject,
+} from '@angular/core';
 import { Map } from 'ol';
+import { GeoMapService } from './geo-map.service';
 import {
   GeometryObject,
   buildVectorLayer,
@@ -7,7 +13,6 @@ import {
   extractCoordinates,
 } from './geo-mapping.helper';
 import { centerView } from './geo.interaction.utilities';
-import { GeoMapService } from './geo-map.service';
 
 @Component({
   selector: 'app-geo-map',
@@ -18,6 +23,8 @@ import { GeoMapService } from './geo-map.service';
   standalone: true,
 })
 export class GeoMapComponent {
+  private readonly geoMapService = inject(GeoMapService);
+
   map?: Map;
 
   @Input()
@@ -30,7 +37,7 @@ export class GeoMapComponent {
         this.map = this.geoMapService.buildMultiFeatureMap(
           layer,
           coordinates,
-          'ol-map'
+          'ol-map',
         );
       } else {
         this.map.getLayers().setAt(1, layer);
@@ -38,6 +45,4 @@ export class GeoMapComponent {
       }
     }
   }
-
-  constructor(private readonly geoMapService: GeoMapService) {}
 }

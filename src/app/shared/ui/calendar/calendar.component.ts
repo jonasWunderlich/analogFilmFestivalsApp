@@ -3,11 +3,16 @@ import {
   Component,
   Input,
   ViewEncapsulation,
+  inject,
 } from '@angular/core';
 import { Router } from '@angular/router';
-import { FullCalendarModule } from '@fullcalendar/angular';
-import { CalendarOptions, EventInput } from '@fullcalendar/core';
-import dayGridPlugin from '@fullcalendar/daygrid';
+import {
+  CalendarOptions,
+  EventInput,
+  FullCalendarModule,
+} from '@fullcalendar/angular';
+import dayGridPlugin from '@fullcalendar/angular/daygrid';
+import themePlugin from '@fullcalendar/angular/themes/classic';
 
 @Component({
   selector: 'app-calendar',
@@ -15,11 +20,12 @@ import dayGridPlugin from '@fullcalendar/daygrid';
   styleUrls: ['./calendar.component.scss'],
   encapsulation: ViewEncapsulation.ShadowDom,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
   imports: [FullCalendarModule],
 })
 export class CalendarComponent {
-  calendarOptions: CalendarOptions = {};
+  private readonly router = inject(Router);
+
+  calendarOptions: CalendarOptions = this.getOptions();
 
   @Input()
   set calendarEvents(value: EventInput[] | null) {
@@ -28,11 +34,9 @@ export class CalendarComponent {
     }
   }
 
-  constructor(private readonly router: Router) {}
-
   private getOptions(calendarEvents: EventInput[] = []): CalendarOptions {
     return {
-      plugins: [dayGridPlugin],
+      plugins: [themePlugin, dayGridPlugin],
       initialView: 'dayGridMonth',
       weekends: false,
       events: calendarEvents,

@@ -33,21 +33,21 @@ export class SearchComponent {
         distinctUntilChanged(),
         tap(() => (this.isLoading = true)),
         switchMap((term) => this.findInMockedEvents(term)),
-        tap(() => (this.isLoading = false))
+        tap(() => (this.isLoading = false)),
       )
       .subscribe();
   }
 
   private searchArray<T extends { title: string }>(
     array: Array<T>,
-    input: string
+    input: string,
   ): Array<T> {
     return array.filter((item) => item.title.includes(input));
   }
 
   private findInMockedEvents(
     query: string,
-    events: ScreeningEvent[] = this.mockedScreeningEvents
+    events: ScreeningEvent[] = this.mockedScreeningEvents,
   ): Observable<ScreeningEvent[]> {
     const found = this.searchArray(events, query);
     return of(found);

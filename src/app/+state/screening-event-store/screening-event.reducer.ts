@@ -1,15 +1,15 @@
 import { createEntityAdapter, EntityAdapter, EntityState } from '@ngrx/entity';
 import { createFeature, createReducer, on } from '@ngrx/store';
+import { ScreeningEvent } from 'src/app/core/_models/screening-event';
+import { enteredScreeningEventDetails } from 'src/app/features/screening-event/screening-event-details/screening-event-details.actions';
+import { enteredScreeningEventEdit } from 'src/app/features/screening-event/screening-event-edit/screening-event-edit.actions';
+import { enteredScreeningEventOverview } from 'src/app/features/screening-event/screening-event-overview/screening-event-overview.actions';
 import {
   triggerScreeningEventCreation,
   triggerScreeningEventRemoval,
   triggerScreeningEventUpdate,
 } from 'src/app/features/screening-event/screening-event.actions';
-import { ScreeningEvent } from 'src/app/core/_models/screening-event';
 import * as ScreeningEventActions from './screening-event.actions';
-import { enteredScreeningEventDetails } from 'src/app/features/screening-event/screening-event-details/screening-event-details.actions';
-import { enteredScreeningEventEdit } from 'src/app/features/screening-event/screening-event-edit/screening-event-edit.actions';
-import { enteredScreeningEventOverview } from 'src/app/features/screening-event/screening-event-overview/screening-event-overview.actions';
 
 export const screeningEventFeatureKey = 'screeningEvent';
 
@@ -46,15 +46,19 @@ export const initialState: State = screeningEventAdapter.getInitialState({
 
 export const reducer = createReducer(
   initialState,
-  on(enteredScreeningEventOverview, (state: State) => {
-    return {
-      ...state,
-      loadingStates: {
-        ...state.loadingStates,
-        loadingScreeningEvents: true,
-      },
-    };
-  }),
+  on(
+    ScreeningEventActions.loadScreeningEvents,
+    enteredScreeningEventOverview,
+    (state: State) => {
+      return {
+        ...state,
+        loadingStates: {
+          ...state.loadingStates,
+          loadingScreeningEvents: true,
+        },
+      };
+    },
+  ),
   on(
     enteredScreeningEventDetails,
     enteredScreeningEventEdit,
@@ -67,7 +71,7 @@ export const reducer = createReducer(
           loadingScreeningEvent: true,
         },
       };
-    }
+    },
   ),
   on(
     ScreeningEventActions.loadScreeningEventsSucceeded,
@@ -79,7 +83,7 @@ export const reducer = createReducer(
           loadingScreeningEvents: false,
         },
       });
-    }
+    },
   ),
   on(ScreeningEventActions.loadScreeningEventsFailed, (state: State) => {
     return {
@@ -100,7 +104,7 @@ export const reducer = createReducer(
           loadingScreeningEvent: false,
         },
       });
-    }
+    },
   ),
   on(ScreeningEventActions.loadScreeningEventByIdFailed, (state: State) => {
     return {
@@ -130,7 +134,7 @@ export const reducer = createReducer(
           createScreeningEvent: false,
         },
       });
-    }
+    },
   ),
   on(ScreeningEventActions.createScreeningEventFailed, (state: State) => {
     return {
@@ -160,7 +164,7 @@ export const reducer = createReducer(
           updateScreeningEvent: false,
         },
       });
-    }
+    },
   ),
   on(ScreeningEventActions.updateScreeningEventFailed, (state: State) => {
     return {
@@ -190,7 +194,7 @@ export const reducer = createReducer(
           deleteScreeningEvent: false,
         },
       });
-    }
+    },
   ),
   on(ScreeningEventActions.deleteScreeningEventFailed, (state: State) => {
     return {
@@ -200,7 +204,7 @@ export const reducer = createReducer(
         deleteScreeningEvent: false,
       },
     };
-  })
+  }),
 );
 
 export const screeningEventFeature = createFeature({

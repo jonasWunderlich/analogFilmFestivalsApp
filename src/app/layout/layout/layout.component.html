@@ -1,10 +1,10 @@
 <div class="c__layout">
   <div class="column-one">
-    <ng-content></ng-content>
+    <ng-content />
   </div>
   <app-geo-map
     class="column-two"
     column-two
     [geoArray]="$selectedGeoData | ngrxPush"
-  ></app-geo-map>
+  />
 </div>

@@ -3,6 +3,7 @@ import {
   OnDestroy,
   TemplateRef,
   ViewContainerRef,
+  inject,
 } from '@angular/core';
 import { Subject, takeUntil } from 'rxjs';
 import { AuthService } from '../services/auth.service';
@@ -12,13 +13,13 @@ import { AuthService } from '../services/auth.service';
   standalone: true,
 })
 export class LoggedinOnlyDirective implements OnDestroy {
+  private readonly authService = inject(AuthService);
+  private readonly template = inject<TemplateRef<unknown>>(TemplateRef);
+  private readonly container = inject(ViewContainerRef);
+
   private destroy$ = new Subject<void>();
 
-  constructor(
-    private readonly authService: AuthService,
-    private readonly template: TemplateRef<unknown>,
-    private readonly container: ViewContainerRef
-  ) {
+  constructor() {
     this.authService.isAuthenticated$
       .pipe(takeUntil(this.destroy$))
       .subscribe((isAuthenticated) => {

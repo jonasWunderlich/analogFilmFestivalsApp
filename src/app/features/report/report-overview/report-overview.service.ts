@@ -1,19 +1,17 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
+import { first } from 'rxjs';
+import { updateCinemasOnMap } from 'src/app/+state/cinema-store/cinema.actions';
 import { selectReports } from 'src/app/+state/report-store/report.selectors';
 import { ReportService } from '../report.service';
 import { enteredReportOverview } from './report-overview.actions';
-import { first } from 'rxjs';
-import { updateCinemasOnMap } from 'src/app/+state/cinema-store/cinema.actions';
 
 @Injectable()
 export class ReportOverviewService {
-  reports$ = this.store.select(selectReports);
+  private readonly store = inject(Store);
+  private readonly common = inject(ReportService);
 
-  constructor(
-    private readonly store: Store,
-    private readonly common: ReportService
-  ) {}
+  reports$ = this.store.select(selectReports);
 
   delete(id: string): void {
     this.common.delete(id);

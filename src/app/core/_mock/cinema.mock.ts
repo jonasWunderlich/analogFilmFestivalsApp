@@ -1,6 +1,7 @@
-import { DeepPartial } from '@ngneat/reactive-forms/lib/types';
+import { DeepPartial } from '../_models/deep-partial.type';
 
-import { uniqueId } from 'lodash';
+import { uniqueId } from 'lodash-es';
+import { Cinema } from '../_models/cinema';
 import {
   CHAR_NUMBERS,
   mockCharString,
@@ -8,7 +9,6 @@ import {
   mockNumber,
   pickRandom,
 } from '../utilities/mock-data';
-import { Cinema } from '../_models/cinema';
 import {
   MOCKED_CINEMA_IMAGES,
   MOCKED_CINEMA_NAMES,

@@ -16,7 +16,7 @@ export class CinemaTitleValidatorService {
           } else {
             return { titleAvailable: true };
           }
-        })
+        }),
       );
     };
   }

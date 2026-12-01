@@ -1,4 +1,4 @@
-import { DatePipe, NgFor, NgIf } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Projection } from 'src/app/core/_models/projection';
@@ -8,8 +8,7 @@ import { Projection } from 'src/app/core/_models/projection';
   templateUrl: './projection-list.component.html',
   styleUrls: ['./projection-list.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [NgFor, NgIf, DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink],
 })
 export class ProjectionListComponent {
   private _projections: Projection[] = [];

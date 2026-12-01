@@ -5,16 +5,16 @@ import {
   MemoizedSelector,
 } from '@ngrx/store';
 import { selectRouteParams } from 'src/app/+state/routing-store/router.reducer';
-import { neitherNullNorUndefined } from 'src/app/core/utilities/null-or-undefined';
-import * as fromProjection from './projection.reducer';
 import { Projection } from 'src/app/core/_models/projection';
+import { neitherNullNorUndefined } from 'src/app/core/utilities/null-or-undefined';
 import { selectReferencedObjects } from 'src/app/core/utilities/store-selectors.utilities';
-import { selectActiveScreeningEvent } from '../screening-event-store/screening-event.selectors';
 import { selectActiveCinema } from '../cinema-store/cinema.selectors';
+import { selectActiveScreeningEvent } from '../screening-event-store/screening-event.selectors';
+import * as fromProjection from './projection.reducer';
 
 export const selectProjectionState =
   createFeatureSelector<fromProjection.State>(
-    fromProjection.projectionFeatureKey
+    fromProjection.projectionFeatureKey,
   );
 
 const {
@@ -26,23 +26,23 @@ const {
 
 export const selectEntities = createSelector(
   selectProjectionState,
-  selectEntitiesProjection
+  selectEntitiesProjection,
 );
 
 export const selectProjections = createSelector(
   selectProjectionState,
-  selectAllProjection
+  selectAllProjection,
 );
 
 /* select projections via id */
 
 export const selectProjectionsByIds = (
-  ids: string[]
+  ids: string[],
 ): MemoizedSelector<object, Projection[], DefaultProjectorFn<Projection[]>> => {
   return createSelector(
     selectProjections,
     (projections: Projection[] = []): Projection[] =>
-      projections.filter((projection) => ids.indexOf(projection.id) > -1)
+      projections.filter((projection) => ids.indexOf(projection.id) > -1),
   );
 };
 
@@ -52,7 +52,7 @@ export const selectActiveProjectionId = createSelector(
   selectProjectionState,
   (state: fromProjection.State): string | undefined => {
     return state.activeProjectionId;
-  }
+  },
 );
 
 export const selectActiveProjection = createSelector(
@@ -63,7 +63,7 @@ export const selectActiveProjection = createSelector(
       return undefined;
     }
     return entities[entityId];
-  }
+  },
 );
 
 /* select via route */
@@ -79,7 +79,7 @@ export const selectRouterProjectionId = createSelector(
     } else {
       return undefined;
     }
-  }
+  },
 );
 
 export const selectSelectedProjectionByRouter = createSelector(
@@ -91,24 +91,24 @@ export const selectSelectedProjectionByRouter = createSelector(
       return undefined;
     }
     return entities[entityId];
-  }
+  },
 );
 
 /* Loading States */
 
 export const selectProjectionLoadingStates = createSelector(
   selectProjectionState,
-  (state) => state.loadingStates
+  (state) => state.loadingStates,
 );
 
 export const selectProjectionLoading = createSelector(
   selectProjectionLoadingStates,
-  (state) => state.loadingProjection
+  (state) => state.loadingProjection,
 );
 
 export const selectProjectionsLoading = createSelector(
   selectProjectionLoadingStates,
-  (state) => state.loadingProjections
+  (state) => state.loadingProjections,
 );
 
 export const selectScreeningEventProjections = createSelector(
@@ -118,7 +118,7 @@ export const selectScreeningEventProjections = createSelector(
     return event?.projectionRefs
       ? selectReferencedObjects(projections, event?.projectionRefs)
       : [];
-  }
+  },
 );
 
 export const selectCinemaProjections = createSelector(
@@ -128,5 +128,5 @@ export const selectCinemaProjections = createSelector(
     return cinema?.projectionRefs
       ? selectReferencedObjects(projections, cinema?.projectionRefs)
       : [];
-  }
+  },
 );

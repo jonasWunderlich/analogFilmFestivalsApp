@@ -2,37 +2,35 @@
   <i>Übersicht</i>
   <h2>Events</h2>
 
-  <ng-container *ngIf="screeningEvents$ | ngrxPush as screeningEvents">
-    <app-calendar [calendarEvents]="screeningEvents"></app-calendar>
-
-    <ng-container
-      *ngFor="let screeningEvent of screeningEvents; trackBy: trackByEventId"
-    >
+  @if (screeningEvents$ | ngrxPush; as screeningEvents) {
+    <app-calendar [calendarEvents]="screeningEvents" />
+    @for (
+      screeningEvent of screeningEvents;
+      track trackByEventId($index, screeningEvent)
+    ) {
       <div class="event">
         <p class="prefix-date">
-          {{ screeningEvent.start | date
-          }}<ng-container *ngIf="screeningEvent.end">
-            - {{ screeningEvent.end | date }}</ng-container
-          >
+          {{ screeningEvent.start | date }}
+          @if (screeningEvent.end) {
+            -
+            {{ screeningEvent.end | date }}
+          }
         </p>
-
         <a [routerLink]="['/', 'event', screeningEvent.id]">
           <h3>{{ screeningEvent.type }} | {{ screeningEvent.title }}</h3>
         </a>
-
         <p>{{ screeningEvent.text }}</p>
         <p>
           <a href="{{ screeningEvent.linkHomepage }}">{{
             screeningEvent.linkHomepage
           }}</a>
         </p>
-
         <app-overview-list-actions
           path="event"
           [id]="screeningEvent.id"
           (deleteEvent)="delete(screeningEvent.id)"
-        ></app-overview-list-actions>
+        />
       </div>
-    </ng-container>
-  </ng-container>
+    }
+  }
 </div>

@@ -1,9 +1,16 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { PushPipe } from '@ngrx/component';
 import {
   ScreeningEvent,
   ScreeningEventCreate,
 } from 'src/app/core/_models/screening-event';
+import { ScreeningEventFormComponent } from '../screening-event-form/screening-event-form.component';
 import { ScreeningEventEditService } from './screening-event-edit.service';
 
 @Component({
@@ -12,14 +19,13 @@ import { ScreeningEventEditService } from './screening-event-edit.service';
   styleUrls: ['./screening-event-edit.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ScreeningEventEditService],
+  imports: [ScreeningEventFormComponent, PushPipe],
 })
 export class ScreeningEventEditComponent implements OnInit {
-  screeningEvent$ = this.facade.event$;
+  private readonly route = inject(ActivatedRoute);
+  private readonly facade = inject(ScreeningEventEditService);
 
-  constructor(
-    private readonly route: ActivatedRoute,
-    private readonly facade: ScreeningEventEditService
-  ) {}
+  screeningEvent$ = this.facade.event$;
 
   ngOnInit(): void {
     this.route.params.subscribe((params) => {

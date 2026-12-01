@@ -1,7 +1,7 @@
-import { DeepPartial } from '@ngneat/reactive-forms/lib/types';
-import { uniqueId } from 'lodash';
-import { pickRandom, randomDate, sortByISODate } from '../utilities/mock-data';
+import { uniqueId } from 'lodash-es';
+import { DeepPartial } from '../_models/deep-partial.type';
 import { Report } from '../_models/report';
+import { pickRandom, randomDate, sortByISODate } from '../utilities/mock-data';
 import { MOCKED_REPORT_NAMES, MOCKED_REPORT_TEXTS } from './constants';
 
 const REPORT_DEFAULT_VALUES: Report = {
@@ -59,7 +59,7 @@ export function mockReport(reportValues: DeepPartial<Report>): Report {
  */
 export function mockReports(
   amount: number,
-  reportValues: DeepPartial<Report>
+  reportValues: DeepPartial<Report>,
 ): Report[] {
   const reports: Report[] = [];
   for (let i = 0; i < amount; i++) {

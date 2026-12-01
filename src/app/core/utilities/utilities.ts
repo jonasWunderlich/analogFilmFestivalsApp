@@ -25,7 +25,7 @@ export interface InputSelectOption {
 
 export function createSelectOption(
   id: string,
-  name: string
+  name: string,
 ): InputSelectOption {
   return {
     id,
@@ -37,7 +37,7 @@ export function compare(
   a: string,
   b: string,
   isAsc: boolean,
-  type: TableColType
+  type: TableColType,
 ): number {
   let comparison = 0;
   if ((a === undefined && b === undefined) || (a === null && b === null)) {
@@ -74,7 +74,7 @@ export function compare(
  */
 export function generateTranslatedSelectOptionsFromArray(
   prefix: string,
-  items: string[]
+  items: string[],
 ): InputSelectOption[] {
   return items.map((item) => {
     return {
@@ -92,7 +92,7 @@ export function generateTranslatedSelectOptionsFromArray(
  */
 export function generateSelectOptionsFromEnum(
   prefix: string,
-  e: any
+  e: any,
 ): InputSelectOption[] {
   return Object.keys(e).map((val) => {
     return {

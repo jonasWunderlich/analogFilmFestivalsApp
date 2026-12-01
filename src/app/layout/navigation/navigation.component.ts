@@ -1,4 +1,3 @@
-import { NgIf } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { LoggedinOnlyDirective } from 'src/app/core/guards/loggedin-only.directive';
@@ -9,8 +8,7 @@ import { AuthService } from 'src/app/core/services/auth.service';
   templateUrl: './navigation.component.html',
   styleUrls: ['./navigation.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [RouterLink, RouterLinkActive, NgIf, LoggedinOnlyDirective],
+  imports: [RouterLink, RouterLinkActive, LoggedinOnlyDirective],
 })
 export class NavigationComponent {
   auth = inject(AuthService);

@@ -1,4 +1,4 @@
-import { reducer, initialState } from './screening-event.reducer';
+import { initialState, reducer } from './screening-event.reducer';
 
 describe('Event Reducer', () => {
   describe('an unknown action', () => {

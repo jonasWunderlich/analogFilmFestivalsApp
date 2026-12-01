@@ -1,12 +1,12 @@
-import { DeepPartial } from '@ngneat/reactive-forms/lib/types';
-import { uniqueId } from 'lodash';
+import { uniqueId } from 'lodash-es';
+import { DeepPartial } from '../_models/deep-partial.type';
 
+import { Auditorium } from '../_models/auditorium';
 import {
   getRandomSubarray,
   mockNumber,
   pickRandom,
 } from '../utilities/mock-data';
-import { Auditorium } from '../_models/auditorium';
 
 const AUDITORIUM_DEFAULT_VALUES: Auditorium = {
   id: 'auditorium0000',
@@ -42,7 +42,7 @@ const AUDITORIUM_DEFAULT_VALUES: Auditorium = {
  * @example mockAuditorium({name: 'Luru Kinosaal'})
  */
 export function mockAuditorium(
-  auditoriumValues: DeepPartial<Auditorium>
+  auditoriumValues: DeepPartial<Auditorium>,
 ): Auditorium {
   const id = uniqueId();
   const defaultValues: Auditorium = {
@@ -53,15 +53,15 @@ export function mockAuditorium(
     text: AUDITORIUM_DEFAULT_VALUES.text,
     projectors: getRandomSubarray(
       AUDITORIUM_DEFAULT_VALUES.projectors,
-      mockNumber(0, AUDITORIUM_DEFAULT_VALUES.projectors?.length)
+      mockNumber(0, AUDITORIUM_DEFAULT_VALUES.projectors?.length),
     ),
     sound: getRandomSubarray(
       AUDITORIUM_DEFAULT_VALUES.sound,
-      mockNumber(0, AUDITORIUM_DEFAULT_VALUES.sound?.length)
+      mockNumber(0, AUDITORIUM_DEFAULT_VALUES.sound?.length),
     ),
     attributes: getRandomSubarray(
       AUDITORIUM_DEFAULT_VALUES.attributes,
-      mockNumber(0, AUDITORIUM_DEFAULT_VALUES.attributes?.length)
+      mockNumber(0, AUDITORIUM_DEFAULT_VALUES.attributes?.length),
     ),
     seats: pickRandom([40, 300, 200, 90]),
     screen: AUDITORIUM_DEFAULT_VALUES.screen,
@@ -87,7 +87,7 @@ export function mockAuditorium(
  */
 export function mockAuditoriums(
   amount: number,
-  value: Partial<Auditorium> = {}
+  value: Partial<Auditorium> = {},
 ): Auditorium[] {
   const auditoriums: Auditorium[] = [];
   for (let i = 0; i < amount; i++) {

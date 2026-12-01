@@ -1,48 +1,78 @@
-<button class="small" [routerLink]="['/cinema']">Abbrechen</button>
+<button class="small" type="button" [routerLink]="['/cinema']">
+  Abbrechen
+</button>
 
-<form [formGroup]="form" (ngSubmit)="submitForm()">
+<form [formRoot]="cinemaForm" aria-label="Kino">
   <fieldset>
     <legend>Main</legend>
-    <label for="title">Titel</label>
-    <input formControlName="title" type="text" id="eventtitle" />
-
-    <label for="txt">Beschreibung</label>
-    <textarea formControlName="text" rows="5" type="text" id="txt"></textarea>
+    <app-text-field label="Titel" [formField]="cinemaForm.title" />
+    <app-textarea-field label="Beschreibung" [formField]="cinemaForm.text" />
   </fieldset>
 
   <fieldset>
     <legend>Adresse</legend>
-    <label for="street">Strasse Hausnummer</label>
-    <input formControlName="street" type="text" id="street" />
-    <label for="plz">PLZ</label>
-    <input formControlName="postcode" type="text" id="plz" />
-    <label for="city">Stadt</label>
-    <input formControlName="city" type="text" id="city" />
-
-    <label for="latitude">Latitude</label>
-    <input formControlName="latitude" type="number" id="latitude" readonly />
-    <label for="longitude">longitude</label>
-    <input formControlName="longitude" type="number" id="longitude" readonly />
+    <app-text-field
+      label="Strasse Hausnummer"
+      autocomplete="street-address"
+      [formField]="cinemaForm.street"
+    />
+    <app-text-field
+      label="PLZ"
+      autocomplete="postal-code"
+      [formField]="cinemaForm.postcode"
+    />
+    <app-text-field
+      label="Stadt"
+      autocomplete="address-level2"
+      [formField]="cinemaForm.city"
+    />
+    <app-number-field
+      label="Latitude"
+      hint="Wird aus der Adresse ermittelt."
+      [formField]="cinemaForm.latitude"
+    />
+    <app-number-field
+      label="Longitude"
+      hint="Wird aus der Adresse ermittelt."
+      [formField]="cinemaForm.longitude"
+    />
   </fieldset>
 
   <fieldset>
     <legend>Kontakt</legend>
-    <label for="mail">Mail</label>
-    <input formControlName="mail" type="text" id="mail" />
-
-    <label for="phone">Telefon</label>
-    <input formControlName="phone" type="text" id="phone" />
-
-    <label for="homepage">Homepage</label>
-    <input formControlName="linkHomepage" type="url" id="homepage" />
-
-    <label for="program">Program</label>
-    <input formControlName="linkProgram" type="url" id="program" />
-
-    <label for="openingHours">Öffnungszeiten</label>
-    <input formControlName="linkOpeningHours" type="url" id="openingHours" />
+    <app-text-field
+      label="Mail"
+      type="email"
+      autocomplete="email"
+      [formField]="cinemaForm.mail"
+    />
+    <app-text-field
+      label="Telefon"
+      type="tel"
+      autocomplete="tel"
+      [formField]="cinemaForm.phone"
+    />
+    <app-text-field
+      label="Homepage"
+      type="url"
+      [formField]="cinemaForm.linkHomepage"
+    />
+    <app-text-field
+      label="Program"
+      type="url"
+      [formField]="cinemaForm.linkProgram"
+    />
+    <app-text-field
+      label="Öffnungszeiten"
+      type="url"
+      [formField]="cinemaForm.linkOpeningHours"
+    />
   </fieldset>
 
-  <button [disabled]="form.invalid" type="submit">Speichern</button>
-  <button *ngIf="editMode" type="button" (click)="delete()">Löschen</button>
+  <button type="submit" [attr.aria-busy]="cinemaForm().submitting()">
+    Speichern
+  </button>
+  @if (editMode()) {
+    <button type="button" (click)="delete()">Löschen</button>
+  }
 </form>

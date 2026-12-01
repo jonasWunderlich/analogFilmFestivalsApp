@@ -32,7 +32,7 @@ export function getCinemaId(cinema: Cinema): string {
 export const cinemaAdapter: EntityAdapter<Cinema> = createEntityAdapter<Cinema>(
   {
     selectId: getCinemaId,
-  }
+  },
 );
 
 export const initialState: State = cinemaAdapter.getInitialState({
@@ -166,7 +166,7 @@ export const reducer = createReducer(
       ...state,
       cinemasOnMap: action.ids,
     };
-  })
+  }),
 );
 
 export const cinemaFeature = createFeature({

@@ -1,16 +1,21 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
-import { Observable } from 'rxjs';
+import { Action } from '@ngrx/store';
+import { EMPTY, Observable } from 'rxjs';
+import { provideTestEnvironment } from 'src/testing/test-providers';
 import { ProjectionEffects } from './projection.effects';
 
 describe('ProjectionEffects', () => {
-  /* tslint:disable-next-line:no-explicit-any */
-  let actions$: Observable<any>;
+  const actions$: Observable<Action> = EMPTY;
   let effects: ProjectionEffects;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [ProjectionEffects, provideMockActions(() => actions$)],
+      providers: [
+        ...provideTestEnvironment(),
+        ProjectionEffects,
+        provideMockActions(() => actions$),
+      ],
     });
 
     effects = TestBed.inject(ProjectionEffects);

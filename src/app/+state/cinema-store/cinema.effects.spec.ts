@@ -1,17 +1,22 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMockActions } from '@ngrx/effects/testing';
-import { Observable } from 'rxjs';
+import { Action } from '@ngrx/store';
+import { EMPTY, Observable } from 'rxjs';
 
+import { provideTestEnvironment } from 'src/testing/test-providers';
 import { CinemaEffects } from './cinema.effects';
 
 describe('CinemaEffects', () => {
-  /* tslint:disable-next-line:no-explicit-any */
-  let actions$: Observable<any>;
+  const actions$: Observable<Action> = EMPTY;
   let effects: CinemaEffects;
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      providers: [CinemaEffects, provideMockActions(() => actions$)],
+      providers: [
+        ...provideTestEnvironment(),
+        CinemaEffects,
+        provideMockActions(() => actions$),
+      ],
     });
 
     effects = TestBed.inject(CinemaEffects);

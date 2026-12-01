@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { selectActiveProjection } from 'src/app/+state/projection-store/projection.selectors';
 import { ProjectionCreate } from 'src/app/core/_models/projection';
@@ -7,13 +7,11 @@ import { enteredProjectionEdit } from './projection-edit.actions';
 
 @Injectable()
 export class ProjectionEditService {
+  private readonly store = inject(Store);
+  private readonly common = inject(ProjectionService);
+
   activeProjectionId?: string;
   activeProjection$ = this.store.select(selectActiveProjection);
-
-  constructor(
-    private readonly store: Store,
-    private readonly common: ProjectionService
-  ) {}
 
   setActiveId(id: string | undefined): void {
     if (id) {

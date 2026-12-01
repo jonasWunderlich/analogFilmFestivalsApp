@@ -1,6 +1,13 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  inject,
+} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { PushPipe } from '@ngrx/component';
 import { Report, ReportCreate } from 'src/app/core/_models/report';
+import { ReportFormComponent } from '../report-form/report-form.component';
 import { ReportEditService } from './report-edit.service';
 
 @Component({
@@ -9,14 +16,13 @@ import { ReportEditService } from './report-edit.service';
   styleUrls: ['./report-edit.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ReportEditService],
+  imports: [ReportFormComponent, PushPipe],
 })
 export class ReportEditComponent implements OnInit {
-  report$ = this.service.activeReport$;
+  private readonly route = inject(ActivatedRoute);
+  private readonly service = inject(ReportEditService);
 
-  constructor(
-    private readonly route: ActivatedRoute,
-    private readonly service: ReportEditService
-  ) {}
+  report$ = this.service.activeReport$;
 
   ngOnInit(): void {
     this.route.params.subscribe((params) => {

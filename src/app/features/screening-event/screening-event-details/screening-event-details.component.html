@@ -1,50 +1,48 @@
 <i>Event</i>
 
-<div *ngIf="event$ | ngrxPush as screeningEvent">
-  <app-overview-list-actions
-    path="event"
-    [id]="screeningEvent.id"
-    (deleteEvent)="delete(screeningEvent.id)"
-  ></app-overview-list-actions>
+@if (event$ | ngrxPush; as screeningEvent) {
+  <div>
+    <app-overview-list-actions
+      path="event"
+      [id]="screeningEvent.id"
+      (deleteEvent)="delete(screeningEvent.id)"
+    />
+    <h2>{{ screeningEvent.title }} | {{ screeningEvent.type }}</h2>
+    <p>{{ screeningEvent.start | date }} - {{ screeningEvent.end | date }}</p>
+    <p>{{ screeningEvent.text }}</p>
+    <p>
+      Homepage:
+      <a href="{{ screeningEvent.linkHomepage }}">{{
+        screeningEvent.linkHomepage
+      }}</a>
+    </p>
+    <p>
+      Programm:
+      <a href="{{ screeningEvent.linkProgram }}">{{
+        screeningEvent.linkProgram
+      }}</a>
+    </p>
+    <h3>Kontakt:</h3>
+    <p>
+      {{ screeningEvent.street }}<br />
+      {{ screeningEvent.postcode }} {{ screeningEvent.city }}
+    </p>
+    <p>
+      <strong>Email: </strong
+      ><a href="mailto://{{ screeningEvent.mail }}">{{
+        screeningEvent.mail
+      }}</a>
+    </p>
+    <p>
+      <strong>Telefon: </strong
+      ><a href="tel://{{ screeningEvent.phone }}">{{ screeningEvent.phone }}</a>
+    </p>
+    <app-projection-list [projections]="projections$ | ngrxPush" />
+  </div>
+}
 
-  <h2>{{ screeningEvent.title }} | {{ screeningEvent.type }}</h2>
-  <p>{{ screeningEvent.start | date }} - {{ screeningEvent.end | date }}</p>
-  <p>{{ screeningEvent.text }}</p>
-  <p>
-    Homepage:
-    <a href="{{ screeningEvent.linkHomepage }}">{{
-      screeningEvent.linkHomepage
-    }}</a>
-  </p>
-  <p>
-    Programm:
-    <a href="{{ screeningEvent.linkProgram }}">{{
-      screeningEvent.linkProgram
-    }}</a>
-  </p>
+<app-cinema-list [cinemas]="cinemas$ | ngrxPush" />
 
-  <h3>Kontakt:</h3>
-  <p>
-    {{ screeningEvent.street }}<br />
-    {{ screeningEvent.postcode }} {{ screeningEvent.city }}
-  </p>
+<app-movie-list [movies]="movies$ | ngrxPush" />
 
-  <p>
-    <strong>Email: </strong
-    ><a href="mailto://{{ screeningEvent.mail }}">{{ screeningEvent.mail }}</a>
-  </p>
-  <p>
-    <strong>Telefon: </strong
-    ><a href="tel://{{ screeningEvent.phone }}">{{ screeningEvent.phone }}</a>
-  </p>
-
-  <app-projection-list
-    [projections]="projections$ | ngrxPush"
-  ></app-projection-list>
-</div>
-
-<app-cinema-list [cinemas]="cinemas$ | ngrxPush"></app-cinema-list>
-
-<app-movie-list [movies]="movies$ | ngrxPush"></app-movie-list>
-
-<app-report-list [reports]="reports$ | ngrxPush"></app-report-list>
+<app-report-list [reports]="reports$ | ngrxPush" />

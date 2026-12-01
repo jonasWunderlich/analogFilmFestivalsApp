@@ -1,6 +1,3 @@
-import { Coordinate } from 'ol/coordinate';
-import { Auditorium } from './auditorium';
-
 export interface CinemaCreate {
   title: string;
   latitude?: number;

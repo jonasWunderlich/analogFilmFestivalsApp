@@ -117,7 +117,7 @@ export const reducer = createReducer(
         searchMoviesByIds: false,
       },
     };
-  })
+  }),
 );
 
 export const movieFeature = createFeature({
